@@ -14,8 +14,6 @@ interface ContinueCardProps {
   // Given once at least one step is done: clears all progress, resolving to
   // whether it saved. Without it there is no Start over button.
   onRestart?: () => Promise<boolean>
-  // For "You finished …" once every step is done.
-  projectName?: string
   // False shows the "Sign in to save your progress" line under the button.
   signedIn?: boolean
 }
@@ -62,13 +60,12 @@ function StartOver({ onRestart }: { onRestart: () => Promise<boolean> }) {
 
 // The way into the reader, as a blush band like the current row in the steps
 // list: the next step's number and name, then one chestnut button. When every
-// step is done the band keeps the heading and offers only a Start over button.
+// step is done the band turns green, congratulates, and offers only Start over.
 export function ContinueCard({
   slug,
   step,
   mode,
   onRestart,
-  projectName,
   signedIn = true,
 }: ContinueCardProps) {
   const startRef = useRef<HTMLAnchorElement>(null)
@@ -101,17 +98,22 @@ export function ContinueCard({
   return (
     <section
       aria-label="Continue"
-      className={`-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 ${signedIn ? 'pb-6' : 'pb-2'}`}
+      className={
+        mode === 'again'
+          ? '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center'
+          : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 ${signedIn ? 'pb-6' : 'pb-2'}`
+      }
     >
       {mode === 'again' ? (
         <>
-          <h2 className={heading}>
-            You finished {projectName ?? 'this project'}
-          </h2>
+          <h2 className={heading}>Congratulations, you finished this project.</h2>
           {onRestart && <StartOver onRestart={handleRestart} />}
         </>
       ) : (
         <>
+          {mode === 'continue' && (
+            <p className="mb-2 text-body text-chestnut-900">Continue where you left off</p>
+          )}
           {/* The number and title share a baseline, as in the reader. */}
           <div className="flex items-baseline gap-3">
             <span

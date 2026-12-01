@@ -28,10 +28,15 @@ describe('ContinueCard', () => {
     )
   })
 
-  it('has no label above the heading and no "Step n of m" line', () => {
+  it('says to continue where you left off, above the step, only when there is progress', () => {
     setup()
-    expect(screen.queryByText('Continue where you left off')).not.toBeInTheDocument()
+    expect(screen.getByText('Continue where you left off')).toBeInTheDocument()
     expect(screen.queryByText(/of 29/)).not.toBeInTheDocument()
+  })
+
+  it('has no such line before any step is done', () => {
+    setup({ mode: 'start' })
+    expect(screen.queryByText('Continue where you left off')).not.toBeInTheDocument()
   })
 
   it('offers Start before any step is done', () => {
@@ -50,10 +55,13 @@ describe('ContinueCard', () => {
     expect(screen.queryByText('Sign in to save your progress.')).not.toBeInTheDocument()
   })
 
-  it('when every step is done, x', () => {
-    setup({ mode: 'again', projectName: 'Cat Kicker Toy', onRestart: async () => true })
+  it('when every step is done, congratulates and offers only Start over', () => {
+    setup({ mode: 'again', onRestart: async () => true })
     expect(
-      screen.getByRole('heading', { level: 2, name: 'You finished Cat Kicker Toy' }),
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Congratulations, you finished this project.',
+      }),
     ).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /continue|start$|read again/i })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Start over' })).toBeInTheDocument()

@@ -26,6 +26,8 @@
   --color-paper: #fffaf8;
   --color-hairline: #ecd9d4;
   --color-done: #566a3a;
+  /* Ground of the finished band: ink on it is 15.04:1, chestnut 6.52:1. */
+  --color-done-tint: #eef2e4;
   --color-numeral: #a35f52;
 
   /* Fonts */
