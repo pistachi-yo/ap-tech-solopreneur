@@ -51,7 +51,7 @@ function Illustration() {
 
 // The last screen of every project: a splash with no header, one message and
 // one action. The text and the picture are the same for every project.
-// Cream on chestnut is 8.4:1; chestnut-900 on saffron is 9.56:1.
+// White on chestnut is 7.42:1 (AAA); chestnut-900 on saffron is 9.56:1.
 export function FinishedScreen({ projectName }: { projectName: string }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
@@ -76,7 +76,7 @@ export function FinishedScreen({ projectName }: { projectName: string }) {
           >
             <span className="sr-only">Finished: </span>You made it
           </h1>
-          <p className="mx-auto mt-4 max-w-[300px] text-reader text-chestnut-tertiary">
+          <p className="mx-auto mt-4 max-w-[300px] text-reader text-white">
             Every step is done. Time to enjoy what you made.
           </p>
         </div>
