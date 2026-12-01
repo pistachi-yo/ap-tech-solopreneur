@@ -100,7 +100,7 @@ export function ProjectOverview({
               if (items.length === 0) return null
               return (
                 <section key={category.kind}>
-                  <h3 className="pb-2 text-body leading-5 font-semibold text-chestnut-label">
+                  <h3 className="pb-2 text-body leading-6 font-semibold text-chestnut-label">
                     {category.title}
                   </h3>
                   <ul className="flex flex-col">

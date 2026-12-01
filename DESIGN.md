@@ -40,17 +40,17 @@ typography:
     lineHeight: "31px"
   body:
     fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "18px"
     fontWeight: 400
-    lineHeight: "24px"
+    lineHeight: "28px"
   label:
     fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "16px"
     fontWeight: 600
-    lineHeight: "20px"
+    lineHeight: "24px"
   action:
     fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "17px"
+    fontSize: "18px"
     fontWeight: 600
     letterSpacing: "0.01em"
 rounded:
@@ -167,10 +167,10 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 - **Step title** (400, 30px/38px; 34px/42px from 768px, -0.005em, lining numerals): the current step's title, set on one baseline with its numeral. Long titles wrap with a hanging indent and balance.
 - **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") and of a sheet ("Reading options").
 - **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
-- **Body** (400, 16px/24px): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
-- **Label** (600, 14px/20px, Label Brown): group labels in the reading options, counts and percentages ("14 of 22 steps done", "3 of 8 ready").
-- **Group heading** (600, 16px/20px, Label Brown): the heading above a group of controls or rows on the overview and in the steps list (Select instructions type, Tools, Materials, a section in the steps list).
-- **Action** (600, 17px, 0.01em): Mark complete and the Finished button.
+- **Body** (400, 18px/28px, the base size): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
+- **Label** (600, 16px/24px, Label Brown): group labels in the reading options, counts and percentages ("14 of 22 steps done", "3 of 8 ready").
+- **Group heading** (600, 18px/24px, Label Brown): the heading above a group of controls or rows on the overview and in the steps list (Select instructions type, Tools, Materials, a section in the steps list).
+- **Action** (600, 18px, 0.01em): Mark complete and the Finished button.
 
 ### Named Rules
 **The One Size Rule.** All description paragraphs share one size. Emphasis comes from the title and layout, never from varying body size.
@@ -202,8 +202,8 @@ Gently rounded and consistent: 8px for small controls and rows, 10px inside segm
 Four styles. A screen has at most one solid chestnut button.
 - **Primary:** Chestnut fill, white 17px/600 text, 12px radius, 52px tall on the reader and overview (44px elsewhere). Hover Chestnut Ink; pressed `#260d08`. White on chestnut is 7.42:1.
 - **Secondary:** 2px chestnut outline, Chestnut Ink text, no fill, same size and radius. Hover a Blush tint (white at 60% on the Blush band); pressed `#f6d9d2`. Not used on the overview or reader at present.
-- **Ghost:** no border or fill, chestnut 16px/500, 44px tall, 8px radius. Hover Blush tint; pressed `#f6d9d2`. With a chevron it is a way back ("‹ Projects"). Without an icon it is a main navigation item: the page you are on has `aria-current="page"` and shows Chestnut Ink 600 text with a 2px underline, no fill. The menu holds one item, Projects, and stays on one line down to 320px.
-- **Text link:** chestnut 16px/400 underlined, 44px hit area. Hover Chestnut Ink with a 2px underline; pressed adds a Blush tint.
+- **Ghost:** no border or fill, chestnut 18px/500, 44px tall, 8px radius. Hover Blush tint; pressed `#f6d9d2`. With a chevron it is a way back ("‹ Projects"). Without an icon it is a main navigation item: the page you are on has `aria-current="page"` and shows Chestnut Ink 600 text with a 2px underline, no fill. The menu holds one item, Projects, and stays on one line down to 320px.
+- **Text link:** chestnut 18px/400 underlined, 44px hit area. Hover Chestnut Ink with a 2px underline; pressed adds a Blush tint.
 - **All states:** focus is a 3px Chestnut Ink outline (2px offset on filled buttons, 1px on ghost and link); disabled is 45% opacity.
 - **Completed toggle:** the same button, same place and size, with a 2px Done Green outline, paper fill, a check and "Completed" at left and "Undo" at right; `aria-pressed` is true.
 - **Splash (Finished):** Saffron fill with Chestnut Ink text; focus outline is white.
@@ -224,7 +224,7 @@ Four styles. A screen has at most one solid chestnut button.
 - **Style:** a 48px bar on Paper: "‹ Overview" at left, the project name as the centred h1, an icon-only Lucide menu at right. Under it an 8px pill progress bar (Hairline track, chestnut fill) and a Label Brown percentage.
 
 ### Project overview
-- **Style:** on Paper, in the reader's 720px column. A "‹ Projects" bar, then a 104×78 photo thumbnail beside the project name with "14 of 22 steps done" under it, the reader's progress bar, and the "Select instructions type" control with one line saying what each level shows. The way in is a blush band with hairline edges (like the current row in the steps list): step numeral and title on one baseline, then one chestnut button, "Continue" or "Start project", and a ghost "Start over" button that clears all progress at once, with no confirmation. When some steps are done a plain line, "Continue where you left off", sits above the step. When every step is done the band turns green (#eef2e4 ground, 2px Done Green top and bottom edges) and reads "Congratulations, you finished this project." centred above the ghost Start over button. "What you'll need" and "Skills you'll learn" are hairline sections with a Playfair title and a one-line hint. Both start open every time the page is visited; opening or closing one is not remembered; checklist rows have no rules between them, and may show a 14px recommendation under the name (only for the needle, fabric, thread and stuffing) and, for Beginner readers, a small "Tips" link that opens the matching tip from one of the steps (same words as the step) in a Blush panel, with links to that tip's resource page and to the step; ticked items turn done-green; skill pills are 36px tall. Button text is as short as it can be and never repeats the heading.
+- **Style:** on Paper, in the reader's 720px column. A "‹ Projects" bar, then a 104×78 photo thumbnail beside the project name with "14 of 22 steps done" under it, the reader's progress bar, and the "Select instructions type" control with one line saying what each level shows. The way in is a blush band with hairline edges (like the current row in the steps list): step numeral and title on one baseline, then one chestnut button, "Continue" or "Start project", and a ghost "Start over" button that clears all progress at once, with no confirmation. When some steps are done a plain line, "Continue where you left off", sits above the step. When every step is done the band turns green (#eef2e4 ground, 2px Done Green top and bottom edges) and reads "Congratulations, you finished this project." centred above the ghost Start over button. "What you'll need" and "Skills you'll learn" are hairline sections with a Playfair title and a one-line hint. Both start open every time the page is visited; opening or closing one is not remembered; checklist rows have no rules between them, and may show a 16px recommendation under the name (only for the needle, fabric, thread and stuffing) and, for Beginner readers, a small "Tips" link that opens the matching tip from one of the steps (same words as the step) in a Blush panel, with links to that tip's resource page and to the step; ticked items turn done-green; skill pills are 36px tall. Button text is as short as it can be and never repeats the heading.
 
 ### Finished splash (signature)
 A full chestnut screen with no header: a stitched check illustration (saffron running-stitch ring, cream disc, chestnut check that draws itself, dotted thread and needle, scattered flecks), "You made it", one line of generic copy and one saffron "View other projects" button. Copy and picture are the same for every project. Motion runs once and is off for reduced motion.

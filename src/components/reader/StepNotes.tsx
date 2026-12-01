@@ -83,7 +83,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 aria-expanded={open}
                 aria-controls={bodyId}
                 onClick={() => toggleOne(note.id)}
-                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control py-2 text-left text-body leading-5 font-semibold text-chestnut-label outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
+                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control py-2 text-left text-body leading-6 font-semibold text-chestnut-label outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
               >
                 <span className="inline-flex items-center gap-2">
                   <Icon className="size-4 shrink-0" aria-hidden="true" />
