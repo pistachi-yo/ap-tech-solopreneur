@@ -1,5 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router'
+import { BackButton } from '@/components/patterns/BackButton'
 import { ModeToggle } from '@/components/patterns/ModeToggle'
 import { Progress } from '@/components/reader/Progress'
 import { cn } from '@/lib/utils'
@@ -35,13 +34,13 @@ export function ProjectHero({
           photo && 'md:grid-cols-[minmax(0,1fr)_360px] md:gap-x-10',
         )}
       >
-        <Link
+        <BackButton
           to="/projects"
-          className="link-light inline-flex min-h-11 items-center gap-2 justify-self-start text-body font-semibold md:col-start-1"
+          onDark
+          className="justify-self-start md:col-start-1"
         >
-          <ArrowLeft className="size-5" aria-hidden="true" />
           Back to projects
-        </Link>
+        </BackButton>
 
         {photo && (
           // On a phone the photo sits between the way back and the title; from

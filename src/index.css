@@ -60,8 +60,7 @@
  * Text links (one style everywhere). Chestnut and underlined; on hover it
  * darkens to ink and the underline thickens; pressed adds a light tint.
  * The side padding and matching negative margin give the tint room without
- * moving the text. `link-light` is the same on chestnut-primary, where a tint
- * would cost contrast, so pressed turns the underline saffron instead.
+ * moving the text.
  * `nav-link` is for the main navigation: nothing at rest, hover and pressed only.
  */
 @utility link {
@@ -84,28 +83,6 @@
   }
   &:focus-visible {
     outline: 3px solid var(--color-chestnut-900);
-    outline-offset: 1px;
-  }
-}
-
-@utility link-light {
-  color: #fff;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  border-radius: var(--radius-control);
-  padding-inline: 4px;
-  margin-inline: -4px;
-  outline: none;
-  &:hover {
-    text-decoration-thickness: 2px;
-  }
-  &:active {
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--color-saffron-primary);
-  }
-  &:focus-visible {
-    outline: 3px solid #fff;
     outline-offset: 1px;
   }
 }

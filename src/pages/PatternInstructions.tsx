@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
+import { BackButton } from '@/components/patterns/BackButton'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
 import { LegacyInstructionsRedirect } from '@/components/patterns/LegacyInstructionsRedirect'
 import { ContinueCard, type ContinueMode } from '@/components/patterns/ContinueCard'
@@ -91,13 +91,9 @@ function Overview({ slug }: { slug: string | null }) {
 
       {!instructionsView && (
         <main className="mx-auto max-w-4xl px-3 pt-8 pb-6 sm:px-6">
-          <Link
-            to="/projects"
-            className="link mb-6 inline-flex min-h-11 items-center gap-2 text-body font-semibold"
-          >
-            <ArrowLeft className="size-5" aria-hidden="true" />
+          <BackButton to="/projects" className="mb-6">
             Back to projects
-          </Link>
+          </BackButton>
 
           {loading && (
             <div className="flex flex-col gap-6" aria-busy="true">

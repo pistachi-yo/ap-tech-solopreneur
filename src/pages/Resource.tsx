@@ -1,6 +1,6 @@
-import { ArrowLeft } from 'lucide-react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
+import { BackButton } from '@/components/patterns/BackButton'
 import { MarkdownBody } from '@/components/resources/MarkdownBody'
 import { Button } from '@/components/ui/button'
 import { useResource } from '@/hooks/useResource'
@@ -26,13 +26,9 @@ export default function Resource() {
     <div className="min-h-svh bg-chestnut-tertiary">
       <Header />
       <main className="mx-auto max-w-3xl px-3 py-8 sm:px-6">
-        <Link
-          to={back}
-          className="link mb-6 inline-flex min-h-11 items-center gap-2 text-body font-semibold"
-        >
-          <ArrowLeft className="size-5" aria-hidden="true" />
+        <BackButton to={back} className="mb-6">
           {back === '/projects' ? 'Back to projects' : 'Back to the project'}
-        </Link>
+        </BackButton>
 
         {loading && (
           <div className="flex flex-col gap-4" aria-busy="true">
