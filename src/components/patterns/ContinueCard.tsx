@@ -92,8 +92,10 @@ export function ContinueCard({
     return saved
   }
 
+  // The serif title style, without a size: the step title and the finished
+  // heading each set their own so the two sizes never fight in the stylesheet.
   const heading =
-    'font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900'
+    'font-heading font-normal tracking-[-0.005em] text-balance text-chestnut-900'
 
   return (
     <section
@@ -109,7 +111,7 @@ export function ContinueCard({
       {mode === 'again' ? (
         <>
           <h2
-            className={`${heading} text-[26px] leading-8 break-words sm:text-[30px] sm:leading-[38px]`}
+            className={`${heading} text-step break-words sm:text-[30px] sm:leading-[38px]`}
           >
             Congratulations, you finished this project.
           </h2>
@@ -128,7 +130,7 @@ export function ContinueCard({
             >
               {step.step_number}
             </span>
-            <h2 className={heading}>
+            <h2 className={`${heading} text-[30px] leading-[38px]`}>
               <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
               {step.title ? ' ' : null}
               {step.title}
