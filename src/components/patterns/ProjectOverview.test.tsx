@@ -1,7 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
+
+vi.mock('@/lib/auth', () => ({
+  useAuth: () => ({ user: null, signOut: async () => {} }),
+}))
 
 describe('ProjectOverview stage links', () => {
   it('links a stage to its first step in the reader', () => {
