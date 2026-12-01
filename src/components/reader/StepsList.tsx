@@ -1,0 +1,117 @@
+import { Check } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Link } from 'react-router'
+import { groupSteps } from '@/lib/stepGroups'
+import { stepPath } from '@/lib/stepNav'
+import { cn } from '@/lib/utils'
+import type { PatternSection, PatternStep } from '@/types/database'
+
+interface StepsListProps {
+  slug: string
+  steps: PatternStep[]
+  sections: PatternSection[]
+  currentId: number
+  completedIds: Set<number>
+  // Called after a step is chosen, so the menu or popover around the list can close.
+  onNavigate: () => void
+  className?: string
+}
+
+// The list of every step, grouped by stage. It owns its title ("Steps") and the
+// reader's position ("15 of 22"). Every title stays on one row and truncates.
+// The current step is a tinted row with bold text (and aria-current), never a tag.
+export function StepsList({
+  slug,
+  steps,
+  sections,
+  currentId,
+  completedIds,
+  onNavigate,
+  className,
+}: StepsListProps) {
+  const currentRef = useRef<HTMLAnchorElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const position = steps.findIndex((step) => step.id === currentId) + 1
+  const groups = groupSteps(steps, sections)
+
+  // Opens with the current step in view and focused, so a keyboard user starts
+  // where they are.
+  useEffect(() => {
+    const row = currentRef.current
+    const scroller = scrollRef.current
+    if (!row || !scroller) return
+    // Scroll only the list. scrollIntoView would also scroll the popover or
+    // menu around it and push the "Steps" title out of view.
+    scroller.scrollTop = row.offsetTop - (scroller.clientHeight - row.offsetHeight) / 2
+    row.focus({ preventScroll: true })
+  }, [])
+
+  return (
+    <section
+      aria-label="Steps"
+      className={cn('flex min-h-0 flex-col rounded-card bg-white text-chestnut-900', className)}
+    >
+      <div className="flex shrink-0 items-baseline justify-between border-b border-brand-border/30 px-4 pt-3 pb-2">
+        <h2 className="font-heading text-step font-normal">Steps</h2>
+        <p className="text-body text-chestnut-label">
+          {position} of {steps.length}
+        </p>
+      </div>
+      <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        {groups.map((group) => {
+          const done = group.steps.filter((step) => completedIds.has(step.id)).length
+          return (
+            <div key={group.key}>
+              {group.title && (
+                <h3 className="flex items-baseline justify-between px-2 pt-5 pb-1 text-body leading-5 font-semibold text-chestnut-label">
+                  <span>{group.title}</span>
+                  <span className="font-normal">
+                    {done} of {group.steps.length} done
+                  </span>
+                </h3>
+              )}
+              <ol>
+                {group.steps.map((step) => {
+                  const current = step.id === currentId
+                  const complete = completedIds.has(step.id)
+                  return (
+                    <li key={step.id}>
+                      <Link
+                        ref={current ? currentRef : undefined}
+                        to={stepPath(slug, step.step_number)}
+                        aria-current={current ? 'step' : undefined}
+                        onClick={onNavigate}
+                        className={cn(
+                          'flex min-h-12 items-center gap-2.5 rounded-control px-2 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
+                          current && 'bg-chestnut-tertiary font-semibold',
+                        )}
+                      >
+                        <span className="w-6 shrink-0 text-right tabular-nums">
+                          {step.step_number}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate">
+                          {step.title ?? `Step ${step.step_number}`}
+                        </span>
+                        {complete && (
+                          <>
+                            <span
+                              aria-hidden="true"
+                              className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
+                            >
+                              <Check className="size-3.5" />
+                            </span>
+                            <span className="sr-only">(completed)</span>
+                          </>
+                        )}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}

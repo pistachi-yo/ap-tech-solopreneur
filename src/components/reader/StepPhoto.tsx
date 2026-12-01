@@ -1,0 +1,133 @@
+import { X, ZoomIn } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+
+interface StepPhotoProps {
+  src: string | null
+  alt: string
+  credit: string | null
+  // Called with whether the photo is on screen, so the reader can pin a
+  // thumbnail strip once it scrolls away. Must be a stable function.
+  onVisibilityChange: (visible: boolean) => void
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  // False renders only the full-screen viewer (the photo itself is shown as a
+  // strip elsewhere), as in Experienced mode.
+  inline?: boolean
+}
+
+// The step photo with a full-screen viewer. The whole photo is the enlarge
+// button; the small icon in the corner is only a cue. A missing or broken photo
+// renders nothing at all (no placeholder block). The parent passes
+// `key={step.id}` so a failed load does not carry over to the next step.
+export function StepPhoto({
+  src,
+  alt,
+  credit,
+  onVisibilityChange,
+  open,
+  onOpenChange,
+  inline = true,
+}: StepPhotoProps) {
+  const [failed, setFailed] = useState(false)
+  const frameRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+  const show = Boolean(src) && !failed
+
+  useEffect(() => {
+    const frame = frameRef.current
+    if (!inline || !show || !frame || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => {
+      onVisibilityChange(entry.isIntersecting)
+    })
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [inline, show, onVisibilityChange])
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (open && !dialog.open) {
+      opener.current = document.activeElement as HTMLElement | null
+      if (typeof dialog.showModal === 'function') dialog.showModal()
+      else dialog.setAttribute('open', '')
+    } else if (!open && dialog.open) {
+      if (typeof dialog.close === 'function') dialog.close()
+      else dialog.removeAttribute('open')
+      opener.current?.focus()
+    }
+  }, [open])
+
+  if (!show) return null
+
+  return (
+    <>
+      {inline && (
+        <button
+          ref={frameRef}
+          type="button"
+          aria-label="Enlarge photo"
+          onClick={() => onOpenChange(true)}
+          className="relative block w-full shrink-0 cursor-zoom-in overflow-hidden rounded-control outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+        >
+          <img
+            src={src ?? undefined}
+            alt={alt}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            // 21:9 on phones. From 768px up the photo is capped so at least four
+            // lines of the step stay visible beneath it.
+            className="aspect-[21/9] w-full object-cover @3xl:aspect-auto @3xl:h-auto @3xl:max-h-[max(120px,calc(100svh-544px))]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full bg-white text-chestnut-900 shadow"
+          >
+            <ZoomIn className="size-[15px]" />
+          </span>
+        </button>
+      )}
+
+      <dialog
+        ref={dialogRef}
+        aria-label={`${alt}, enlarged`}
+        onClose={() => {
+          onOpenChange(false)
+          opener.current?.focus()
+        }}
+        // Escape closes it natively. A click on the backdrop lands on the dialog
+        // itself, so that closes it too (only visible on screens over 1440px).
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onOpenChange(false)
+        }}
+        className="m-auto h-svh max-h-svh w-screen max-w-[1440px] bg-black p-0 text-white backdrop:bg-black/80"
+      >
+        {/* Full screen, up to 1440px wide. Clicking the empty space around the
+            photo closes it as well. */}
+        <div
+          className="flex h-full flex-col items-center justify-center gap-3 p-4"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onOpenChange(false)
+          }}
+        >
+          <img
+            src={src ?? undefined}
+            alt={alt}
+            // Lets the browser's own pinch-to-zoom work on the enlarged photo.
+            style={{ touchAction: 'pinch-zoom' }}
+            className="min-h-0 max-w-full flex-1 object-contain"
+          />
+          {credit && <p className="shrink-0 text-body text-white">{credit}</p>}
+        </div>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => onOpenChange(false)}
+          className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-white text-chestnut-900 shadow outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </button>
+      </dialog>
+    </>
+  )
+}

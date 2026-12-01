@@ -15,6 +15,10 @@
   --color-brand-border: #ca9a91;
   /* Warm accent for "coming soon" states; chestnut-900 text on it is 9.56:1 (WCAG AAA needs 7:1). */
   --color-saffron-primary: #f2b84b;
+  /* Stronger saffron for small decorative rules only (never text or controls). */
+  --color-saffron-strong: #d9962b;
+  /* Small uppercase labels on white (Step 15, Why, Tip, Watch out). */
+  --color-chestnut-label: #6b4a40;
 
   /* Fonts */
   --font-heading: "Playfair Display", Georgia, serif;
@@ -22,6 +26,10 @@
 
   /* Radius (Figma: radius-lg = 10px) */
   --radius-lg: 10px;
+  /* The reader uses two corner sizes: 8px for controls, rows and neighbour
+     cards, 16px for cards and panels (rounded-control, rounded-card). */
+  --radius-control: 8px;
+  --radius-card: 16px;
 
   /*
    * Wide breakpoint: adds a `wide:` variant that applies from 1440px up.
@@ -40,6 +48,13 @@
   --text-body--line-height: 24px;
   --text-body-sm: 14px;
   --text-body-sm--line-height: 20px;
+  /* Step reader, major third scale from a 16px base: 16 (text-body), 20, 25, 31.25. */
+  --text-reader: 20px;
+  --text-reader--line-height: 30px;
+  --text-step: 25px;
+  --text-step--line-height: 30px;
+  --text-step-lg: 31.25px;
+  --text-step-lg--line-height: 38px;
 }
 
 @layer base {
