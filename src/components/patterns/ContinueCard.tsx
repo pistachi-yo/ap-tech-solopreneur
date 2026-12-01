@@ -41,18 +41,18 @@ function StartOver({ onRestart }: { onRestart: () => Promise<boolean> }) {
   }
 
   return (
-    <div className="mt-3">
+    <div className="mt-3 flex flex-col items-center">
       <Button
         type="button"
         variant="ghost"
         disabled={busy}
         onClick={() => void restart()}
-        className="-ml-3 hover:bg-white/60"
+        className="hover:bg-white/60"
       >
         Start over
       </Button>
       {failed && (
-        <p role="alert" className="mt-1 text-body">
+        <p role="alert" className="mt-1 text-center text-body">
           Couldn’t clear your progress. Try again.
         </p>
       )}
