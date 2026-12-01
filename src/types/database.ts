@@ -110,7 +110,6 @@ export type Database = {
           id: number
           kind: string
           name: string
-          note: string | null
           optional: boolean
           pattern_id: number
           position: number
@@ -122,7 +121,6 @@ export type Database = {
           id?: number
           kind: string
           name: string
-          note?: string | null
           optional?: boolean
           pattern_id: number
           position?: number
@@ -134,7 +132,6 @@ export type Database = {
           id?: number
           kind?: string
           name?: string
-          note?: string | null
           optional?: boolean
           pattern_id?: number
           position?: number

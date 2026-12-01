@@ -106,7 +106,6 @@ export function ProjectOverview({
                         item={item}
                         checked={checkedIds.has(item.id)}
                         onToggle={onToggleItem}
-                        showTips={!experienced}
                       />
                     ))}
                   </ul>

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
@@ -20,8 +19,8 @@ function stubWide(wide: boolean) {
 }
 
 const checklist: ChecklistEntry[] = [
-  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
-  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
+  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', optional: false, position: 0, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
+  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', optional: false, position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
 ]
 const skills: SkillEntry[] = [
   {
@@ -55,7 +54,6 @@ const withTips: ChecklistEntry[] = [
     pattern_id: 1,
     kind: 'material',
     name: 'Sewing machine needle',
-    note: null,
     optional: false,
     position: 2,
     recommendations: 'Universal, size 90/14',
@@ -144,20 +142,9 @@ describe('ProjectOverview', () => {
     expect(screen.queryByText(/Recommended/)).not.toBeInTheDocument()
   })
 
-  it('keeps the tip from the step behind a Tips link for beginners, with a link to its resource', async () => {
+  it('has no Tips link, for beginners or experienced readers', () => {
     setup({ items: withTips })
-    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Tips' }))
-    expect(screen.getByText(/eight hours/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Needles' })).toHaveAttribute('href', '/resources/needles')
-    expect(screen.queryByRole('link', { name: /^Step \d+$/ })).not.toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Hide tips' }))
-    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
-  })
-
-  it('hides tips for experienced readers but keeps the recommendation', () => {
-    setup({ items: withTips, experienced: true })
     expect(screen.queryByRole('button', { name: 'Tips' })).not.toBeInTheDocument()
-    expect(screen.getByText('Universal, size 90/14')).toBeInTheDocument()
+    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
   })
 })
