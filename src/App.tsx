@@ -4,6 +4,7 @@ import PatternInstructions from './pages/PatternInstructions'
 import StepReader from './pages/StepReader'
 import Patterns from './pages/Patterns'
 import Resource from './pages/Resource'
+import Profile from './pages/Profile'
 import SignIn from './pages/SignIn'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           element={<StepReader />}
         />
         <Route path="/resources/:slug" element={<Resource />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="/sign-in" element={<SignIn />} />
       </Routes>
     </BrowserRouter>

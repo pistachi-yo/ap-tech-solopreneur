@@ -4,13 +4,12 @@
 
 import { CircleUserRound } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
+import { ICON_BUTTON } from '@/components/landing/iconButton'
+import { ProfileMenu } from '@/components/landing/ProfileMenu'
 import { useAuth } from '@/lib/auth'
 
-const ICON_BUTTON =
-  'flex size-11 items-center justify-center rounded-lg hover:bg-white/60 active:bg-white focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900'
-
 export function Header() {
-  const { user, signOut } = useAuth()
+  const { user } = useAuth()
   const location = useLocation()
 
   return (
@@ -29,21 +28,8 @@ export function Header() {
             Projects
           </Link>
 
-          {user && (
-            <button
-              type="button"
-              onClick={() => void signOut()}
-              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
-            >
-              Sign out
-            </button>
-          )}
-
           {user ? (
-            // The profile icon has no page behind it yet.
-            <button type="button" aria-label="Profile" className={ICON_BUTTON}>
-              <CircleUserRound className="size-6" aria-hidden="true" />
-            </button>
+            <ProfileMenu />
           ) : (
             // Signed out, the icon is the way in: no separate Sign in link.
             <Link
