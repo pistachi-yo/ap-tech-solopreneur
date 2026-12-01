@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Per-developer settings
+.claude/settings.local.json
+.impeccable/config.local.json
