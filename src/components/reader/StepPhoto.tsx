@@ -84,9 +84,9 @@ export function StepPhoto({
           />
           <span
             aria-hidden="true"
-            className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full bg-white text-chestnut-900 shadow"
+            className="absolute right-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-paper/90 text-chestnut-label"
           >
-            <ZoomIn className="size-[15px]" />
+            <ZoomIn className="size-5" />
           </span>
         </button>
       )}

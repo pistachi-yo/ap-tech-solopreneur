@@ -9,6 +9,7 @@ export function makeStep(
     description: `Description of step ${stepNumber}.`,
     id: stepNumber * 10,
     image_credit: null,
+    image_alt: null,
     image_url: null,
     pattern_id: 1,
     section_id: null,

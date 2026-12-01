@@ -171,23 +171,21 @@ export default function StepReader() {
   const hasPhoto = Boolean(step.image_url)
   const completed = completedIds.has(step.id)
 
-  const panel = (
-    <ReaderPanel
-      slug={slug}
-      steps={steps}
-      sections={sections}
-      currentStepId={step.id}
-      finishedCurrent={false}
-      completedIds={completedIds}
-      experienced={experienced}
-      onExperiencedChange={setExperienced}
-      textSize={textSize}
-      onTextSizeChange={setTextSize}
-      stayAwake={stayAwake}
-      onStayAwakeChange={setStayAwake}
-      onNavigate={() => setSheetOpen(false)}
-    />
-  )
+  const panelProps = {
+    slug,
+    steps,
+    sections,
+    currentStepId: step.id,
+    finishedCurrent: false,
+    completedIds,
+    experienced,
+    onExperiencedChange: setExperienced,
+    textSize,
+    onTextSizeChange: setTextSize,
+    stayAwake,
+    onStayAwakeChange: setStayAwake,
+    onNavigate: () => setSheetOpen(false),
+  }
 
   return (
     <StepReaderView
@@ -198,12 +196,12 @@ export default function StepReader() {
           projectName={pattern.pattern_name}
           percent={percent}
           overviewHref={overview}
-          sheet={wide ? null : panel}
+          sheet={wide ? null : <ReaderPanel {...panelProps} />}
           sheetOpen={sheetOpen}
           onSheetOpenChange={setSheetOpen}
         />
       }
-      aside={wide ? panel : null}
+      aside={wide ? <ReaderPanel {...panelProps} showTitle /> : null}
       prev={
         prevStep ? (
           <StepSnippet
@@ -230,7 +228,7 @@ export default function StepReader() {
         <StepPhoto
           key={step.id}
           src={step.image_url}
-          alt={title ?? ''}
+          alt={step.image_alt ?? title ?? ''}
           credit={step.image_credit}
           open={viewerOpen}
           onOpenChange={onViewerChange}

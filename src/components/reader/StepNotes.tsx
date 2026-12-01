@@ -54,7 +54,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
   }
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="mt-1 flex flex-col">
       {notes.length > 1 && (
         // Grouped with the boxes: 8px above the first one. The ::after keeps the
         // tap target at 44px.
@@ -75,7 +75,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
         return (
           <section
             key={note.id}
-            className="rounded-control border border-brand-border bg-white"
+            className="border-t border-hairline"
           >
             <h2 className="m-0">
               <button
@@ -83,7 +83,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 aria-expanded={open}
                 aria-controls={bodyId}
                 onClick={() => toggleOne(note.id)}
-                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-control px-3 py-2 text-left text-body leading-5 font-semibold text-chestnut-label outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
+                className="flex min-h-12 w-full items-center justify-between gap-3 rounded-control py-2 text-left text-body leading-5 font-semibold text-chestnut-label outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
               >
                 <span className="inline-flex items-center gap-2">
                   <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -98,8 +98,8 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 />
               </button>
             </h2>
-            <div id={bodyId} hidden={!open} className="px-3 pb-3 text-chestnut-900">
-              <p className="text-body">{note.body}</p>
+            <div id={bodyId} hidden={!open} className="pb-3 text-chestnut-900">
+              <p>{note.body}</p>
               {noteLinks.length > 0 && (
                 <ul className="mt-1 flex flex-col">
                   {noteLinks.map((link) => (

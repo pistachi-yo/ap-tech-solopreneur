@@ -158,6 +158,7 @@ export type Database = {
           created_at: string
           description: string
           id: number
+          image_alt: string | null
           image_credit: string | null
           image_url: string | null
           pattern_id: number
@@ -170,6 +171,7 @@ export type Database = {
           created_at?: string
           description: string
           id?: number
+          image_alt?: string | null
           image_credit?: string | null
           image_url?: string | null
           pattern_id: number
@@ -182,6 +184,7 @@ export type Database = {
           created_at?: string
           description?: string
           id?: number
+          image_alt?: string | null
           image_credit?: string | null
           image_url?: string | null
           pattern_id?: number
