@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { groupSteps } from '@/lib/stepGroups'
 import { stepPath } from '@/lib/stepNav'
 import { cn } from '@/lib/utils'
 import type { PatternSection, PatternStep } from '@/types/database'
@@ -14,34 +15,6 @@ interface StepsListProps {
   // Called after a step is chosen, so the menu or popover around the list can close.
   onNavigate: () => void
   className?: string
-}
-
-interface Group {
-  key: string
-  sectionId: number | null
-  title: string | null
-  steps: PatternStep[]
-}
-
-// Consecutive steps in the same stage share a group; steps with no stage sit in
-// a group with no heading.
-export function groupSteps(steps: PatternStep[], sections: PatternSection[]): Group[] {
-  const titles = new Map(sections.map((section) => [section.id, section.title]))
-  const groups: Group[] = []
-  for (const step of steps) {
-    const last = groups[groups.length - 1]
-    if (last && last.sectionId === step.section_id) {
-      last.steps.push(step)
-    } else {
-      groups.push({
-        key: `${step.section_id ?? 'none'}-${step.id}`,
-        sectionId: step.section_id,
-        title: step.section_id === null ? null : (titles.get(step.section_id) ?? null),
-        steps: [step],
-      })
-    }
-  }
-  return groups
 }
 
 // The list of every step, grouped by stage. It owns its title ("Steps") and the

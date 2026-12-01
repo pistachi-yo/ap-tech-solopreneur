@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
-import { StepsList, groupSteps } from '@/components/reader/StepsList'
+import { StepsList } from '@/components/reader/StepsList'
+import { groupSteps } from '@/lib/stepGroups'
 import type { PatternSection, PatternStep } from '@/types/database'
 
 function step(n: number, sectionId: number | null, title: string | null = `Title ${n}`) {
