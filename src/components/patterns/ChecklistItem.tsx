@@ -10,6 +10,8 @@ interface ChecklistItemRowProps {
   onToggle: (itemId: number) => Promise<void>
 }
 
+// One hairline-ruled row. Ticked items turn done-green, the same green as a
+// completed step.
 export function ChecklistItemRow({
   item,
   checked,
@@ -28,22 +30,24 @@ export function ChecklistItemRow({
   }
 
   return (
-    <li>
+    <li className="border-t border-hairline">
       <button
         type="button"
         role="checkbox"
         aria-checked={checked}
         onClick={handleClick}
-        className="flex min-h-11 w-full items-start gap-3 rounded-control py-2.5 text-left outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+        className="flex min-h-13 w-full items-start gap-3 py-3.5 text-left outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
       >
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-6 shrink-0 items-center justify-center rounded-control border border-chestnut-primary',
-            checked ? 'bg-chestnut-primary text-white' : 'bg-white',
+            'flex size-6 shrink-0 items-center justify-center rounded-control border-2',
+            checked
+              ? 'border-done bg-done text-white'
+              : 'border-chestnut-primary bg-paper',
           )}
         >
-          {checked && <Check className="size-4" />}
+          {checked && <Check className="size-4" strokeWidth={2.5} />}
         </span>
         <span className="min-w-0 text-body">
           {item.name}

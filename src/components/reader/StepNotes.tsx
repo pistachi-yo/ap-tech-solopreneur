@@ -54,7 +54,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
   }
 
   return (
-    <div className="mt-1 flex flex-col">
+    <div className="flex flex-col">
       {notes.length > 1 && (
         // Grouped with the boxes: 8px above the first one. The ::after keeps the
         // tap target at 44px.

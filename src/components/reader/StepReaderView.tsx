@@ -44,10 +44,12 @@ function useMoreBelow(contentKey: string | number) {
 }
 
 // Layout only. One centred column, 720px at most, from the top: the bar, the
-// photo (taking whatever height is left), the step number and title (fixed),
-// and the description. Only the description scrolls, with a fade and a visible
-// scrollbar, so the title is never pushed off screen. The footer is pinned:
-// Mark complete with Previous and Next beneath it.
+// photo (a 3:2 frame that gives way first on short screens), the step number
+// and title (fixed), and the description with its notes. Only the description
+// scrolls, with a fade and a visible scrollbar, so the title is never pushed
+// off screen. Spacing steps are 28px under the photo, 16px under the title and
+// 20px between paragraphs and notes. The footer is pinned: Mark complete with
+// Previous and Next beneath it.
 export function StepReaderView({
   contentKey,
   bar,
@@ -79,11 +81,11 @@ export function StepReaderView({
         {bar}
         <main
           key={contentKey}
-          className="mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col gap-5 px-6 pt-4"
+          className="mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col gap-7 px-6 pt-5"
         >
           {photoRow}
           {photo}
-          <div className="flex min-h-0 flex-[0_1_auto] flex-col gap-3">
+          <div className="flex min-h-0 flex-[0_0.25_auto] flex-col gap-4">
             {heading}
             <div className="relative flex min-h-0 flex-[0_1_auto] flex-col">
               <div
@@ -93,7 +95,7 @@ export function StepReaderView({
                 tabIndex={0}
                 aria-label="Step instructions"
                 style={textStyle}
-                className="reader-scroll flex min-h-0 flex-[0_1_auto] flex-col gap-3 overflow-y-auto outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+                className="reader-scroll flex min-h-0 flex-[0_1_auto] flex-col gap-5 overflow-y-auto outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
               >
                 {content}
               </div>

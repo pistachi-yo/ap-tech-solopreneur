@@ -1,85 +1,70 @@
-import { BackButton } from '@/components/patterns/BackButton'
-import { ModeToggle } from '@/components/patterns/ModeToggle'
 import { Progress } from '@/components/reader/Progress'
-import { cn } from '@/lib/utils'
+import { Segmented } from '@/components/reader/Segmented'
 import type { Pattern } from '@/types/database'
 
 interface ProjectHeroProps {
   pattern: Pattern
   // null when there is nothing to show (signed out, or no steps yet).
   percent: number | null
+  // "14 of 22 steps done", shown under the name. Null with the bar.
+  doneLabel?: string | null
   experienced: boolean
   onExperiencedChange: (experienced: boolean) => void
 }
 
-// The chestnut band at the top of the overview: the way back, the project
-// name, and how far along you are. The mode toggle lives here because it
-// changes everything below and in the reader. White on chestnut-primary is
-// well above AAA for all text sizes.
+// The top of the overview, on paper like the reader: a small photo beside the
+// project name, how far along you are, and the experience level. The photo is
+// a thumbnail so the way into the steps stays on the first screen.
 export function ProjectHero({
   pattern,
   percent,
+  doneLabel = null,
   experienced,
   onExperiencedChange,
 }: ProjectHeroProps) {
   const photo = pattern.image_url
   return (
-    <section
-      aria-labelledby="project-title"
-      className="bg-chestnut-primary text-white"
-    >
-      <div
-        className={cn(
-          'mx-auto grid max-w-4xl px-4 pt-6 pb-14 sm:px-6 md:pt-8 md:pb-[72px]',
-          photo && 'md:grid-cols-[minmax(0,1fr)_360px] md:gap-x-10',
-        )}
-      >
-        <BackButton
-          to="/projects"
-          onDark
-          className="justify-self-start md:col-start-1"
-        >
-          Back to projects
-        </BackButton>
-
-        {photo && (
-          // On a phone the photo sits between the way back and the title; from
-          // 768px it moves to the right, beside the title and progress.
-          <img
-            src={photo}
-            alt={`The finished ${pattern.pattern_name}`}
-            className="mt-2 mb-4 aspect-video w-full rounded-card object-cover md:col-start-2 md:row-span-3 md:row-start-1 md:m-0 md:aspect-[4/3] md:self-center"
-          />
-        )}
-
-        <h1
-          id="project-title"
-          className="font-heading text-step-lg font-semibold md:col-start-1 md:mt-2 md:text-h1"
-        >
-          {pattern.pattern_name}
-        </h1>
-
-        <div className="mt-4 flex flex-col gap-4 md:col-start-1 md:mt-5 md:items-start">
-          {percent !== null && (
-            <Progress
-              percent={percent}
-              label="compact"
-              className="md:w-full md:max-w-[420px]"
+    <section aria-labelledby="project-title" className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center gap-4">
+          {photo && (
+            <img
+              src={photo}
+              alt={`The finished ${pattern.pattern_name}`}
+              className="h-[78px] w-[104px] shrink-0 rounded-xl border border-hairline bg-paper object-contain"
             />
           )}
-          <ModeToggle
-            experienced={experienced}
-            onChange={onExperiencedChange}
-            onDark
-            fullWidth
-            className="text-body font-normal md:inline-flex md:w-auto"
-          />
-          {experienced && (
-            <p className="text-body">
-              Additional tips and hints for beginners are hidden.
-            </p>
-          )}
+          <div className="flex min-w-0 flex-col gap-1">
+            <h1
+              id="project-title"
+              className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 md:text-[34px]"
+            >
+              {pattern.pattern_name}
+            </h1>
+            {doneLabel && (
+              <p className="text-body-sm font-semibold text-chestnut-label">{doneLabel}</p>
+            )}
+          </div>
         </div>
+        {percent !== null && <Progress percent={percent} label="compact" tone="onLight" />}
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <p className="text-body-sm font-semibold text-chestnut-label">Experience level</p>
+        <Segmented
+          label="Experience level"
+          value={experienced ? 'experienced' : 'beginner'}
+          onChange={(value) => onExperiencedChange(value === 'experienced')}
+          options={[
+            { value: 'beginner', content: 'Beginner' },
+            { value: 'experienced', content: 'Experienced' },
+          ]}
+        />
+        <p className="text-body text-chestnut-label">
+          {experienced
+            ? 'Steps only. Why, Tip and Watch out notes are hidden.'
+            : 'Includes Why, Tip and Watch out notes.'}
+        </p>
       </div>
     </section>
   )

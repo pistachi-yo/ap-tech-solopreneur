@@ -4,8 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
+let signedIn = false
 vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: null, signOut: async () => {} }),
+  useAuth: () => ({ user: signedIn ? { id: 'u1' } : null, signOut: async () => {} }),
 }))
 
 function stubWide(wide: boolean) {
@@ -49,6 +50,7 @@ function setup({ experienced = false, items = checklist, skillList = skills } = 
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  signedIn = false
 })
 
 describe('ProjectOverview', () => {
@@ -58,12 +60,27 @@ describe('ProjectOverview', () => {
     expect(screen.queryByRole('navigation', { name: 'Go to a stage' })).not.toBeInTheDocument()
   })
 
-  it('counts the items that are ready', () => {
+  it('counts the items that are ready when signed in', () => {
+    signedIn = true
     setup()
     expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
   })
 
-  it('opens What you’ll need on a wide screen and closes it on a phone', () => {
+  it('counts the items, and says ticks need an account, when signed out', () => {
+    stubWide(true)
+    setup()
+    expect(screen.getByText('2 items')).toBeInTheDocument()
+    expect(screen.getByText('Tap to tick things off. Sign in to keep your ticks.')).toBeInTheDocument()
+  })
+
+  it('names the two guides', () => {
+    stubWide(true)
+    setup()
+    expect(screen.getByRole('link', { name: 'Tools guide' })).toHaveAttribute('href', '/resources/sewing-tools-guide')
+    expect(screen.getByRole('link', { name: 'Materials guide' })).toHaveAttribute('href', '/resources/materials-guide')
+  })
+
+  it('opens What you’ll need on every screen', () => {
     stubWide(true)
     const wide = setup()
     expect(wide.container.querySelector('details')).toHaveAttribute('open')
@@ -71,7 +88,7 @@ describe('ProjectOverview', () => {
 
     stubWide(false)
     const phone = setup()
-    expect(phone.container.querySelector('details')).not.toHaveAttribute('open')
+    expect(phone.container.querySelector('details')).toHaveAttribute('open')
   })
 
   it('keeps Skills you’ll learn closed on every screen, with the count in its header', () => {
@@ -79,7 +96,7 @@ describe('ProjectOverview', () => {
     setup()
     const skillsCard = screen.getByRole('heading', { name: 'Skills you’ll learn' }).closest('details')
     expect(skillsCard).not.toHaveAttribute('open')
-    expect(screen.getByText('2 skills')).toBeInTheDocument()
+    expect(screen.getByText('2 skills · tap one for a short guide')).toBeInTheDocument()
   })
 
   it('links a skill to its page and leaves a skill without one as plain text', () => {
@@ -96,6 +113,6 @@ describe('ProjectOverview', () => {
 
   it('says "1 skill" for a single skill', () => {
     setup({ skillList: [skills[0]] })
-    expect(screen.getByText('1 skill')).toBeInTheDocument()
+    expect(screen.getByText('1 skill · tap it for a short guide')).toBeInTheDocument()
   })
 })

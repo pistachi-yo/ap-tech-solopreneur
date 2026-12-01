@@ -257,7 +257,7 @@ export function usePatternSteps(slug: string | null): UsePatternStepsResult {
   const current = loaded?.slug === slug ? loaded : null
   const error =
     failedSlug === slug && !current
-      ? 'Could not load this project. Please try again.'
+      ? 'Couldn’t load this project. Check your connection and try again.'
       : null
 
   return {

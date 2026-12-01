@@ -175,7 +175,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 
 ## Layout
 
-A single centred reading column, 720px at most, from the top: the bar, the photo (taking whatever height is left, never under 120px), the numeral and title (fixed), then the description (the only part that scrolls, with a bottom fade and a visible scrollbar). The footer is pinned: Mark complete on top, Previous and Next beneath it as two text halves split by a hairline. Gutters are 24px; stacks are 20px; list rows are 52px.
+A single centred reading column, 720px at most, from the top: the bar, the photo (a 3:2 frame, never taller than 40% of the screen, the first part to shrink and never under 120px), the numeral and title (fixed), then the description and its notes (the only part that scrolls, with a bottom fade and a visible scrollbar). Space steps down the column: 28px under the photo, 16px under the title, 20px between paragraphs and notes. The footer is pinned: Mark complete on top, Previous and Next beneath it as two text halves split by a hairline. Gutters are 24px; stacks are 20px; list rows are 52px.
 
 On short screens (under 640px tall) the photo folds into a 56px "Tap to enlarge" row at the top. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
 
@@ -215,6 +215,9 @@ Gently rounded and consistent: 8px for small controls and rows, 10px inside segm
 
 ### Navigation (reader bar)
 - **Style:** a 48px bar on Paper: "‹ Overview" at left, the project name as the centred h1, an icon-only Lucide menu at right. Under it an 8px pill progress bar (Hairline track, chestnut fill) and a Label Brown percentage.
+
+### Project overview
+- **Style:** on Paper, in the reader's 720px column. A "‹ Projects" bar, then a 104×78 photo thumbnail beside the project name with "14 of 22 steps done" under it, the reader's progress bar, and the Experience level control with one line saying what each level shows. The way in is a blush band with hairline edges (like the current row in the steps list): step numeral and title on one baseline, then one chestnut button, "Continue" or "Start", and a "Start over" link that asks before it clears. When every step is done the band reads "You finished {project}" with only the Start over link. "What you'll need" and "Skills you'll learn" are hairline sections with a Playfair title and a one-line hint; ticked items turn done-green. Button text is as short as it can be and never repeats the heading.
 
 ### Finished splash (signature)
 A full chestnut screen with no header: a stitched check illustration (saffron running-stitch ring, cream disc, chestnut check that draws itself, dotted thread and needle, scattered flecks), "You made it", one line of generic copy and one saffron "View other projects" button. Copy and picture are the same for every project. Motion runs once and is off for reduced motion.
