@@ -114,7 +114,9 @@ export type Database = {
           optional: boolean
           pattern_id: number
           position: number
+          recommendations: string | null
           resource_id: number | null
+          tip_note_id: number | null
         }
         Insert: {
           id?: number
@@ -124,7 +126,9 @@ export type Database = {
           optional?: boolean
           pattern_id: number
           position?: number
+          recommendations?: string | null
           resource_id?: number | null
+          tip_note_id?: number | null
         }
         Update: {
           id?: number
@@ -134,7 +138,9 @@ export type Database = {
           optional?: boolean
           pattern_id?: number
           position?: number
+          recommendations?: string | null
           resource_id?: number | null
+          tip_note_id?: number | null
         }
         Relationships: [
           {

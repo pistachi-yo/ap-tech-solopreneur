@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
-import { Header } from '@/components/landing/Header'
-import { BackButton } from '@/components/patterns/BackButton'
+import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
 import { LegacyInstructionsRedirect } from '@/components/patterns/LegacyInstructionsRedirect'
 import { ContinueCard, type ContinueMode } from '@/components/patterns/ContinueCard'
@@ -61,22 +60,24 @@ function Overview({ slug }: { slug: string | null }) {
   else if (user && completedCount > 0 && resumeStep) mode = 'continue'
 
   return (
-    <div className="min-h-svh bg-chestnut-tertiary">
-      <Header />
+    <div className="min-h-svh bg-paper text-chestnut-900">
+      <OverviewBar />
       {instructionsView && pattern && slug && (
         <main>
-          <ProjectHero
-            pattern={pattern}
-            percent={showProgress ? percent : null}
-            experienced={experienced}
-            onExperiencedChange={setExperienced}
-          />
-          <div className="relative mx-auto -mt-8 flex max-w-4xl flex-col gap-4 px-4 pb-12 sm:px-6 md:-mt-10 md:gap-6">
+          <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pb-10">
+            <ProjectHero
+              pattern={pattern}
+              percent={showProgress ? percent : null}
+              doneLabel={showProgress ? `${completedCount} of ${steps.length} steps done` : null}
+              experienced={experienced}
+              onExperiencedChange={setExperienced}
+            />
             <ContinueCard
               slug={slug}
               step={startStep}
               mode={mode}
               onRestart={user && completedCount > 0 ? reset : undefined}
+              signedIn={!!user}
             />
             <ProjectOverview
               checklist={checklist}
@@ -90,11 +91,7 @@ function Overview({ slug }: { slug: string | null }) {
       )}
 
       {!instructionsView && (
-        <main className="mx-auto max-w-4xl px-3 pt-8 pb-6 sm:px-6">
-          <BackButton to="/projects" className="mb-6">
-            Back to projects
-          </BackButton>
-
+        <main className="mx-auto w-full max-w-[720px] px-6 pt-4 pb-10">
           {loading && (
             <div className="flex flex-col gap-6" aria-busy="true">
               <div className="h-12 w-2/3 animate-pulse rounded-lg bg-brand-border/30" />
@@ -110,7 +107,7 @@ function Overview({ slug }: { slug: string | null }) {
           {!loading && error && (
             <div role="alert" className="flex flex-col items-start gap-4">
               <p className="text-body text-chestnut-primary">{error}</p>
-              <Button type="button" variant="outline" onClick={reload}>
+              <Button type="button" variant="secondary" onClick={reload}>
                 Try again
               </Button>
             </div>
@@ -131,7 +128,7 @@ function Overview({ slug }: { slug: string | null }) {
           )}
 
           {ready && pattern && comingSoon && (
-            <div className="overflow-hidden rounded-lg border border-brand-border bg-white">
+            <div className="overflow-hidden rounded-xl border border-hairline bg-paper">
               <ComingSoonBand className="py-4" />
               <div className="flex flex-col items-start gap-4 p-6">
                 <h1 className="font-heading text-h1 font-normal tracking-[-1.5px] text-chestnut-900">

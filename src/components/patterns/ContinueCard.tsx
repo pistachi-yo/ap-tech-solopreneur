@@ -1,9 +1,8 @@
-import { ArrowRight } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
-import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router'
 import { stepPath } from '@/lib/stepNav'
 import type { PatternStep } from '@/types/database'
+import { Button } from '@/components/ui/button'
 
 export type ContinueMode = 'start' | 'continue' | 'again'
 
@@ -13,26 +12,24 @@ interface ContinueCardProps {
   step: PatternStep | null
   mode: ContinueMode
   // Given once at least one step is done: clears all progress, resolving to
-  // whether it saved. Without it there is no restart link.
+  // whether it saved. Without it there is no Start over button.
   onRestart?: () => Promise<boolean>
+  // False shows the "Sign in to save your progress" line under the button.
+  signedIn?: boolean
 }
 
-const COPY: Record<ContinueMode, { label: string; action: string }> = {
-  continue: { label: 'Continue where you left off', action: 'Continue project' },
-  start: { label: 'Start here', action: 'Start project' },
-  again: { label: 'All steps done', action: 'Start again' },
+const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
+  continue: 'Continue',
+  start: 'Start project',
 }
 
-// A text link under the main button. Clearing progress cannot be undone, so it
-// asks first, in place, and puts focus back where it was if you cancel.
-function Restart({ onRestart }: { onRestart: () => Promise<boolean> }) {
-  const questionId = useId()
-  const [confirming, setConfirming] = useState(false)
-  const [returned, setReturned] = useState(false)
+// A ghost button under the heading. It clears all progress at once, with no
+// confirmation; if saving fails it says so and stays ready to try again.
+function StartOver({ onRestart }: { onRestart: () => Promise<boolean> }) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  async function confirm() {
+  async function restart() {
     setBusy(true)
     setFailed(false)
     const saved = await onRestart()
@@ -41,77 +38,43 @@ function Restart({ onRestart }: { onRestart: () => Promise<boolean> }) {
     if (!saved) setFailed(true)
   }
 
-  function cancel() {
-    setConfirming(false)
-    setFailed(false)
-    setReturned(true)
-  }
-
-  if (!confirming) {
-    return (
-      <div className="mt-3 flex justify-center">
-        <button
-          type="button"
-          autoFocus={returned}
-          onClick={() => setConfirming(true)}
-          className="link inline-flex min-h-11 items-center text-body"
-        >
-          Restart project
-        </button>
-      </div>
-    )
-  }
-
   return (
-    <div
-      role="group"
-      aria-labelledby={questionId}
-      className="mt-4 rounded-control bg-chestnut-tertiary p-4"
-    >
-      <p id={questionId} className="text-body">
-        Clear your progress on every step?
-      </p>
-      <div className="mt-3 flex items-center gap-4">
-        <Button
-          type="button"
-          variant="outline"
-          disabled={busy}
-          onClick={() => void confirm()}
-          className="h-11 rounded-control px-4 text-body font-semibold"
-        >
-          Clear progress
-        </Button>
-        <button
-          type="button"
-          autoFocus
-          disabled={busy}
-          onClick={cancel}
-          className="link inline-flex min-h-11 items-center text-body"
-        >
-          Cancel
-        </button>
-      </div>
+    <div className="mt-3 flex flex-col items-center">
+      <Button
+        type="button"
+        variant="ghost"
+        disabled={busy}
+        onClick={() => void restart()}
+        className="hover:bg-white/60"
+      >
+        Start over
+      </Button>
       {failed && (
-        <p role="alert" className="mt-3 text-body">
-          Could not clear your progress. Please try again.
+        <p role="alert" className="mt-1 text-center text-body">
+          Couldn’t clear your progress. Try again.
         </p>
       )}
     </div>
   )
 }
 
-// The one primary action on the overview, in its own card: the next step's
-// name and a single button into the reader.
-export function ContinueCard({ slug, step, mode, onRestart }: ContinueCardProps) {
+// The way into the reader, as a blush band like the current row in the steps
+// list: the next step's number and name, then one chestnut button. When every
+// step is done the band turns green, congratulates, and offers only Start over.
+export function ContinueCard({
+  slug,
+  step,
+  mode,
+  onRestart,
+  signedIn = true,
+}: ContinueCardProps) {
   const startRef = useRef<HTMLAnchorElement>(null)
+  const location = useLocation()
   const [announcement, setAnnouncement] = useState('')
 
   if (!step) {
     return (
-      <section
-        aria-label="Continue"
-        className="rounded-card bg-white p-5 shadow-md md:p-7"
-      >
+      <section aria-label="Continue" className="border-t border-hairline pt-5">
         <p className="text-body text-chestnut-900">
           The steps for this project are coming soon.
         </p>
@@ -123,42 +86,76 @@ export function ContinueCard({ slug, step, mode, onRestart }: ContinueCardProps)
     const saved = await onRestart!()
     if (saved) {
       setAnnouncement('Progress cleared.')
-      // The restart control is gone now; keep focus in the card.
+      // The start-over control is gone now; keep focus in the band.
       startRef.current?.focus()
     }
     return saved
   }
 
-  const { label, action } = COPY[mode]
-  const heading = step.title
-    ? `Step ${step.step_number}: ${step.title}`
-    : `Step ${step.step_number}`
+  const heading =
+    'font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900'
 
   return (
     <section
       aria-label="Continue"
-      className="rounded-card bg-white p-5 shadow-md md:flex md:items-center md:gap-8 md:p-7"
+      className={
+        mode === 'again'
+          ? // Full width on phones; from 640px it sits inside the column, with the
+          // same edges as the photo and progress bar above it.
+          '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center sm:mx-0 sm:rounded-xl sm:border-2'
+          : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 sm:mx-0 sm:rounded-xl sm:border ${signedIn ? 'pb-6' : 'pb-2'}`
+      }
     >
-      <div className="min-w-0 md:flex-1">
-        <p className="text-body font-semibold text-chestnut-label">{label}</p>
-        <span
-          aria-hidden="true"
-          className="mt-2 mb-3 block h-[3px] w-7 rounded-full bg-saffron-strong"
-        />
-        <h2 className="font-heading text-step font-normal">{heading}</h2>
-      </div>
-      <div className="mt-5 md:mt-0 md:w-[300px]">
-        <Button
-          asChild
-          className="h-12 w-full rounded-control text-body font-semibold"
-        >
-          <Link ref={startRef} to={stepPath(slug, step.step_number)}>
-            {action}
-            <ArrowRight className="size-5" aria-hidden="true" />
-          </Link>
-        </Button>
-        {onRestart && <Restart onRestart={handleRestart} />}
-      </div>
+      {mode === 'again' ? (
+        <>
+          <h2
+            className={`${heading} text-[26px] leading-8 break-words sm:text-[30px] sm:leading-[38px]`}
+          >
+            Congratulations, you finished this project.
+          </h2>
+          {onRestart && <StartOver onRestart={handleRestart} />}
+        </>
+      ) : (
+        <>
+          {mode === 'continue' && (
+            <p className="mb-2 text-body text-chestnut-900">Continue where you left off</p>
+          )}
+          {/* The number and title share a baseline, as in the reader. */}
+          <div className="flex items-baseline gap-3">
+            <span
+              aria-hidden="true"
+              className="shrink-0 font-heading text-[30px] leading-[38px] font-normal text-numeral [font-feature-settings:'lnum']"
+            >
+              {step.step_number}
+            </span>
+            <h2 className={heading}>
+              <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
+              {step.title ? ' ' : null}
+              {step.title}
+            </h2>
+          </div>
+          <Button asChild size="lg" className="mt-5 w-full">
+            <Link ref={startRef} to={stepPath(slug, step.step_number)}>
+              {ACTION[mode]}
+            </Link>
+          </Button>
+          {!signedIn && (
+            <>
+              <p className="mt-3 text-center text-body">Sign in to save your progress.</p>
+              <div className="flex justify-center">
+                <Link
+                  to="/sign-in"
+                  state={{ from: location.pathname }}
+                  className="link inline-flex min-h-11 items-center text-body"
+                >
+                  Sign in
+                </Link>
+              </div>
+            </>
+          )}
+          {onRestart && <StartOver onRestart={handleRestart} />}
+        </>
+      )}
       <p role="status" className="sr-only">
         {announcement}
       </p>

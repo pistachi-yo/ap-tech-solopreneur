@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/lib/auth'
+import { Button } from '@/components/ui/button'
 
 interface StepActionProps {
   stepId: number
@@ -43,13 +44,9 @@ export function StepAction({ stepId, stepNumber, completed, onToggle }: StepActi
           <span className="text-[15px] text-chestnut-label">Undo</span>
         </button>
       ) : (
-        <button
-          type="button"
-          onClick={handleClick}
-          className="h-[52px] w-full rounded-xl bg-chestnut-primary text-[17px] font-semibold tracking-[0.01em] text-white outline-none hover:bg-chestnut-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
-        >
+        <Button type="button" size="lg" onClick={handleClick} className="w-full">
           Mark complete
-        </button>
+        </Button>
       )}
       {/* Announced when the state changes; the button name alone is not. */}
       <p role="status" className="sr-only">

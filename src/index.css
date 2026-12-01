@@ -11,6 +11,9 @@
   --color-chestnut-primary: #953623;
   --color-chestnut-900: #32120c;
   --color-chestnut-tertiary: #ffece8;
+  /* Pressed states: a deeper chestnut for solid buttons, a deeper blush for tinted ones. */
+  --color-chestnut-pressed: #260d08;
+  --color-tint-pressed: #f6d9d2;
   --color-brand-border: #ca9a91;
   /* Warm accent for "coming soon" states; chestnut-900 text on it is 9.56:1 (WCAG AAA needs 7:1). */
   --color-saffron-primary: #f2b84b;
@@ -23,6 +26,8 @@
   --color-paper: #fffaf8;
   --color-hairline: #ecd9d4;
   --color-done: #566a3a;
+  /* Ground of the finished band: ink on it is 15.04:1, chestnut 6.52:1. */
+  --color-done-tint: #eef2e4;
   --color-numeral: #a35f52;
 
   /* Fonts */
@@ -102,7 +107,6 @@
  * darkens to ink and the underline thickens; pressed adds a light tint.
  * The side padding and matching negative margin give the tint room without
  * moving the text.
- * `nav-link` is for the main navigation: nothing at rest, hover and pressed only.
  */
 @utility link {
   color: var(--color-chestnut-primary);
@@ -129,23 +133,6 @@
   }
 }
 
-@utility nav-link {
-  &:hover {
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-  &:active {
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-    background-color: #fff;
-  }
-  &:focus-visible {
-    outline: 3px solid var(--color-chestnut-900);
-    outline-offset: 1px;
-  }
-}
 
 @layer base {
   html {

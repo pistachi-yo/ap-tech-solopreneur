@@ -72,7 +72,8 @@ export function PatternCard({
               Instructions aren’t available yet.
             </p>
           ) : (
-            <Button asChild>
+            // The card draws the focus ring, so the button does not.
+            <Button asChild className="focus-visible:outline-0">
               <Link
                 to={`/projects/${pattern.slug}/instructions`}
                 className="after:absolute after:inset-0 after:content-['']"

@@ -133,7 +133,7 @@ export default function StepReader() {
           {!loading && error && (
             <div role="alert" className="flex flex-col items-start gap-4">
               <p className="text-body text-chestnut-primary">{error}</p>
-              <Button type="button" variant="outline" onClick={reload}>
+              <Button type="button" variant="secondary" onClick={reload}>
                 Try again
               </Button>
             </div>
@@ -273,7 +273,7 @@ export default function StepReader() {
             tabIndex={-1}
             className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
           >
-            <span className="sr-only">Step {step.step_number}: </span>
+            <span className="sr-only">Step {step.step_number}:</span>{' '}
             {title}
             {completed && <span className="sr-only"> (completed)</span>}
           </h2>

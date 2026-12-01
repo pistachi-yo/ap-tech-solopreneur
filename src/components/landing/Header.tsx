@@ -3,7 +3,8 @@
 // Assets are expected in /public/landing/.
 
 import { CircleUserRound } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, NavLink } from 'react-router'
+import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth'
 
 export function Header() {
@@ -11,45 +12,43 @@ export function Header() {
 
   return (
     <header className="border-b border-brand-border">
-      <div className="mx-auto flex max-w-page items-center justify-between px-6 pt-12 pb-2">
+      <div className="mx-auto flex max-w-page items-center justify-between px-4 pt-12 pb-2 sm:px-6">
         <Link to="/" aria-label="Unpicked home" className="block h-6 w-24">
           <img src="/landing/logo.svg" alt="Unpicked" className="size-full" />
         </Link>
 
-        <nav className="flex items-center gap-2">
-          {/* Figma: "Button - Nova" (ghost) */}
-          <Link
-            to="/projects"
-            className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
-          >
-            Projects
-          </Link>
+        <nav aria-label="Main" className="flex items-center gap-1">
+          {/* Ghost buttons, no icon. NavLink sets aria-current="page" on the
+              page you are on, which the ghost style underlines. */}
+          <Button asChild variant="ghost">
+            <NavLink to="/projects">Projects</NavLink>
+          </Button>
 
           {user ? (
-            <button
+            <Button
               type="button"
+              variant="ghost"
               onClick={() => void signOut()}
-              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
             >
               Sign out
-            </button>
+            </Button>
           ) : (
-            <Link
-              to="/sign-in"
-              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
-            >
-              Sign in
-            </Link>
+            <Button asChild variant="ghost">
+              <NavLink to="/sign-in">Sign in</NavLink>
+            </Button>
           )}
 
-          {/* The profile icon has no page behind it yet. */}
-          <button
+          {/* The profile icon has no page behind it yet. It steps aside on
+              the narrowest phones so the menu stays on one line. */}
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             aria-label="Profile"
-            className="flex size-11 items-center justify-center rounded-lg hover:bg-white/60 active:bg-white focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="max-[400px]:hidden"
           >
             <CircleUserRound className="size-6" aria-hidden="true" />
-          </button>
+          </Button>
         </nav>
       </div>
     </header>

@@ -17,31 +17,54 @@ function setup(props: Partial<ComponentProps<typeof ContinueCard>> = {}) {
 }
 
 describe('ContinueCard', () => {
-  it('puts the step number and title on one line and links to that step', () => {
+  it('names the step and links to it with a short button', () => {
     setup()
     expect(
       screen.getByRole('heading', { level: 2, name: 'Step 16: Turn right side out' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Continue where you left off')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Continue project' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Continue' })).toHaveAttribute(
       'href',
       '/projects/cat-kicker-toy/instructions/16',
     )
   })
 
-  it('has no "Step n of m" line', () => {
+  it('says to continue where you left off, above the step, only when there is progress', () => {
     setup()
+    expect(screen.getByText('Continue where you left off')).toBeInTheDocument()
     expect(screen.queryByText(/of 29/)).not.toBeInTheDocument()
   })
 
-  it('offers Start project before any step is done', () => {
+  it('has no such line before any step is done', () => {
+    setup({ mode: 'start' })
+    expect(screen.queryByText('Continue where you left off')).not.toBeInTheDocument()
+  })
+
+  it('offers Start before any step is done', () => {
     setup({ mode: 'start' })
     expect(screen.getByRole('link', { name: 'Start project' })).toBeInTheDocument()
   })
 
-  it('offers Start again once every step is done', () => {
-    setup({ mode: 'again' })
-    expect(screen.getByRole('link', { name: 'Start again' })).toBeInTheDocument()
+  it('asks a signed-out reader to sign in to save progress', () => {
+    setup({ mode: 'start', signedIn: false })
+    expect(screen.getByText('Sign in to save your progress.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in')
+  })
+
+  it('does not ask a signed-in reader to sign in', () => {
+    setup({ mode: 'start' })
+    expect(screen.queryByText('Sign in to save your progress.')).not.toBeInTheDocument()
+  })
+
+  it('when every step is done, congratulates and offers only Start over', () => {
+    setup({ mode: 'again', onRestart: async () => true })
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'Congratulations, you finished this project.',
+      }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /continue|start$|read again/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Start over' })).toBeInTheDocument()
   })
 
   it('shows just the step number when the step has no title', () => {
@@ -55,42 +78,30 @@ describe('ContinueCard', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('has no restart link when nothing is done', () => {
+  it('has no Start over button when nothing is done', () => {
     setup({ mode: 'start' })
-    expect(screen.queryByRole('button', { name: 'Restart project' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument()
   })
 
-  it('puts the restart link below the main button', () => {
+  it('puts the Start over button below the main button', () => {
     setup({ onRestart: async () => true })
-    const main = screen.getByRole('link', { name: 'Continue project' })
-    const restart = screen.getByRole('button', { name: 'Restart project' })
+    const main = screen.getByRole('link', { name: 'Continue' })
+    const restart = screen.getByRole('button', { name: 'Start over' })
     expect(main.compareDocumentPosition(restart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('asks before clearing, and does nothing if you cancel', async () => {
+  it('clears the progress straight away', async () => {
     const onRestart = vi.fn(async () => true)
     setup({ onRestart })
-    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
-    expect(screen.getByText('Clear your progress on every step?')).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(onRestart).not.toHaveBeenCalled()
-    expect(screen.getByRole('button', { name: 'Restart project' })).toHaveFocus()
-  })
-
-  it('clears the progress once confirmed', async () => {
-    const onRestart = vi.fn(async () => true)
-    setup({ onRestart })
-    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Clear progress' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
     expect(onRestart).toHaveBeenCalledTimes(1)
     expect(await screen.findByRole('status')).toHaveTextContent('Progress cleared.')
   })
 
-  it('says so, and keeps the question open, when clearing fails', async () => {
+  it('says so, and stays ready to try again, when clearing fails', async () => {
     setup({ onRestart: async () => false })
-    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Clear progress' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Could not clear your progress')
-    expect(screen.getByRole('button', { name: 'Clear progress' })).toBeEnabled()
+    await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t clear your progress')
+    expect(screen.getByRole('button', { name: 'Start over' })).toBeEnabled()
   })
 })

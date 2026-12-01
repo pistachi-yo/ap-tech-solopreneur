@@ -11,6 +11,7 @@
 //             the chestnut band is full-bleed
 
 import { Link } from 'react-router'
+import { Button } from '@/components/ui/button'
 
 export function Hero() {
   return (
@@ -31,21 +32,13 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-4">
-            {/* Figma: "Button - Nova" (primary) */}
-            <Link
-              to="/projects"
-              className="flex items-center justify-center rounded-lg bg-chestnut-primary px-2.5 py-2 text-body-sm font-medium whitespace-nowrap text-white hover:bg-chestnut-primary/90"
-            >
-              Let’s start sewing
-            </Link>
+            <Button asChild>
+              <Link to="/projects">Let’s start sewing</Link>
+            </Button>
 
-            {/* Figma: "Button - Nova" (outline) */}
-            <a
-              href="#mission"
-              className="flex items-center justify-center rounded-lg border border-chestnut-primary px-2.5 py-2 text-body-sm font-medium whitespace-nowrap text-chestnut-900 hover:bg-chestnut-primary/10"
-            >
-              Learn about our Mission
-            </a>
+            <Button asChild variant="secondary">
+              <a href="#mission">Learn about our Mission</a>
+            </Button>
           </div>
         </div>
 

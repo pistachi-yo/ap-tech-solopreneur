@@ -2,6 +2,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ChecklistItemRow } from '@/components/patterns/ChecklistItem'
+import { useAuth } from '@/lib/auth'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
 interface ProjectOverviewProps {
@@ -12,10 +13,9 @@ interface ProjectOverviewProps {
   experienced: boolean
 }
 
-// One "Learn more" page per checklist category (slugs live in `resources`).
 const CATEGORIES = [
-  { kind: 'tool', title: 'Tools', guideSlug: 'sewing-tools-guide' },
-  { kind: 'material', title: 'Materials', guideSlug: 'materials-guide' },
+  { kind: 'tool', title: 'Tools' },
+  { kind: 'material', title: 'Materials' },
 ] as const
 
 const FOCUS =
@@ -30,34 +30,36 @@ interface DisclosureProps {
   children: ReactNode
 }
 
-// A card that opens and closes with its whole header. It is a native
-// <details>, so the open state and keyboard use come from the browser.
+// A flat section that opens and closes with its whole header, ruled off by a
+// hairline. It is a native <details>, so the open state and keyboard use come
+// from the browser.
 function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) {
   return (
     <details
       open={open}
       onToggle={onToggle ? (event) => onToggle(event.currentTarget.open) : undefined}
-      className="group rounded-card bg-white shadow-md"
+      className="group border-t border-hairline"
     >
       <summary
-        className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 md:p-7 [&::-webkit-details-marker]:hidden ${FOCUS}`}
+        className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden ${FOCUS}`}
       >
-        <div>
-          <h2 className="font-heading text-step font-normal">{title}</h2>
-          {hint && <p className="mt-1 text-body text-chestnut-label">{hint}</p>}
-        </div>
-        <ChevronDown
-          className="size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
+        <h2 className="font-heading text-[22px] leading-7 font-normal">{title}</h2>
+        {/* The count is a status, so it sits with the chevron, not under the title. */}
+        <span className="flex shrink-0 items-center gap-3">
+          {hint && <span className="text-body-sm text-chestnut-label">{hint}</span>}
+          <ChevronDown
+            className="size-[18px] shrink-0 text-chestnut-label transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </span>
       </summary>
-      <div className="border-t border-brand-border/60 p-5 md:p-7">{children}</div>
+      <div className="pb-5">{children}</div>
     </details>
   )
 }
 
 const chip =
-  'inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-chestnut-tertiary px-4 py-2.5 text-body text-chestnut-900'
+  'inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1 text-body text-chestnut-900'
 
 export function ProjectOverview({
   checklist,
@@ -67,14 +69,11 @@ export function ProjectOverview({
   experienced,
 }: ProjectOverviewProps) {
   const location = useLocation()
-  // What you'll need opens on larger screens and stays closed on phones, so
-  // the way into the steps comes first. Skills start closed everywhere.
-  const [needsOpen, setNeedsOpen] = useState(
-    () =>
-      typeof window === 'undefined' ||
-      typeof window.matchMedia !== 'function' ||
-      window.matchMedia('(min-width: 768px)').matches,
-  )
+  const { user } = useAuth()
+  // Both sections start open on every screen, and open again each time the
+  // page is visited: nothing is remembered.
+  const [needsOpen, setNeedsOpen] = useState(true)
+  const [skillsOpen, setSkillsOpen] = useState(true)
 
   const checkedCount = checklist.filter((item) => checkedIds.has(item.id)).length
   const showSkills = !experienced && skills.length > 0
@@ -84,33 +83,30 @@ export function ProjectOverview({
       {checklist.length > 0 && (
         <Disclosure
           title="What you’ll need"
-          hint={`${checkedCount} of ${checklist.length} ready`}
+          hint={user ? `${checkedCount} of ${checklist.length} ready` : `${checklist.length} ${checklist.length === 1 ? 'item' : 'items'}`}
           open={needsOpen}
           onToggle={setNeedsOpen}
         >
-          <div className="grid gap-8 md:grid-cols-2">
+          {!user && (
+            <p className="mb-3 text-body text-chestnut-label">
+              Tap to tick things off. Sign in to keep your ticks.
+            </p>
+          )}
+          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
             {CATEGORIES.map((category) => {
               const items = checklist.filter((item) => item.kind === category.kind)
               if (items.length === 0) return null
               return (
                 <section key={category.kind}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-body font-semibold">{category.title}</h3>
-                    <Link
-                      to={`/resources/${category.guideSlug}`}
-                      state={{ from: location.pathname }}
-                      className="link text-body"
-                    >
-                      Learn more
-                    </Link>
-                  </div>
-                  <ul className="mt-2 flex flex-col">
+                  <h3 className="pb-2 text-body font-semibold">{category.title}</h3>
+                  <ul className="flex flex-col">
                     {items.map((item) => (
                       <ChecklistItemRow
                         key={item.id}
                         item={item}
                         checked={checkedIds.has(item.id)}
                         onToggle={onToggleItem}
+                        showTips={!experienced}
                       />
                     ))}
                   </ul>
@@ -124,7 +120,9 @@ export function ProjectOverview({
       {showSkills && (
         <Disclosure
           title="Skills you’ll learn"
-          hint={`${skills.length} ${skills.length === 1 ? 'skill' : 'skills'}`}
+          hint={skills.length === 1 ? '1 skill' : `${skills.length} skills`}
+          open={skillsOpen}
+          onToggle={setSkillsOpen}
         >
           <ul className="flex flex-wrap gap-2">
             {skills.map((skill) => (

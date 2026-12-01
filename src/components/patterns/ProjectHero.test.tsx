@@ -32,9 +32,8 @@ function setup(
 }
 
 describe('ProjectHero', () => {
-  it('has the way back, the title and the photo', () => {
+  it('has the title and the photo', () => {
     setup()
-    expect(screen.getByRole('link', { name: 'Back to projects' })).toHaveAttribute('href', '/projects')
     expect(screen.getByRole('heading', { level: 1, name: 'Cat Kicker Toy' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'The finished Cat Kicker Toy' })).toHaveAttribute(
       'src',
@@ -42,12 +41,11 @@ describe('ProjectHero', () => {
     )
   })
 
-  it('shows only the percentage beside the bar, with no counts or messages', () => {
-    setup()
+  it('shows the percentage beside the bar and the count under the name', () => {
+    setup({ doneLabel: '14 of 22 steps done' })
     expect(screen.getByRole('progressbar', { name: 'Steps completed' })).toHaveAttribute('aria-valuenow', '52')
     expect(screen.getByText('52%')).toBeInTheDocument()
-    expect(screen.queryByText(/complete/i)).not.toBeInTheDocument()
-    expect(screen.queryByText(/steps done/i)).not.toBeInTheDocument()
+    expect(screen.getByText('14 of 22 steps done')).toBeInTheDocument()
   })
 
   it('leaves out the progress bar when there is no progress to show', () => {
@@ -60,14 +58,19 @@ describe('ProjectHero', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
-  it('changes the mode from the toggle', async () => {
+  it('changes the experience level from the control', async () => {
     const onChange = setup()
     await userEvent.click(screen.getByRole('radio', { name: 'Experienced' }))
     expect(onChange).toHaveBeenCalledWith(true)
   })
 
-  it('explains in experienced mode that the beginner tips are hidden', () => {
+  it('says what each level shows', () => {
+    setup()
+    expect(screen.getByText('Includes detailed instructions and additional tips to help understand each step.')).toBeInTheDocument()
+  })
+
+  it('says in experienced mode that the notes are hidden', () => {
     setup({ experienced: true })
-    expect(screen.getByText('Additional tips and hints for beginners are hidden.')).toBeInTheDocument()
+    expect(screen.getByText('Instructions only for more experienced sewists.')).toBeInTheDocument()
   })
 })

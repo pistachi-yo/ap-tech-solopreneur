@@ -21,9 +21,9 @@ export function BackButton({ to, children, onDark = false, className }: BackButt
       asChild
       variant="ghost"
       className={cn(
-        '-ml-2.5 min-h-11 rounded-control text-body font-semibold',
+        '-ml-2.5 font-semibold',
         onDark &&
-          'text-white hover:bg-white/15 active:bg-white/20 focus-visible:ring-white focus-visible:ring-offset-0',
+          'text-white hover:bg-white/15 active:bg-white/20 focus-visible:outline-white',
         className,
       )}
     >

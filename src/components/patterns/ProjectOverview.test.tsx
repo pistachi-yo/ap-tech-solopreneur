@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
+let signedIn = false
 vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: null, signOut: async () => {} }),
+  useAuth: () => ({ user: signedIn ? { id: 'u1' } : null, signOut: async () => {} }),
 }))
 
 function stubWide(wide: boolean) {
@@ -18,8 +20,8 @@ function stubWide(wide: boolean) {
 }
 
 const checklist: ChecklistEntry[] = [
-  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, resource_id: null, resource: null },
-  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, resource_id: null, resource: null },
+  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
+  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
 ]
 const skills: SkillEntry[] = [
   {
@@ -30,7 +32,7 @@ const skills: SkillEntry[] = [
     resource_id: 5,
     resource: { slug: 'pinning', title: 'Pinning', summary: null },
   },
-  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, resource_id: null, resource: null },
+  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
 ]
 
 function setup({ experienced = false, items = checklist, skillList = skills } = {}) {
@@ -47,8 +49,30 @@ function setup({ experienced = false, items = checklist, skillList = skills } = 
   )
 }
 
+const withTips: ChecklistEntry[] = [
+  {
+    id: 3,
+    pattern_id: 1,
+    kind: 'material',
+    name: 'Sewing machine needle',
+    note: null,
+    optional: false,
+    position: 2,
+    recommendations: 'Universal, size 90/14',
+    tip_note_id: 9,
+    resource_id: 7,
+    resource: { slug: 'needles', title: 'Needles', summary: null },
+    tip: {
+      body: 'Change the needle after about eight hours of sewing.',
+      stepNumber: 14,
+      links: [{ slug: 'needles', title: 'Needles', summary: null, label: null, noteId: 9 }],
+    },
+  },
+]
+
 afterEach(() => {
   vi.unstubAllGlobals()
+  signedIn = false
 })
 
 describe('ProjectOverview', () => {
@@ -58,12 +82,27 @@ describe('ProjectOverview', () => {
     expect(screen.queryByRole('navigation', { name: 'Go to a stage' })).not.toBeInTheDocument()
   })
 
-  it('counts the items that are ready', () => {
+  it('counts the items that are ready when signed in', () => {
+    signedIn = true
     setup()
     expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
   })
 
-  it('opens What you’ll need on a wide screen and closes it on a phone', () => {
+  it('counts the items, and says ticks need an account, when signed out', () => {
+    stubWide(true)
+    setup()
+    expect(screen.getByText('2 items')).toBeInTheDocument()
+    expect(screen.getByText('Tap to tick things off. Sign in to keep your ticks.')).toBeInTheDocument()
+  })
+
+  it('has no Tools or Materials guide links', () => {
+    stubWide(true)
+    setup()
+    expect(screen.queryByRole('link', { name: 'Tools guide' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Materials guide' })).not.toBeInTheDocument()
+  })
+
+  it('opens What you’ll need on every screen', () => {
     stubWide(true)
     const wide = setup()
     expect(wide.container.querySelector('details')).toHaveAttribute('open')
@@ -71,14 +110,14 @@ describe('ProjectOverview', () => {
 
     stubWide(false)
     const phone = setup()
-    expect(phone.container.querySelector('details')).not.toHaveAttribute('open')
+    expect(phone.container.querySelector('details')).toHaveAttribute('open')
   })
 
-  it('keeps Skills you’ll learn closed on every screen, with the count in its header', () => {
+  it('opens Skills you’ll learn on every screen, with the count in its header', () => {
     stubWide(true)
     setup()
     const skillsCard = screen.getByRole('heading', { name: 'Skills you’ll learn' }).closest('details')
-    expect(skillsCard).not.toHaveAttribute('open')
+    expect(skillsCard).toHaveAttribute('open')
     expect(screen.getByText('2 skills')).toBeInTheDocument()
   })
 
@@ -97,5 +136,28 @@ describe('ProjectOverview', () => {
   it('says "1 skill" for a single skill', () => {
     setup({ skillList: [skills[0]] })
     expect(screen.getByText('1 skill')).toBeInTheDocument()
+  })
+
+  it('shows a recommendation under the item, without a prefix', () => {
+    setup({ items: withTips })
+    expect(screen.getByText('Universal, size 90/14')).toBeInTheDocument()
+    expect(screen.queryByText(/Recommended/)).not.toBeInTheDocument()
+  })
+
+  it('keeps the tip from the step behind a Tips link for beginners, with a link to its resource', async () => {
+    setup({ items: withTips })
+    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Tips' }))
+    expect(screen.getByText(/eight hours/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Needles' })).toHaveAttribute('href', '/resources/needles')
+    expect(screen.queryByRole('link', { name: /^Step \d+$/ })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Hide tips' }))
+    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
+  })
+
+  it('hides tips for experienced readers but keeps the recommendation', () => {
+    setup({ items: withTips, experienced: true })
+    expect(screen.queryByRole('button', { name: 'Tips' })).not.toBeInTheDocument()
+    expect(screen.getByText('Universal, size 90/14')).toBeInTheDocument()
   })
 })
