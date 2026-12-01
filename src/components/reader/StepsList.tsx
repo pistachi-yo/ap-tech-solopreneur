@@ -30,6 +30,7 @@ export function StepsList({
   className,
 }: StepsListProps) {
   const currentRef = useRef<HTMLAnchorElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const position = steps.findIndex((step) => step.id === currentId) + 1
   const groups = groupSteps(steps, sections)
 
@@ -37,8 +38,11 @@ export function StepsList({
   // where they are.
   useEffect(() => {
     const row = currentRef.current
-    if (!row) return
-    row.scrollIntoView?.({ block: 'center' })
+    const scroller = scrollRef.current
+    if (!row || !scroller) return
+    // Scroll only the list. scrollIntoView would also scroll the popover or
+    // menu around it and push the "Steps" title out of view.
+    scroller.scrollTop = row.offsetTop - (scroller.clientHeight - row.offsetHeight) / 2
     row.focus({ preventScroll: true })
   }, [])
 
@@ -53,7 +57,7 @@ export function StepsList({
           {position} of {steps.length}
         </p>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+      <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         {groups.map((group) => {
           const done = group.steps.filter((step) => completedIds.has(step.id)).length
           return (

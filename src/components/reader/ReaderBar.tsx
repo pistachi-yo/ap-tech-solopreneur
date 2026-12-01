@@ -28,7 +28,13 @@ const WIDE_QUERY = '(min-width: 768px)'
 function Progress({ percent, label }: { percent: number; label: 'compact' | 'full' }) {
   const rounded = Math.round(percent)
   return (
-    <div className="flex min-w-20 flex-1 items-center gap-3">
+    <div
+      className={cn(
+        'flex items-center gap-3',
+        // Compact stretches along the header row; full is its own row in the menu.
+        label === 'compact' ? 'min-w-20 flex-1' : 'shrink-0',
+      )}
+    >
       <div
         role="progressbar"
         aria-label="Steps completed"
