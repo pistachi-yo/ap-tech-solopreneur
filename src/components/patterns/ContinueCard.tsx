@@ -51,7 +51,7 @@ export function ContinueCard({ slug, step, mode }: ContinueCardProps) {
           aria-hidden="true"
           className="mt-2 mb-3 block h-[3px] w-7 rounded-full bg-saffron-strong"
         />
-        <h2 className="font-heading text-step font-semibold">{heading}</h2>
+        <h2 className="font-heading text-step font-normal">{heading}</h2>
       </div>
       <div className="mt-5 md:mt-0 md:w-[300px]">
         <Button

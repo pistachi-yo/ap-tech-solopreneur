@@ -11,13 +11,12 @@
   --color-chestnut-primary: #953623;
   --color-chestnut-900: #32120c;
   --color-chestnut-tertiary: #ffece8;
-  --color-mushroom-primary: #846e5c;
   --color-brand-border: #ca9a91;
   /* Warm accent for "coming soon" states; chestnut-900 text on it is 9.56:1 (WCAG AAA needs 7:1). */
   --color-saffron-primary: #f2b84b;
   /* Stronger saffron for small decorative rules only (never text or controls). */
   --color-saffron-strong: #d9962b;
-  /* Small uppercase labels on white (Step 15, Why, Tip, Watch out). */
+  /* The one muted grey: notes, hints, counts and placeholders on white. */
   --color-chestnut-label: #6b4a40;
 
   /* Fonts */

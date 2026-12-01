@@ -70,7 +70,7 @@ export default function Resource() {
               {resource.title}
             </h1>
             {resource.summary && (
-              <p className="mt-3 text-body text-mushroom-primary">
+              <p className="mt-3 text-body text-chestnut-label">
                 {resource.summary}
               </p>
             )}
