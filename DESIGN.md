@@ -73,6 +73,8 @@ components:
     height: "52px"
   button-primary-hover:
     backgroundColor: "{colors.chestnut-900}"
+  button-primary-pressed:
+    backgroundColor: "#260d08"
   button-completed:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.done}"
@@ -195,11 +197,14 @@ Gently rounded and consistent: 8px for small controls and rows, 10px inside segm
 ## Components
 
 ### Buttons
-- **Shape:** 12px radius, 52px tall, full width in the footer.
-- **Primary (Mark complete):** Chestnut fill, white 17px/600 text; hover darkens to Chestnut Ink; 3px Chestnut Ink focus outline with a 2px offset.
+Four styles. A screen has at most one solid chestnut button.
+- **Primary:** Chestnut fill, white 17px/600 text, 12px radius, 52px tall on the reader and overview (44px elsewhere). Hover Chestnut Ink; pressed `#260d08`. White on chestnut is 7.42:1.
+- **Secondary:** 2px chestnut outline, Chestnut Ink text, no fill, same size and radius. Hover a Blush tint (white at 60% on the Blush band); pressed `#f6d9d2`. Used for Start over.
+- **Ghost:** no border or fill, chestnut 16px/500, 44px tall, 8px radius. Hover Blush tint; pressed `#f6d9d2`. With a chevron it is a way back ("‹ Projects"). Without an icon it is a main navigation item: the page you are on has `aria-current="page"` and shows Chestnut Ink 600 text with a 2px underline, no fill. The menu holds one item, Projects, and stays on one line down to 320px.
+- **Text link:** chestnut 16px/400 underlined, 44px hit area. Hover Chestnut Ink with a 2px underline; pressed adds a Blush tint.
+- **All states:** focus is a 3px Chestnut Ink outline (2px offset on filled buttons, 1px on ghost and link); disabled is 45% opacity.
 - **Completed toggle:** the same button, same place and size, with a 2px Done Green outline, paper fill, a check and "Completed" at left and "Undo" at right; `aria-pressed` is true.
 - **Splash (Finished):** Saffron fill with Chestnut Ink text; focus outline is white.
-- **Text controls (Overview, Close):** chestnut, 16px, no box.
 
 ### Step navigation
 - **Style:** two text halves, no boxes. First line "‹ Step 21" or "Next ›" in chestnut 600, second line the title in Chestnut Ink on one line with an ellipsis. 56px tall. A hairline divider sits between two real neighbours only.

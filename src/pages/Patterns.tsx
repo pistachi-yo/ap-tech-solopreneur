@@ -85,7 +85,7 @@ export default function Patterns() {
         {!loading && error && (
           <div role="alert" className="flex flex-col items-start gap-4">
             <p className="text-body text-chestnut-primary">{error}</p>
-            <Button type="button" variant="outline" onClick={reload}>
+            <Button type="button" variant="secondary" onClick={reload}>
               Try again
             </Button>
           </div>

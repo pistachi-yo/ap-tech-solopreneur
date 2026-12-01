@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { stepPath } from '@/lib/stepNav'
 import type { PatternStep } from '@/types/database'
+import { Button } from '@/components/ui/button'
 
 export type ContinueMode = 'start' | 'continue' | 'again'
 
@@ -24,13 +25,6 @@ const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
   continue: 'Continue',
   start: 'Start',
 }
-
-// The secondary button: outlined in chestnut on the blush band, no fill.
-const SECONDARY =
-  'inline-flex items-center justify-center rounded-xl border-2 border-chestnut-primary bg-transparent font-semibold text-chestnut-900 hover:bg-white/60 disabled:opacity-60'
-
-const FOCUS =
-  'outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
 
 // A text link under the heading. Clearing progress cannot be undone, so it
 // asks first, in place, and puts focus back where it was if you cancel.
@@ -64,14 +58,16 @@ function StartOver({
 
   if (!confirming) {
     return (
-      <button
+      <Button
         type="button"
+        variant="secondary"
+        size="lg"
         autoFocus={returned}
         onClick={() => setConfirming(true)}
-        className={`mt-3 h-[52px] w-full text-[17px] tracking-[0.01em] ${SECONDARY} ${FOCUS}`}
+        className="mt-3 w-full hover:bg-white/60"
       >
         Start over
-      </button>
+      </Button>
     )
   }
 
@@ -86,14 +82,14 @@ function StartOver({
         Start over? This clears progress on {scope} and can’t be undone.
       </p>
       <div className="mt-3 flex items-center gap-4">
-        <button
+        <Button
           type="button"
+          variant="secondary"
           disabled={busy}
           onClick={() => void confirm()}
-          className={`h-11 px-4 text-body ${SECONDARY} ${FOCUS}`}
         >
           Start over
-        </button>
+        </Button>
         <button
           type="button"
           autoFocus
@@ -179,13 +175,11 @@ export function ContinueCard({
               {step.title}
             </h2>
           </div>
-          <Link
-            ref={startRef}
-            to={stepPath(slug, step.step_number)}
-            className={`mt-5 flex h-[52px] w-full items-center justify-center rounded-xl bg-chestnut-primary text-[17px] font-semibold tracking-[0.01em] text-white hover:bg-chestnut-900 ${FOCUS}`}
-          >
-            {ACTION[mode]}
-          </Link>
+          <Button asChild size="lg" className="mt-5 w-full">
+            <Link ref={startRef} to={stepPath(slug, step.step_number)}>
+              {ACTION[mode]}
+            </Link>
+          </Button>
           {!signedIn && (
             <>
               <p className="mt-3 text-center text-body">Sign in to save your progress.</p>
