@@ -20,7 +20,7 @@ interface ContinueCardProps {
 
 const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
   continue: 'Continue',
-  start: 'Start',
+  start: 'Start project',
 }
 
 // A ghost button under the heading. It clears all progress at once, with no

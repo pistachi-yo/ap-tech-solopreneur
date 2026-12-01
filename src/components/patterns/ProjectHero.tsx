@@ -62,8 +62,8 @@ export function ProjectHero({
         />
         <p className="text-body text-chestnut-label">
           {experienced
-            ? 'Steps only. Why, Tip and Watch out notes are hidden.'
-            : 'Includes Why, Tip and Watch out notes.'}
+            ? 'Instructions only for more experienced sewists.'
+            : 'Includes detailed instructions and additional tips to help understand each step.'}
         </p>
       </div>
     </section>

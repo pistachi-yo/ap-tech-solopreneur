@@ -41,7 +41,7 @@ describe('ContinueCard', () => {
 
   it('offers Start before any step is done', () => {
     setup({ mode: 'start' })
-    expect(screen.getByRole('link', { name: 'Start' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Start project' })).toBeInTheDocument()
   })
 
   it('asks a signed-out reader to sign in to save progress', () => {

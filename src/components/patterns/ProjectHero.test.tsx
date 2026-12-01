@@ -66,11 +66,11 @@ describe('ProjectHero', () => {
 
   it('says what each level shows', () => {
     setup()
-    expect(screen.getByText('Includes Why, Tip and Watch out notes.')).toBeInTheDocument()
+    expect(screen.getByText('Includes detailed instructions and additional tips to help understand each step.')).toBeInTheDocument()
   })
 
   it('says in experienced mode that the notes are hidden', () => {
     setup({ experienced: true })
-    expect(screen.getByText('Steps only. Why, Tip and Watch out notes are hidden.')).toBeInTheDocument()
+    expect(screen.getByText('Instructions only for more experienced sewists.')).toBeInTheDocument()
   })
 })
