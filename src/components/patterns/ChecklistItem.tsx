@@ -1,6 +1,4 @@
 import { Check } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router'
-import { useAuth } from '@/lib/auth'
 import { cn } from '@/lib/utils'
 import type { ChecklistEntry } from '@/hooks/usePatternSteps'
 
@@ -17,25 +15,13 @@ export function ChecklistItemRow({
   checked,
   onToggle,
 }: ChecklistItemRowProps) {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  function handleClick() {
-    if (!user) {
-      navigate('/sign-in', { state: { from: location.pathname } })
-      return
-    }
-    void onToggle(item.id)
-  }
-
   return (
     <li className="break-inside-avoid">
       <button
         type="button"
         role="checkbox"
         aria-checked={checked}
-        onClick={handleClick}
+        onClick={() => void onToggle(item.id)}
         className="flex min-h-11 w-full items-start gap-3 py-2.5 text-left outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
       >
         <span

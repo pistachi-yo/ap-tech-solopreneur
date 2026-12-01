@@ -20,7 +20,9 @@
   /* Stronger saffron for small decorative rules only (never text or controls). */
   --color-saffron-strong: #d9962b;
   /* The one muted grey: notes, hints, counts and placeholders on white. */
-  --color-chestnut-label: #6b4a40;
+  --color-chestnut-label: #654437;
+  /* Chestnut for text on blush: 7.71:1 there (chestnut-primary is 6.51:1). */
+  --color-chestnut-deep: #852d1c;
   /* Step reader surfaces. Paper is the page, hairline the dividers and empty
      progress track, done the completed green, numeral the large step number. */
   --color-paper: #fffaf8;

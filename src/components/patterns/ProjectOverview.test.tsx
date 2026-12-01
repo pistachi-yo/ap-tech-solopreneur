@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
@@ -34,14 +35,14 @@ const skills: SkillEntry[] = [
   { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, resource_id: null, resource: null },
 ]
 
-function setup({ experienced = false, items = checklist, skillList = skills } = {}) {
+function setup({ experienced = false, items = checklist, skillList = skills, onToggle = async () => {} } = {}) {
   return render(
     <MemoryRouter>
       <ProjectOverview
         checklist={items}
         skills={skillList}
         checkedIds={new Set([1])}
-        onToggleItem={async () => {}}
+        onToggleItem={onToggle}
         experienced={experienced}
       />
     </MemoryRouter>,
@@ -91,6 +92,14 @@ describe('ProjectOverview', () => {
     setup()
     expect(screen.getByText('2 items')).toBeInTheDocument()
     expect(screen.getByText('Tap to tick things off. Sign in to keep your ticks.')).toBeInTheDocument()
+  })
+
+  it('lets a signed-out reader tick items without leaving the page', async () => {
+    stubWide(true)
+    const onToggle = vi.fn(async () => {})
+    setup({ onToggle })
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Scissors' }))
+    expect(onToggle).toHaveBeenCalledWith(1)
   })
 
   it('has no Tools or Materials guide links', () => {

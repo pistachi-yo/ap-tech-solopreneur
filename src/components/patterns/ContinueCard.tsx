@@ -45,7 +45,7 @@ function StartOver({ onRestart }: { onRestart: () => Promise<boolean> }) {
         variant="ghost"
         disabled={busy}
         onClick={() => void restart()}
-        className="hover:bg-white/60"
+        className="text-chestnut-deep hover:bg-white/60"
       >
         Start over
       </Button>

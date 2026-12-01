@@ -17,6 +17,8 @@ export function useChecklistProgress(
   const userId = user?.id ?? null
   const itemKey = itemIds.join(',')
   const [loadedIds, setLoadedIds] = useState<Set<number>>(NO_ITEMS)
+  // Signed-out readers can tick too. Their ticks live in this visit only.
+  const [guestIds, setGuestIds] = useState<Set<number>>(NO_ITEMS)
   const [error, setError] = useState<string | null>(null)
   // Item ids with a save in flight: a second tap on the same one is ignored.
   const pending = useRef<Set<number>>(new Set())
@@ -47,11 +49,20 @@ export function useChecklistProgress(
     }
   }, [userId, itemKey])
 
-  const checkedIds = userId ? loadedIds : NO_ITEMS
+  const checkedIds = userId ? loadedIds : guestIds
 
   const toggle = useCallback(
     async (itemId: number) => {
-      if (!userId || pending.current.has(itemId)) return
+      if (!userId) {
+        setGuestIds((current) => {
+          const next = new Set(current)
+          if (next.has(itemId)) next.delete(itemId)
+          else next.add(itemId)
+          return next
+        })
+        return
+      }
+      if (pending.current.has(itemId)) return
       pending.current.add(itemId)
       setError(null)
 

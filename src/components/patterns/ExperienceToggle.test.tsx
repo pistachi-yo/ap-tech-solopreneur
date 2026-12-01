@@ -24,4 +24,20 @@ describe('ExperienceToggle', () => {
     setup(true)
     expect(screen.getByText('Instructions only for more experienced sewists.')).toBeInTheDocument()
   })
+
+  it('is one tab stop, and the arrow keys choose the neighbour', async () => {
+    const onChange = setup()
+    const beginner = screen.getByRole('radio', { name: 'Beginner' })
+    const experienced = screen.getByRole('radio', { name: 'Experienced' })
+    expect(beginner).toHaveAttribute('tabindex', '0')
+    expect(experienced).toHaveAttribute('tabindex', '-1')
+
+    beginner.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    expect(onChange).toHaveBeenLastCalledWith(true)
+    expect(experienced).toHaveFocus()
+
+    await userEvent.keyboard('{ArrowUp}')
+    expect(onChange).toHaveBeenLastCalledWith(false)
+  })
 })

@@ -6,11 +6,12 @@ interface ExperienceToggleProps {
 }
 
 // The Beginner / Experienced setting, with one line saying what each shows.
-// It sits under the way into the steps, just above the sections it changes.
+// It has no visible label: the control and the line under it say what it is.
+// Screen readers still get "Select instructions type" from the section and the
+// radio group.
 export function ExperienceToggle({ experienced, onExperiencedChange }: ExperienceToggleProps) {
   return (
     <section aria-label="Instructions type" className="flex flex-col gap-2">
-      <p className="text-body-sm font-semibold text-chestnut-label">Select instructions type</p>
       <Segmented
         label="Select instructions type"
         value={experienced ? 'experienced' : 'beginner'}

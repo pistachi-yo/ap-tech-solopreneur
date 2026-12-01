@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 interface SegmentedOption<T extends string> {
@@ -18,26 +19,55 @@ interface SegmentedProps<T extends string> {
 
 // A radio group drawn as one track of equal segments. The chosen segment has a
 // 2px chestnut border (5.97:1 on the track), so it never relies on tint alone.
+// Keyboard: only the chosen segment is a tab stop; the arrow keys choose the
+// neighbour (and wrap), like any radio group.
 export function Segmented<T extends string>({
   label,
   options,
   value,
   onChange,
 }: SegmentedProps<T>) {
+  const buttons = useRef<(HTMLButtonElement | null)[]>([])
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    const step =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? 1
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+          ? -1
+          : 0
+    if (step === 0) return
+    event.preventDefault()
+    const current = Math.max(
+      options.findIndex((option) => option.value === value),
+      0,
+    )
+    const next = (current + step + options.length) % options.length
+    onChange(options[next].value)
+    buttons.current[next]?.focus()
+  }
+
+  const chosen = options.some((option) => option.value === value)
+
   return (
     <div
       role="radiogroup"
       aria-label={label}
+      onKeyDown={handleKeyDown}
       className="flex gap-1 rounded-xl bg-[#f1e4df] p-1"
     >
-      {options.map((option) => {
+      {options.map((option, index) => {
         const selected = option.value === value
         return (
           <button
             key={option.value}
+            ref={(element) => {
+              buttons.current[index] = element
+            }}
             type="button"
             role="radio"
             aria-checked={selected}
+            tabIndex={selected || (!chosen && index === 0) ? 0 : -1}
             aria-label={option.label}
             onClick={() => onChange(option.value)}
             className={cn(

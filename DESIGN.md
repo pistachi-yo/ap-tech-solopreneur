@@ -6,7 +6,7 @@ colors:
   chestnut-900: "#32120c"
   chestnut-tertiary: "#ffece8"
   brand-border: "#ca9a91"
-  chestnut-label: "#6b4a40"
+  chestnut-label: "#654437"
   saffron-primary: "#f2b84b"
   saffron-strong: "#d9962b"
   paper: "#fffaf8"
@@ -145,7 +145,8 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 - **Blush** (#ffece8, `chestnut-tertiary`): photo frame, the current row in the steps list, and page tint on browsing pages.
 - **Hairline** (#ecd9d4): dividers, the footer's top rule, the empty progress track.
 - **Segmented Track** (#f1e4df): the trough behind segmented controls.
-- **Label Brown** (#6b4a40): the one muted text colour: counts, hints, eyebrow labels, percentages.
+- **Label Brown** (#654437): the one muted text colour: counts, hints, eyebrow labels, percentages. 7.56:1 on blush and 8.33:1 on paper, so AAA on both.
+- **Chestnut Deep** (#852d1c, `chestnut-deep`): chestnut text on blush, such as Start over in the Continue band (7.71:1).
 - **Step Numeral** (#a35f52): the large step number only; decorative beside the title, so it is aria-hidden.
 - **Clay Border** (#ca9a91, `brand-border`): outlines on inputs and cards on browsing pages.
 

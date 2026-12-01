@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
@@ -59,6 +59,17 @@ function Overview({ slug }: { slug: string | null }) {
   let mode: ContinueMode = 'start'
   if (user && allDone) mode = 'again'
   else if (user && completedCount > 0 && resumeStep) mode = 'continue'
+
+  // The tab and screen readers name the project, like the reader pages do.
+  const projectName = instructionsView && pattern ? pattern.pattern_name : null
+  useEffect(() => {
+    if (!projectName) return
+    const previous = document.title
+    document.title = projectName
+    return () => {
+      document.title = previous
+    }
+  }, [projectName])
 
   return (
     <div className="min-h-svh bg-paper text-chestnut-900">
