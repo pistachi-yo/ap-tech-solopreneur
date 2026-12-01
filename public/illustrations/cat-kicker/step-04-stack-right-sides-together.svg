@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Stack right sides together</title>
+<desc id="d">Side view of two layers of fabric. Their dotted right sides face each other in the middle. Their hatched wrong sides face outward.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<rect x="130" y="180" width="540" height="54" rx="6" fill="#ffffff" stroke="#32120c" stroke-width="4"/><rect x="130" y="368" width="540" height="54" rx="6" fill="#ffffff" stroke="#32120c" stroke-width="4"/><line x1="150" y1="194" x2="650" y2="194" stroke="#846e5c" stroke-width="6" stroke-dasharray="10 8"/><line x1="150" y1="220" x2="650" y2="220" stroke="#ca9a91" stroke-width="9" stroke-dasharray="0.1 18"/><line x1="150" y1="384" x2="650" y2="384" stroke="#ca9a91" stroke-width="9" stroke-dasharray="0.1 18"/><line x1="150" y1="410" x2="650" y2="410" stroke="#846e5c" stroke-width="6" stroke-dasharray="10 8"/><line x1="170" y1="246" x2="170" y2="288" stroke="#953623" stroke-width="5" marker-end="url(#arrRed)"/><line x1="170" y1="360" x2="170" y2="318" stroke="#953623" stroke-width="5" marker-end="url(#arrRed)"/><line x1="630" y1="246" x2="630" y2="288" stroke="#953623" stroke-width="5" marker-end="url(#arrRed)"/><line x1="630" y1="360" x2="630" y2="318" stroke="#953623" stroke-width="5" marker-end="url(#arrRed)"/><rect x="207.8" y="283" width="384.4" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="400" y="310.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Right sides face each other</text><text x="400" y="145" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Wrong side faces out (hatched)</text><text x="400" y="470" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Wrong side faces out (hatched)</text><text x="400" y="530" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="500" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Right side = dotted</text>
+</svg>

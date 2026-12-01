@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Line up the folded edges</title>
+<desc id="d">Side view of the opening. The two folded edges, with dotted right sides outside and hatched wrong sides inside, move toward each other to meet along a dashed line.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<path d="M100,250 H540 V292" fill="none" stroke="#32120c" stroke-width="28"/><path d="M100,250 H540 V292" fill="none" stroke="#ffffff" stroke-width="20"/><path d="M100,350 H540 V308" fill="none" stroke="#32120c" stroke-width="28"/><path d="M100,350 H540 V308" fill="none" stroke="#ffffff" stroke-width="20"/><line x1="110" y1="232" x2="530" y2="232" stroke="#ca9a91" stroke-width="8" stroke-dasharray="0.1 16"/><line x1="110" y1="368" x2="530" y2="368" stroke="#ca9a91" stroke-width="8" stroke-dasharray="0.1 16"/><line x1="110" y1="262" x2="520" y2="262" stroke="#846e5c" stroke-width="5" stroke-dasharray="10 8"/><line x1="110" y1="338" x2="520" y2="338" stroke="#846e5c" stroke-width="5" stroke-dasharray="10 8"/><line x1="500" y1="300" x2="590" y2="300" stroke="#953623" stroke-width="5" stroke-dasharray="10 8"/><line x1="620" y1="245" x2="620" y2="290" stroke="#32120c" stroke-width="4" marker-end="url(#arrInk)"/><line x1="620" y1="355" x2="620" y2="310" stroke="#32120c" stroke-width="4" marker-end="url(#arrInk)"/><rect x="167.8" y="130" width="384.4" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="360" y="157.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Right side outside (dotted)</text><rect x="167.8" y="430" width="384.4" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="360" y="457.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side inside (hatched)</text><rect x="580" y="380" width="160" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="660" y="407.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Edges meet</text>
+</svg>

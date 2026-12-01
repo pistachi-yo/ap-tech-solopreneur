@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Fold in the open edge</title>
+<desc id="d">The open end of the tube with its raw edge folded 1 centimetre inward, shown as a hatched strip with a dashed outline, and a curved arrow showing the fold.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="220" y="200" width="430" height="200" rx="8" fill="#ffffff"/><rect x="220" y="200" width="430" height="200" rx="8" fill="url(#dots)"/><rect x="220" y="200" width="430" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><rect x="220" y="200" width="70" height="200" fill="#ffffff" stroke="none"/><rect x="220" y="200" width="70" height="200" fill="url(#hatch)" stroke="#32120c" stroke-width="4" stroke-dasharray="10 8"/><path d="M170,260 Q130,300 170,340" fill="none" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><line x1="220" y1="440" x2="290" y2="440" stroke="#32120c" stroke-width="3" marker-start="url(#arrInk)" marker-end="url(#arrInk)"/><text x="255" y="482.4" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1 cm</text><rect x="317.4" y="130" width="305.2" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="470" y="157.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Raw edge folds inside</text><line x1="300" y1="170" x2="270" y2="205" stroke="#32120c" stroke-width="3" marker-end="url(#arrInk)"/><rect x="32.4" y="18" width="179.2" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Right side out</text>
+</svg>

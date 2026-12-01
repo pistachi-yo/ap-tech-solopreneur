@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Mark two rectangles</title>
+<desc id="d">Wrong side of the fabric, showing hatching, with two rectangles drawn on it in solid lines. Each is labelled 12 by 30 centimetres. A pencil rests nearby.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="80" y="90" width="640" height="420" rx="8" fill="#ffffff"/><rect x="80" y="90" width="640" height="420" rx="8" fill="url(#hatch)"/><rect x="80" y="90" width="640" height="420" rx="8" stroke="#32120c" stroke-width="4"/></g><rect x="130" y="130" width="440" height="160" rx="4" fill="#ffffff" stroke="#953623" stroke-width="5"/><text x="350" y="222" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">12 × 30 cm</text><rect x="130" y="330" width="440" height="160" rx="4" fill="#ffffff" stroke="#953623" stroke-width="5"/><text x="350" y="422" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">12 × 30 cm</text><rect x="300.2" y="35" width="199.6" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="400" y="62.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side up</text><g transform="rotate(-38 640 440)"><rect x="520" y="424" width="150" height="30" rx="6" fill="#f2b84b" stroke="#32120c" stroke-width="4"/><polygon points="520,424 520,454 480,439" fill="#ffffff" stroke="#32120c" stroke-width="4"/><polygon points="500,431 500,447 480,439" fill="#32120c" stroke="#32120c" stroke-width="4"/></g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Bury the knot</title>
+<desc id="d">A cut-away of the toy. The needle goes in at the seam and comes out a short way along, pulling the knot inside the toy. Scissors snip the thread at the surface.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="150" y="200" width="500" height="200" rx="8" fill="#ffffff"/><rect x="150" y="200" width="500" height="200" rx="8" fill="url(#dots)"/><rect x="150" y="200" width="500" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="260" y1="300" x2="420" y2="300" stroke="#32120c" stroke-width="4" stroke-dasharray="3 10"/><circle cx="260" cy="300" r="16" fill="#953623" stroke="#32120c" stroke-width="3"/><line x1="300" y1="300" x2="340" y2="300" stroke="#953623" stroke-width="5" marker-end="url(#arrRed)"/><path d="M420,300 C440,250 470,215 500,190" fill="none" stroke="#953623" stroke-width="5"/><circle cx="420" cy="300" r="6" fill="#32120c" stroke="#32120c" stroke-width="2"/><polygon points="557.5,247 562.5,263 459.6,285.7" fill="#ffffff" stroke="#32120c" stroke-width="4"/><line x1="560" y1="255" x2="584.3" y2="219" stroke="#32120c" stroke-width="5"/><ellipse cx="594.4" cy="203.9" rx="18.2" ry="11.9" fill="#f2b84b" stroke="#32120c" stroke-width="4" transform="rotate(304.0 594.4 203.9)"/><polygon points="554.3,248.9 565.7,261.1 483.2,326.6" fill="#ffffff" stroke="#32120c" stroke-width="4"/><line x1="560" y1="255" x2="603.3" y2="252" stroke="#32120c" stroke-width="5"/><ellipse cx="621.4" cy="250.7" rx="18.2" ry="11.9" fill="#f2b84b" stroke="#32120c" stroke-width="4" transform="rotate(356.00000000000006 621.4 250.7)"/><circle cx="560" cy="255" r="6" fill="#32120c" stroke="#32120c" stroke-width="2"/><rect x="104" y="451" width="232" height="38" rx="19" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="220" y="477" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#32120c">Knot slips inside</text><line x1="250" y1="446" x2="258" y2="326" stroke="#32120c" stroke-width="3" marker-end="url(#arrInk)"/><rect x="452" y="451" width="256" height="38" rx="19" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="580" y="477" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#32120c">Snip at the surface</text><rect x="32.4" y="18" width="179.2" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Right side out</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Press the seams</title>
+<desc id="d">An iron pressing along a stitched seam on the wrong side of the fabric, with steam rising.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="150" y="200" width="500" height="200" rx="8" fill="#ffffff"/><rect x="150" y="200" width="500" height="200" rx="8" fill="url(#hatch)"/><rect x="150" y="200" width="500" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="170" y1="230" x2="650" y2="230" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><path d="M295.5,201.1 L419,201.1 Q514,216.3 542.5,260 Q514,303.7 419,318.9 L295.5,318.9 Q274.6,260 295.5,201.1 Z" fill="#ffffff" stroke="#32120c" stroke-width="4"/><rect x="333.5" y="237.2" width="104.5" height="45.6" rx="20.9" fill="#f2b84b" stroke="#32120c" stroke-width="4"/><path d="M340,175 q-12,-16 0,-30 q12,-14 0,-30" fill="none" stroke="#32120c" stroke-width="3.5"/><path d="M384,175 q-12,-16 0,-30 q12,-14 0,-30" fill="none" stroke="#32120c" stroke-width="3.5"/><path d="M428,175 q-12,-16 0,-30 q12,-14 0,-30" fill="none" stroke="#32120c" stroke-width="3.5"/><rect x="260.6" y="460" width="278.8" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="400" y="487.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Press the seam flat</text><rect x="37.8" y="18" width="168.4" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side up</text>
+</svg>

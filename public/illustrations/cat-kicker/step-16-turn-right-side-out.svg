@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Turn right side out</title>
+<desc id="d">A fabric tube turning right side out. The left part now shows the dotted right side outside, and the right part still shows the hatched wrong side. An arrow shows the closed end being pulled through.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="130" y="230" width="250" height="170" rx="8" fill="#ffffff"/><rect x="130" y="230" width="250" height="170" rx="8" fill="url(#dots)"/><rect x="130" y="230" width="250" height="170" rx="8" stroke="#32120c" stroke-width="4"/></g><g><rect x="380" y="240" width="290" height="150" rx="8" fill="#ffffff"/><rect x="380" y="240" width="290" height="150" rx="8" fill="url(#hatch)"/><rect x="380" y="240" width="290" height="150" rx="8" stroke="#32120c" stroke-width="4"/></g><path d="M380,230 Q420,315 380,400" fill="none" stroke="#32120c" stroke-width="5"/><path d="M620,315 L200,315" fill="none" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><rect x="122.2" y="155" width="265.6" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="255" y="182.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Right side outside</text><rect x="398.8" y="155" width="252.4" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="525" y="182.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side inside</text><text x="400" y="470" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Pull the closed end through the opening</text>
+</svg>

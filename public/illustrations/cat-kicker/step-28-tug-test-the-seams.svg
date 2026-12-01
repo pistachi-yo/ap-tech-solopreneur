@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Tug-test the seams</title>
+<desc id="d">A finished toy with arrows pulling gently on either side of a seam. A magnifying circle shows the seam stitches are intact and a tick confirms there are no gaps.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="110" y="340" width="580" height="190" rx="8" fill="#ffffff"/><rect x="110" y="340" width="580" height="190" rx="8" fill="url(#dots)"/><rect x="110" y="340" width="580" height="190" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="130" y1="435" x2="670" y2="435" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><line x1="400" y1="435" x2="400" y2="375" stroke="#32120c" stroke-width="4" marker-end="url(#arrInk)"/><line x1="400" y1="435" x2="400" y2="495" stroke="#32120c" stroke-width="4" marker-end="url(#arrInk)"/><rect x="143.6" y="280" width="212.8" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="250" y="307.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Tug every seam</text><line x1="610" y1="270" x2="610" y2="432" stroke="#32120c" stroke-width="3"/><circle cx="610" cy="170" r="100" fill="#ffffff" stroke="#32120c" stroke-width="6"/><line x1="530" y1="175" x2="690" y2="175" stroke="#953623" stroke-width="6" stroke-dasharray="14 9"/><path d="M575,115 l16,18 l34,-38" fill="none" stroke="#953623" stroke-width="7"/><rect x="146" y="547" width="508" height="38" rx="19" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="400" y="573" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#32120c">Look for gaps or stuffing poking through</text><rect x="32.4" y="18" width="179.2" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Right side out</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Start the seam</title>
+<desc id="d">Top view of the fabric with a stitch line 1 centimetre in from the edge. Three arrows show sewing forward 2 centimetres, stitching back over it, then sewing on.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="150" y="200" width="500" height="200" rx="8" fill="#ffffff"/><rect x="150" y="200" width="500" height="200" rx="8" fill="url(#hatch)"/><rect x="150" y="200" width="500" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="170" y1="230" x2="650" y2="230" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><line x1="122" y1="200" x2="122" y2="230" stroke="#32120c" stroke-width="3" marker-start="url(#arrInk)" marker-end="url(#arrInk)"/><text x="76" y="222.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1 cm</text><circle cx="170" cy="230" r="12" fill="#f2b84b" stroke="#32120c" stroke-width="4"/><line x1="170" y1="440" x2="230" y2="440" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><text x="260" y="448" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1  Sew 2 cm forward</text><line x1="230" y1="484" x2="170" y2="484" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><text x="260" y="492" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">2  Backstitch 2 cm</text><line x1="170" y1="528" x2="420" y2="528" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><text x="450" y="536" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">3  Then sew on</text><rect x="37.8" y="18" width="168.4" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side up</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Sew the first long side</title>
+<desc id="d">A long seam stitched 1 centimetre from the fabric edge, following a guide line. A pin is being pulled out ahead of the stitching.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="150" y="200" width="500" height="200" rx="8" fill="#ffffff"/><rect x="150" y="200" width="500" height="200" rx="8" fill="url(#hatch)"/><rect x="150" y="200" width="500" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="110" y1="230" x2="690" y2="230" stroke="#32120c" stroke-width="3" stroke-dasharray="3 9"/><line x1="170" y1="230" x2="500" y2="230" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><line x1="510" y1="230" x2="560" y2="230" stroke="#953623" stroke-width="6" marker-end="url(#arrRed)"/><line x1="120" y1="200" x2="120" y2="230" stroke="#32120c" stroke-width="3" marker-start="url(#arrInk)" marker-end="url(#arrInk)"/><text x="74" y="222.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1 cm</text><text x="690" y="268" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="500" text-anchor="end" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">guide</text><line x1="590" y1="135" x2="590" y2="213" stroke="#32120c" stroke-width="4"/><circle cx="590" cy="135" r="9" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><line x1="640" y1="170" x2="640" y2="110" stroke="#32120c" stroke-width="4" marker-end="url(#arrInk)"/><text x="640" y="90" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Pull pins out</text><rect x="214.4" y="460" width="371.2" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="400" y="487.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Keep the edge on the guide</text><rect x="37.8" y="18" width="168.4" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side up</text>
+</svg>

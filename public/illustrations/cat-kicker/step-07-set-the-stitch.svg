@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Set the stitch</title>
+<desc id="d">A stitch length dial pointing to 2.5, next to a line of straight stitches on fabric with the gap between stitches marked as 2.5 millimetres.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<circle cx="230" cy="290" r="120" fill="#ffffff" stroke="#32120c" stroke-width="5"/><line x1="153.6" y1="366.4" x2="166.4" y2="353.6" stroke="#32120c" stroke-width="4"/><line x1="127.3" y1="323.4" x2="144.4" y2="317.8" stroke="#32120c" stroke-width="3"/><line x1="123.3" y1="273.1" x2="141.1" y2="275.9" stroke="#32120c" stroke-width="4"/><line x1="142.6" y1="226.5" x2="157.2" y2="237.1" stroke="#32120c" stroke-width="3"/><line x1="181" y1="193.8" x2="189.1" y2="209.8" stroke="#32120c" stroke-width="4"/><line x1="230" y1="182" x2="230" y2="200" stroke="#32120c" stroke-width="3"/><line x1="279" y1="193.8" x2="270.9" y2="209.8" stroke="#32120c" stroke-width="4"/><line x1="317.4" y1="226.5" x2="302.8" y2="237.1" stroke="#32120c" stroke-width="3"/><line x1="336.7" y1="273.1" x2="318.9" y2="275.9" stroke="#32120c" stroke-width="4"/><line x1="332.7" y1="323.4" x2="315.6" y2="317.8" stroke="#32120c" stroke-width="3"/><line x1="306.4" y1="366.4" x2="293.6" y2="353.6" stroke="#32120c" stroke-width="4"/><line x1="230" y1="290" x2="230" y2="216" stroke="#32120c" stroke-width="6"/><circle cx="230" cy="216" r="11" fill="#f2b84b" stroke="#32120c" stroke-width="4"/><circle cx="230" cy="290" r="10" fill="#32120c" stroke="#32120c" stroke-width="2"/><text x="230" y="352" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">2.5</text><text x="230" y="462" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Stitch length</text><g><rect x="400" y="200" width="340" height="190" rx="8" fill="#ffffff"/><rect x="400" y="200" width="340" height="190" rx="8" fill="url(#hatch)"/><rect x="400" y="200" width="340" height="190" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="425" y1="310" x2="455" y2="310" stroke="#953623" stroke-width="6"/><line x1="481" y1="310" x2="511" y2="310" stroke="#953623" stroke-width="6"/><line x1="537" y1="310" x2="567" y2="310" stroke="#953623" stroke-width="6"/><line x1="593" y1="310" x2="623" y2="310" stroke="#953623" stroke-width="6"/><line x1="649" y1="310" x2="679" y2="310" stroke="#953623" stroke-width="6"/><line x1="455" y1="262" x2="481" y2="262" stroke="#32120c" stroke-width="3" marker-start="url(#arrInk)" marker-end="url(#arrInk)"/><text x="468" y="240.4" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">2.5 mm</text><rect x="457" y="420" width="226" height="40" rx="20" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="570" y="447.7" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#32120c">Straight stitch</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="t d" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title id="t">Trim the corners</title>
+<desc id="d">A sewn corner with a diagonal cut line close to the stitches. The small triangle of spare fabric is being snipped off without cutting the stitches.</desc>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="3.6" fill="#ca9a91"/>
+    <circle cx="19" cy="19" r="3.6" fill="#ca9a91"/>
+  </pattern>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#846e5c" stroke-width="2.2"/>
+  </pattern>
+  <marker id="arrInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#32120c"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1 L9 5 L1 9 Z" fill="#953623"/>
+  </marker>
+</defs>
+<rect width="800" height="600" fill="#ffece8"/>
+<g><rect x="150" y="200" width="500" height="200" rx="8" fill="#ffffff"/><rect x="150" y="200" width="500" height="200" rx="8" fill="url(#hatch)"/><rect x="150" y="200" width="500" height="200" rx="8" stroke="#32120c" stroke-width="4"/></g><line x1="200" y1="230" x2="620" y2="230" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><line x1="620" y1="230" x2="620" y2="360" stroke="#953623" stroke-width="5" stroke-dasharray="12 9"/><polygon points="600,200 650,200 650,250" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><line x1="592" y1="192" x2="658" y2="258" stroke="#32120c" stroke-width="3" stroke-dasharray="8 7"/><polygon points="697.6,307.2 682.4,316.8 630.4,216.6" fill="#ffffff" stroke="#32120c" stroke-width="4"/><line x1="690" y1="312" x2="734" y2="327.1" stroke="#32120c" stroke-width="5"/><ellipse cx="752.4" cy="333.5" rx="19.5" ry="12.8" fill="#f2b84b" stroke="#32120c" stroke-width="4" transform="rotate(18.999999999999996 752.4 333.5)"/><polygon points="694.8,304.4 685.2,319.6 594.6,252.4" fill="#ffffff" stroke="#32120c" stroke-width="4"/><line x1="690" y1="312" x2="705.1" y2="356" stroke="#32120c" stroke-width="5"/><ellipse cx="711.5" cy="374.4" rx="19.5" ry="12.8" fill="#f2b84b" stroke="#32120c" stroke-width="4" transform="rotate(71.0 711.5 374.4)"/><circle cx="690" cy="312" r="6" fill="#32120c" stroke="#32120c" stroke-width="2"/><text x="340" y="470" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Cut close to the stitches,</text><text x="340" y="504" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#32120c" stroke="#ffece8" stroke-width="7" paint-order="stroke" stroke-linejoin="round">but not through them</text><rect x="37.8" y="18" width="168.4" height="36" rx="18" fill="#f2b84b" stroke="#32120c" stroke-width="3"/><text x="122" y="42.3" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#32120c">Wrong side up</text>
+</svg>
