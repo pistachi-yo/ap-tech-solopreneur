@@ -44,7 +44,7 @@ describe('ReaderBar', () => {
 
   it('reports the chosen text size from the display options', async () => {
     const onChange = setup(null)
-    await userEvent.click(screen.getByRole('button', { name: 'Display options' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Aa, display options' }))
     await userEvent.click(screen.getByRole('radio', { name: 'Large text' }))
     expect(onChange).toHaveBeenCalledWith('lg')
   })

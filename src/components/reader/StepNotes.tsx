@@ -74,7 +74,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
               kind.bar,
             )}
           >
-            <h3 className="m-0">
+            <h2 className="m-0">
               <button
                 type="button"
                 aria-expanded={open}
@@ -94,7 +94,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                   aria-hidden="true"
                 />
               </button>
-            </h3>
+            </h2>
             <p
               id={bodyId}
               hidden={!open}
@@ -109,7 +109,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
 
       {links.length > 0 && (
         <section aria-label="Learn more">
-          <h3 className="mb-2 text-body-sm font-medium text-chestnut-900">Learn more</h3>
+          <h2 className="mb-2 text-body-sm font-medium text-chestnut-900">Learn more</h2>
           <ul className="flex flex-col gap-3">
             {links.map((link) => (
               <li key={link.slug}>

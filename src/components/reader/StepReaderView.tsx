@@ -61,13 +61,13 @@ export function StepReaderView({
   const split = useIsSplit(rootRef)
 
   const card = (
-    <div key={contentKey} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+    <main key={contentKey} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
       <article className="flex flex-col gap-4 rounded-2xl border-2 border-chestnut-primary bg-white p-4 shadow-md">
         {!split && photo}
         {heading}
         {content}
       </article>
-    </div>
+    </main>
   )
 
   return (

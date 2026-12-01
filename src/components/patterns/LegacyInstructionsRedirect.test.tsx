@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
+import { MemoryRouter, Route, Routes, useLocation, useParams } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LegacyInstructionsRedirect } from '@/components/patterns/LegacyInstructionsRedirect'
 import { setTables } from '@/test/supabaseMock'
 
+vi.mock('@/lib/auth', () => ({
+  useAuth: () => ({ user: null, signOut: async () => {} }),
+}))
 vi.mock('@/lib/supabaseClient', async () => ({
   supabase: (await import('@/test/supabaseMock')).supabaseMock,
 }))
@@ -12,13 +15,19 @@ function Where() {
   return <p data-testid="where">{useLocation().pathname}</p>
 }
 
+// One route, like the real app: the old numeric URL and the new name URL share
+// the same shape, so the element decides which one it is.
+function Page() {
+  const { id } = useParams()
+  return id === '1' ? <LegacyInstructionsRedirect id={1} /> : <Where />
+}
+
 function renderAt(entry: string) {
   render(
     <MemoryRouter initialEntries={[entry]}>
       <Routes>
-        <Route path="/projects/:id/instructions" element={<LegacyInstructionsRedirect id={1} />} />
-        <Route path="/projects/:slug/instructions/*" element={<Where />} />
-        <Route path="/projects/:slug/instructions" element={<Where />} />
+        <Route path="/projects/:id/instructions" element={<Page />} />
+        <Route path="/projects/:id/instructions/:step" element={<Where />} />
       </Routes>
     </MemoryRouter>,
   )

@@ -53,7 +53,7 @@ export function ReaderBar({
           type="button"
           aria-expanded={open}
           aria-controls="reader-display-options"
-          aria-label="Display options"
+          aria-label="Aa, display options"
           onClick={() => setOpen((current) => !current)}
           className="inline-flex min-h-11 items-center gap-1 rounded-lg border-2 border-white px-3 text-body-sm font-semibold outline-none hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-chestnut-primary"
         >

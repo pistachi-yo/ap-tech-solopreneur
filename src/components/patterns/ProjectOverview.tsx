@@ -47,6 +47,7 @@ export function ProjectOverview({
   const [open, setOpen] = useState(
     () =>
       typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function' ||
       window.matchMedia('(min-width: 768px)').matches,
   )
 
