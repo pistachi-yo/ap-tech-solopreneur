@@ -179,7 +179,6 @@ export default function StepReader() {
           <StepSnippet
             direction="prev"
             step={prevStep}
-            completed={prevStep ? completedIds.has(prevStep.id) : false}
             onSelect={() => goTo(prevStep)}
           />
         ) : null
@@ -189,7 +188,6 @@ export default function StepReader() {
           <StepSnippet
             direction="next"
             step={nextStep}
-            completed={completedIds.has(nextStep.id)}
             onSelect={() => goTo(nextStep)}
           />
         ) : (
