@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 
-// Keeps the screen awake while the reader is open. Best effort: where the
+// Keeps the screen awake while the reader is open and `enabled` is true. Best effort: where the
 // browser does not support it, or refuses, nothing happens and nothing shows.
-export function useWakeLock(): void {
+export function useWakeLock(enabled = true): void {
   useEffect(() => {
+    if (!enabled) return
     if (typeof navigator === 'undefined' || !('wakeLock' in navigator)) return
     let active = true
     let sentinel: WakeLockSentinel | null = null
@@ -33,5 +34,5 @@ export function useWakeLock(): void {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       void sentinel?.release().catch(() => {})
     }
-  }, [])
+  }, [enabled])
 }

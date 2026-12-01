@@ -1,82 +1,77 @@
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { PatternStep } from '@/types/database'
 
-interface StepSnippetProps {
+interface NavHalfProps {
   direction: 'prev' | 'next'
-  // null on the first step (prev) is shown disabled; null for next renders
-  // nothing because the page puts "Back to overview" there.
-  step: PatternStep | null
-  completed: boolean
+  // The bold first line: "Step 21", or "Next".
+  heading: string
+  // The second line. One line only; the full text is in the aria-label.
+  title: string
+  ariaLabel: string
   onSelect: () => void
 }
 
-const CARD =
-  'group flex min-h-11 shrink-0 items-center gap-2 rounded-control border border-brand-border/60 bg-white/50 px-1.5 text-left text-body text-chestnut-900 outline-none'
-
-// The round arrow on the outer edge. Pressed: solid chestnut with a white arrow.
-function Arrow({ direction }: { direction: 'prev' | 'next' }) {
-  const Icon = direction === 'prev' ? ChevronLeft : ChevronRight
-  return (
-    <span
-      aria-hidden="true"
-      className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-chestnut-primary text-chestnut-primary group-active:bg-chestnut-primary group-active:text-white"
-    >
-      <Icon className="size-4" />
-    </span>
-  )
-}
-
-// One pinned 44px line showing the neighbouring step. Tapping it moves there.
-export function StepSnippet({ direction, step, completed, onSelect }: StepSnippetProps) {
+// One half of the footer's navigation row: two lines of text, no box. Previous
+// is left-aligned with a chevron before it, next is right-aligned with one
+// after it. The row is 56px tall, so the whole half is a comfortable target.
+function NavHalf({ direction, heading, title, ariaLabel, onSelect }: NavHalfProps) {
   const isPrev = direction === 'prev'
-
-  if (!step) {
-    if (!isPrev) return null
-    return (
-      <button
-        type="button"
-        disabled
-        aria-label="Back, this is the first step"
-        className={cn(CARD, 'text-chestnut-label opacity-70')}
-      >
-        <span
-          aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-current"
-        >
-          <ChevronLeft className="size-4" />
-        </span>
-        First step
-      </button>
-    )
-  }
-
-  const title = step.title ?? `Step ${step.step_number}`
-  const arrow = <Arrow direction={direction} />
+  const Icon = isPrev ? ChevronLeft : ChevronRight
   return (
     <button
       type="button"
       onClick={onSelect}
-      aria-label={`${isPrev ? 'Back to' : 'Next:'} step ${step.step_number}, ${title}${completed ? ', completed' : ''}`}
+      aria-label={ariaLabel}
       className={cn(
-        CARD,
-        'hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:border-chestnut-primary active:bg-white',
+        'flex h-14 min-w-0 flex-1 flex-col justify-center gap-px rounded-control text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:bg-chestnut-tertiary',
+        isPrev ? 'items-start pr-3 text-left' : 'items-end pl-3 text-right',
       )}
     >
-      {isPrev && arrow}
-      <span className="flex min-w-0 flex-1 items-center gap-1.5 px-1">
-        <span className="shrink-0 font-semibold text-chestnut-label">Step {step.step_number}</span>
-        {completed && (
-          <span
-            aria-hidden="true"
-            className="flex size-[1.25em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
-          >
-            <Check className="size-[0.75em]" />
-          </span>
+      <span
+        className={cn(
+          'flex items-center gap-0.5 font-semibold text-chestnut-primary',
+          !isPrev && 'flex-row-reverse',
         )}
-        <span className="min-w-0 truncate">{title}</span>
+      >
+        <Icon className={cn('size-[18px]', isPrev ? '-ml-1' : '-mr-1')} aria-hidden="true" />
+        {heading}
       </span>
-      {!isPrev && arrow}
+      <span className="max-w-full truncate">{title}</span>
     </button>
+  )
+}
+
+interface StepSnippetProps {
+  direction: 'prev' | 'next'
+  step: PatternStep
+  completed: boolean
+  onSelect: () => void
+}
+
+// The neighbouring step: "Step 21" over its title.
+export function StepSnippet({ direction, step, completed, onSelect }: StepSnippetProps) {
+  const title = step.title ?? `Step ${step.step_number}`
+  return (
+    <NavHalf
+      direction={direction}
+      heading={`Step ${step.step_number}`}
+      title={title}
+      ariaLabel={`${direction === 'prev' ? 'Back to' : 'Next:'} step ${step.step_number}, ${title}${completed ? ', completed' : ''}`}
+      onSelect={onSelect}
+    />
+  )
+}
+
+// After the last step, Next leads to the Finished screen.
+export function FinishedSnippet({ onSelect }: { onSelect: () => void }) {
+  return (
+    <NavHalf
+      direction="next"
+      heading="Next"
+      title="Finished"
+      ariaLabel="Next: Finished"
+      onSelect={onSelect}
+    />
   )
 }

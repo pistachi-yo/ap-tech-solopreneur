@@ -47,7 +47,7 @@ describe('groupSteps', () => {
 describe('StepsList', () => {
   it('owns its title and the position', () => {
     setup()
-    expect(screen.getByRole('heading', { name: 'Steps' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'All steps' })).toBeInTheDocument()
     expect(screen.getByText('3 of 5')).toBeInTheDocument()
   })
 
@@ -82,6 +82,14 @@ describe('StepsList', () => {
     expect(row).toHaveAttribute('href', '/projects/cat-kicker-toy/instructions/4')
     await userEvent.click(row)
     expect(onNavigate).toHaveBeenCalledTimes(1)
+  })
+
+  it('ends with a Finished row that is not a numbered step', () => {
+    setup()
+    const rows = screen.getAllByRole('link')
+    const last = rows[rows.length - 1]
+    expect(last).toHaveTextContent('Finished')
+    expect(last).toHaveAttribute('href', '/projects/cat-kicker-toy/instructions/finished')
   })
 
   it('starts with the current step focused', () => {
