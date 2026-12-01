@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T10:46:19+00:00",
+  "title": "Design System: Unpicked",
+  "extensions": {
+    "colorMeta": {
+      "chestnut-primary": {
+        "role": "primary",
+        "displayName": "Chestnut",
+        "canonical": "#953623",
+        "tonalRamp": [
+          "#3e160f",
+          "#70281a",
+          "#a13a26",
+          "#cf4e35",
+          "#db7a66",
+          "#e7a598",
+          "#f0c9c1",
+          "#f7efee"
+        ]
+      },
+      "chestnut-900": {
+        "role": "primary",
+        "displayName": "Chestnut Ink",
+        "canonical": "#32120c",
+        "tonalRamp": [
+          "#3e160f",
+          "#6f281b",
+          "#a03a26",
+          "#cf4e35",
+          "#da7967",
+          "#e6a598",
+          "#f0c9c1",
+          "#f7efee"
+        ]
+      },
+      "chestnut-tertiary": {
+        "role": "neutral",
+        "displayName": "Blush",
+        "canonical": "#ffece8",
+        "tonalRamp": [
+          "#4c0d00",
+          "#8a1800",
+          "#c72300",
+          "#ff3105",
+          "#ff6342",
+          "#ff9680",
+          "#ffc0b2",
+          "#faedeb"
+        ]
+      },
+      "brand-border": {
+        "role": "neutral",
+        "displayName": "Clay Border",
+        "canonical": "#ca9a91",
+        "tonalRamp": [
+          "#341d19",
+          "#5d342d",
+          "#864c41",
+          "#ae6456",
+          "#c28a80",
+          "#d6b0a9",
+          "#e6d0cb",
+          "#f5f0f0"
+        ]
+      },
+      "chestnut-label": {
+        "role": "neutral",
+        "displayName": "Label Brown",
+        "canonical": "#6b4a40",
+        "tonalRamp": [
+          "#30211d",
+          "#563c34",
+          "#7c564a",
+          "#a17163",
+          "#b89489",
+          "#cfb7af",
+          "#e2d4cf",
+          "#f4f1f0"
+        ]
+      },
+      "saffron-primary": {
+        "role": "secondary",
+        "displayName": "Saffron",
+        "canonical": "#f2b84b",
+        "tonalRamp": [
+          "#473005",
+          "#805709",
+          "#ba7e0d",
+          "#eea316",
+          "#f2ba4f",
+          "#f6d088",
+          "#fae3b8",
+          "#f9f4ec"
+        ]
+      },
+      "saffron-strong": {
+        "role": "secondary",
+        "displayName": "Saffron Strong",
+        "canonical": "#d9962b",
+        "tonalRamp": [
+          "#412c0c",
+          "#755015",
+          "#a9731e",
+          "#d9962b",
+          "#e2b05f",
+          "#ecc993",
+          "#f3dfbe",
+          "#f8f3ed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fffaf8",
+        "tonalRamp": [
+          "#4c1600",
+          "#8a2700",
+          "#c73900",
+          "#ff4c05",
+          "#ff7842",
+          "#ffa480",
+          "#ffc8b2",
+          "#faefeb"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ecd9d4",
+        "tonalRamp": [
+          "#351e17",
+          "#60352a",
+          "#8a4d3d",
+          "#b26652",
+          "#c58b7c",
+          "#d8b1a7",
+          "#e8d0ca",
+          "#f5f1ef"
+        ]
+      },
+      "segmented-track": {
+        "role": "neutral",
+        "displayName": "Segmented Track",
+        "canonical": "#f1e4df",
+        "tonalRamp": [
+          "#352017",
+          "#60392a",
+          "#8a523d",
+          "#b36c51",
+          "#c6907c",
+          "#d8b4a6",
+          "#e8d2ca",
+          "#f5f1ef"
+        ]
+      },
+      "numeral": {
+        "role": "neutral",
+        "displayName": "Step Numeral",
+        "canonical": "#a35f52",
+        "tonalRamp": [
+          "#331e1a",
+          "#5c352e",
+          "#844d43",
+          "#ab6659",
+          "#c08b81",
+          "#d4b1aa",
+          "#e5d0cc",
+          "#f5f1f0"
+        ]
+      },
+      "done": {
+        "role": "tertiary",
+        "displayName": "Done Green",
+        "canonical": "#566a3a",
+        "tonalRamp": [
+          "#28311b",
+          "#485931",
+          "#688146",
+          "#88a75d",
+          "#a5bc85",
+          "#c2d2ad",
+          "#dbe4ce",
+          "#f3f4f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles on browsing pages."
+      },
+      "splash": {
+        "displayName": "Splash",
+        "purpose": "'You made it' on the Finished screen only."
+      },
+      "step-title": {
+        "displayName": "Step title",
+        "purpose": "The current step's title beside its numeral."
+      },
+      "reader": {
+        "displayName": "Reader",
+        "purpose": "The whole step description, one size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Notes, list rows, neighbour titles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Group labels and percentages."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Mark complete and the Finished button."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none-at-rest",
+        "value": "none",
+        "purpose": "Reader surfaces are flat; hairlines and tint separate them."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgba(50,18,12,0.4) backdrop",
+        "purpose": "The bottom sheet is separated by a backdrop, not a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stitch-pop",
+        "value": "0.55s ease-out, staggered 0.08s",
+        "purpose": "Finished flecks pop in once; static for reduced motion."
+      },
+      {
+        "name": "stitch-draw",
+        "value": "1s ease-out 0.3s",
+        "purpose": "The Finished check draws itself once; static for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "short-screen",
+        "value": "max-height 640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Mark complete",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid action on a step.",
+      "html": "<button class=\"ds-btn-primary\">Mark complete</button>",
+      "css": ".ds-btn-primary{width:260px;height:52px;border:0;border-radius:12px;background:#953623;color:#fff;font:600 17px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em}.ds-btn-primary:hover{background:#32120c}.ds-btn-primary:focus-visible{outline:3px solid #32120c;outline-offset:2px}"
+    },
+    {
+      "name": "Completed toggle",
+      "kind": "button",
+      "refersTo": "button-completed",
+      "description": "Same place as Mark complete once the step is done; tapping it undoes.",
+      "html": "<button class=\"ds-btn-done\" aria-pressed=\"true\"><span class=\"ds-l\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Completed</span><span class=\"ds-u\">Undo</span></button>",
+      "css": ".ds-btn-done{width:260px;height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border:2px solid #566a3a;border-radius:12px;background:#fffaf8;color:#566a3a;font:600 17px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em}.ds-l{display:flex;align-items:center;gap:8px}.ds-u{font-size:15px;color:#6b4a40}.ds-btn-done:focus-visible{outline:3px solid #32120c;outline-offset:2px}"
+    },
+    {
+      "name": "Finished button",
+      "kind": "button",
+      "refersTo": "button-splash",
+      "description": "The single action on the Finished splash.",
+      "html": "<button class=\"ds-btn-splash\">View other projects</button>",
+      "css": ".ds-btn-splash{width:260px;height:52px;border:0;border-radius:12px;background:#f2b84b;color:#32120c;font:600 17px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:.01em}.ds-btn-splash:focus-visible{outline:3px solid #32120c;outline-offset:2px}"
+    },
+    {
+      "name": "Step navigation",
+      "kind": "nav",
+      "refersTo": "nav-half",
+      "description": "Previous and Next as two text halves split by a hairline.",
+      "html": "<div class=\"ds-nav\"><button class=\"ds-half\"><span class=\"ds-h\">‹ Step 14</span><span>Cut the felt</span></button><i></i><button class=\"ds-half ds-r\"><span class=\"ds-h\">Next ›</span><span>Finished</span></button></div>",
+      "css": ".ds-nav{display:flex;width:300px;align-items:stretch}.ds-nav i{width:1px;margin:10px 0;background:#ecd9d4}.ds-half{flex:1;height:56px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font:400 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#32120c;text-align:left}.ds-r{align-items:flex-end;text-align:right}.ds-h{font-weight:600;color:#953623}.ds-half:focus-visible{outline:3px solid #32120c;outline-offset:1px}"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "custom",
+      "refersTo": "segmented-track",
+      "description": "Experience level, text size and screen options.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Experience level\"><button role=\"radio\" aria-checked=\"true\" class=\"ds-on\">Beginner</button><button role=\"radio\" aria-checked=\"false\">Experienced</button></div>",
+      "css": ".ds-seg{display:flex;gap:4px;width:280px;padding:4px;border-radius:12px;background:#f1e4df}.ds-seg button{flex:1;min-height:44px;border:2px solid transparent;border-radius:10px;background:none;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#32120c}.ds-seg .ds-on{border-color:#953623;background:#fffaf8}.ds-seg button:focus-visible{outline:3px solid #32120c;outline-offset:1px}"
+    },
+    {
+      "name": "Steps list rows",
+      "kind": "custom",
+      "refersTo": "step-row-current",
+      "description": "Done, current and Finished rows in the all-steps list.",
+      "html": "<ol class=\"ds-list\"><li class=\"ds-d\"><b>20</b><span>Add the bell</span><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></li><li class=\"ds-c\"><b>21</b><span>Embroider the face</span><em>Now</em></li><li><b>22</b><span>Final press</span></li></ol>",
+      "css": ".ds-list{list-style:none;margin:0;padding:0;width:300px;font:400 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#32120c}.ds-list li{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 12px}.ds-list b{width:28px;text-align:right;font:400 20px 'Playfair Display',Georgia,serif}.ds-list span{flex:1}.ds-d{color:#566a3a}.ds-d span{color:#6b4a40}.ds-c{min-height:56px!important;background:#ffece8;border-top:1px solid #ecd9d4;border-bottom:1px solid #ecd9d4;font-weight:600;font-size:17px}.ds-c b{font-size:22px;color:#953623}.ds-c em{font-style:normal;font-size:14px;color:#953623}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Seampress",
+    "overview": "A seam is pressed so it lies flat and disappears, leaving only the work. Unpicked's interface does the same. The instruction is the work: the photo, the step, the one action that moves a learner on. Everything else (options, the steps list, notes, progress) is pressed flat against the page and held there by hairline rules, so it is there when needed and never competes with the step.\n\nThe mood is elegant and calm. Playfair Display gives headings and the large step numeral a quiet, finished feel; Plus Jakarta Sans carries every instruction at a size readable from across a table. Chestnut is the single voice for action. Saffron appears rarely and only to celebrate or fill. Paper, not white, is the ground, so long reading stays soft.\n\nIt rejects three looks: craft-store kitsch (gingham, spool clip art, scrapbook texture), dense app chrome (toolbars, badges and stacked cards competing with the instruction), and the generic SaaS look (identical rounded cards, gradient washes, soft grey shadows).",
+    "keyCharacteristics": [
+      "One solid chestnut action per screen; everything else is text, hairline or tint.",
+      "Flat by default: paper surfaces separated by hairline rules, not shadows.",
+      "Large, calm type; the description is always a single size.",
+      "Native-app feel on a phone: 52–56px targets, bottom sheet, edge-to-edge reading.",
+      "Brand colour carries meaning (action, done, now), never decoration."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Chestnut is the only action colour. A screen has at most one solid chestnut button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Saffron Is a Party Rule",
+        "body": "Saffron means finished or filled. It never marks an action, a link or a warning.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Size Rule",
+        "body": "All description paragraphs share one size. Emphasis comes from the title and layout, never from varying body size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Numeral Rule",
+        "body": "The step number is Playfair 400 in Step Numeral, aria-hidden, with \"Step N:\" present as hidden text in the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Press-Flat Rule",
+        "body": "Surfaces are flat at rest. A hairline or a tint separates them; a shadow is a last resort for something that truly floats.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep one solid chestnut action per screen and let everything else be text, hairline or tint.",
+      "**Do** separate surfaces with hairlines (#ecd9d4) and paper/blush tint instead of shadows.",
+      "**Do** write headings and labels in sentence case, in plain beginner language.",
+      "**Do** use Lucide icons (custom icons only where Lucide has none), 18–24px, with a visible text label where meaning matters.",
+      "**Do** keep every target at least 44px and every text pair at AA, aiming for AAA on instructions.",
+      "**Do** make the selected state a 2px chestnut border, not tint alone."
+    ],
+    "donts": [
+      "**Don't** use craft-store kitsch: gingham, thread-spool clip art, scrapbook textures.",
+      "**Don't** build dense app chrome: toolbars, badges or stacked cards competing with the instruction.",
+      "**Don't** fall into the generic SaaS look: identical rounded cards, gradient washes, soft grey shadows.",
+      "**Don't** use saffron for actions, links or warnings.",
+      "**Don't** vary the description's text size within a step, or pair a step number with a differently weighted title.",
+      "**Don't** let Next complete a step, or let any control move the learner on without their choosing."
+    ]
+  }
+}

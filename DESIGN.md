@@ -1,0 +1,238 @@
+---
+name: Unpicked
+description: Sewing instructions that stay out of the way: warm chestnut and saffron on quiet paper, one clear action at a time.
+colors:
+  chestnut-primary: "#953623"
+  chestnut-900: "#32120c"
+  chestnut-tertiary: "#ffece8"
+  brand-border: "#ca9a91"
+  chestnut-label: "#6b4a40"
+  saffron-primary: "#f2b84b"
+  saffron-strong: "#d9962b"
+  paper: "#fffaf8"
+  hairline: "#ecd9d4"
+  segmented-track: "#f1e4df"
+  numeral: "#a35f52"
+  done: "#566a3a"
+typography:
+  display:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "40px"
+    fontWeight: 400
+    lineHeight: "50px"
+    letterSpacing: "-1.5px"
+  splash:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "52px"
+    fontWeight: 400
+    lineHeight: "58px"
+  step-title:
+    fontFamily: "Playfair Display, Georgia, serif"
+    fontSize: "30px"
+    fontWeight: 400
+    lineHeight: "38px"
+    letterSpacing: "-0.005em"
+    fontFeature: "'lnum'"
+  reader:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 400
+    lineHeight: "31px"
+  body:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: "24px"
+  label:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: "20px"
+  action:
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    letterSpacing: "0.01em"
+rounded:
+  control: "8px"
+  lg: "10px"
+  xl: "12px"
+  card: "16px"
+  sheet: "16px"
+spacing:
+  gap: "12px"
+  stack: "20px"
+  gutter: "24px"
+  row: "52px"
+components:
+  button-primary:
+    backgroundColor: "{colors.chestnut-primary}"
+    textColor: "#ffffff"
+    typography: "{typography.action}"
+    rounded: "{rounded.xl}"
+    height: "52px"
+  button-primary-hover:
+    backgroundColor: "{colors.chestnut-900}"
+  button-completed:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.done}"
+    typography: "{typography.action}"
+    rounded: "{rounded.xl}"
+    height: "52px"
+  button-splash:
+    backgroundColor: "{colors.saffron-primary}"
+    textColor: "{colors.chestnut-900}"
+    typography: "{typography.action}"
+    rounded: "{rounded.xl}"
+    height: "52px"
+  nav-half:
+    textColor: "{colors.chestnut-900}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    height: "56px"
+  segmented-option-selected:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.chestnut-900}"
+    rounded: "{rounded.lg}"
+    height: "44px"
+  segmented-track:
+    backgroundColor: "{colors.segmented-track}"
+    rounded: "{rounded.xl}"
+  step-row-current:
+    backgroundColor: "{colors.chestnut-tertiary}"
+    textColor: "{colors.chestnut-900}"
+    height: "56px"
+---
+
+# Design System: Unpicked
+
+## Overview
+
+**Creative North Star: "Seampress"**
+
+A seam is pressed so it lies flat and disappears, leaving only the work. Unpicked's interface does the same. The instruction is the work: the photo, the step, the one action that moves a learner on. Everything else (options, the steps list, notes, progress) is pressed flat against the page and held there by hairline rules, so it is there when needed and never competes with the step.
+
+The mood is elegant and calm. Playfair Display gives headings and the large step numeral a quiet, finished feel; Plus Jakarta Sans carries every instruction at a size readable from across a table. Chestnut is the single voice for action. Saffron appears rarely and only to celebrate or fill. Paper, not white, is the ground, so long reading stays soft.
+
+It rejects three looks: craft-store kitsch (gingham, spool clip art, scrapbook texture), dense app chrome (toolbars, badges and stacked cards competing with the instruction), and the generic SaaS look (identical rounded cards, gradient washes, soft grey shadows).
+
+**Key Characteristics:**
+- One solid chestnut action per screen; everything else is text, hairline or tint.
+- Flat by default: paper surfaces separated by hairline rules, not shadows.
+- Large, calm type; the description is always a single size.
+- Native-app feel on a phone: 52–56px targets, bottom sheet, edge-to-edge reading.
+- Brand colour carries meaning (action, done, now), never decoration.
+
+## Colors
+
+A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper ground and a single green for done.
+
+### Primary
+- **Chestnut** (#953623): the one action colour. Mark complete, links, Overview and menu controls, the progress fill, the selected-segment border, and the Finished splash ground. 7.17:1 on paper (AAA); white on chestnut is 7.42:1. Chestnut on the segmented track is 5.97:1.
+- **Chestnut Ink** (#32120c, `chestnut-900`): all primary text and the hover/pressed state of chestnut buttons. Chestnut Ink on paper is 16.5:1 and on Blush 15:1.
+
+### Secondary
+- **Saffron** (#f2b84b): celebration and fill only. The progress fill on dark, the Finished button, stitch flecks. Chestnut Ink on saffron is 9.56:1.
+- **Saffron Strong** (#d9962b): small decorative rules only; never text or controls.
+
+### Tertiary
+- **Done Green** (#566a3a): completed state. The Completed toggle border and text, completed numerals and checks in the steps list.
+
+### Neutral
+- **Paper** (#fffaf8): the reader ground, sheets and the selected segment.
+- **Blush** (#ffece8, `chestnut-tertiary`): photo frame, the current row in the steps list, and page tint on browsing pages.
+- **Hairline** (#ecd9d4): dividers, the footer's top rule, the empty progress track.
+- **Segmented Track** (#f1e4df): the trough behind segmented controls.
+- **Label Brown** (#6b4a40): the one muted text colour: counts, hints, eyebrow labels, percentages.
+- **Step Numeral** (#a35f52): the large step number only; decorative beside the title, so it is aria-hidden.
+- **Clay Border** (#ca9a91, `brand-border`): outlines on inputs and cards on browsing pages.
+
+### Named Rules
+**The One Voice Rule.** Chestnut is the only action colour. A screen has at most one solid chestnut button.
+
+**The Saffron Is a Party Rule.** Saffron means finished or filled. It never marks an action, a link or a warning.
+
+## Typography
+
+**Display Font:** Playfair Display (with Georgia, serif), weights 400 and 600.
+**Body Font:** Plus Jakarta Sans (with system-ui, sans-serif), weights 400, 500 and 600.
+
+**Character:** A bookish serif for what a learner reads first and remembers (titles, the step numeral, "You made it"), set light at weight 400, paired with a clear geometric sans for everything that is an instruction or a control.
+
+### Hierarchy
+- **Display** (400, 40px, 50px, -1.5px): page titles on browsing pages.
+- **Splash** (400, 52px, 58px): "You made it" on the Finished screen only.
+- **Step title** (400, 30px/38px; 34px/42px from 768px, -0.005em, lining numerals): the current step's title, set on one baseline with its numeral. Long titles wrap with a hanging indent and balance.
+- **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
+- **Body** (400, 16px/24px): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
+- **Label** (600, 14px/20px): group labels in the reading options, percentages.
+- **Action** (600, 17px, 0.01em): Mark complete and the Finished button.
+
+### Named Rules
+**The One Size Rule.** All description paragraphs share one size. Emphasis comes from the title and layout, never from varying body size.
+
+**The Numeral Rule.** The step number is Playfair 400 in Step Numeral, aria-hidden, with "Step N:" present as hidden text in the heading.
+
+## Layout
+
+A single centred reading column, 720px at most, from the top: the bar, the photo (taking whatever height is left, never under 120px), the numeral and title (fixed), then the description (the only part that scrolls, with a bottom fade and a visible scrollbar). The footer is pinned: Mark complete on top, Previous and Next beneath it as two text halves split by a hairline. Gutters are 24px; stacks are 20px; list rows are 52px.
+
+On short screens (under 640px tall) the photo folds into a 56px "Tap to enlarge" row at the top. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
+
+Empty slots stay empty: no Previous on the first step, no divider beside an empty half. Every control is at least 44px.
+
+## Elevation & Depth
+
+Flat by default. Depth comes from paper against blush, hairline rules and a single tint, not shadows. The bottom sheet is the only raised surface and is separated by a 40% chestnut backdrop instead of a shadow. The older browsing pages still use soft card shadows; new work should not.
+
+### Named Rules
+**The Press-Flat Rule.** Surfaces are flat at rest. A hairline or a tint separates them; a shadow is a last resort for something that truly floats.
+
+## Shapes
+
+Gently rounded and consistent: 8px for small controls and rows, 10px inside segmented controls, 12px for the large buttons and the photo frame, 16px for sheets and cards. Selection is a 2px chestnut border, never tint alone. The progress bar is a fully rounded 8px pill. The only decorative form is the running-stitch circle and needle on the Finished screen.
+
+## Components
+
+### Buttons
+- **Shape:** 12px radius, 52px tall, full width in the footer.
+- **Primary (Mark complete):** Chestnut fill, white 17px/600 text; hover darkens to Chestnut Ink; 3px Chestnut Ink focus outline with a 2px offset.
+- **Completed toggle:** the same button, same place and size, with a 2px Done Green outline, paper fill, a check and "Completed" at left and "Undo" at right; `aria-pressed` is true.
+- **Splash (Finished):** Saffron fill with Chestnut Ink text; focus outline is white.
+- **Text controls (Overview, Close):** chestnut, 16px, no box.
+
+### Step navigation
+- **Style:** two text halves, no boxes. First line "‹ Step 21" or "Next ›" in chestnut 600, second line the title in Chestnut Ink on one line with an ellipsis. 56px tall. A hairline divider sits between two real neighbours only.
+
+### Segmented control
+- **Style:** a rounded Segmented Track; the chosen option is a Paper segment with a 2px chestnut border (5.97:1 on the track). Used for Experience level, Text size (three "AA" options drawn at 16/20/24px) and Screen.
+
+### Steps list
+- **Style:** rows of Playfair numeral, title and a trailing mark. Done rows have a green numeral and a green check; the current row is tinted Blush with hairline edges, a 22px chestnut numeral, a bold title and "Now". The list ends in a Finished row with a party-popper icon, not a number. A thin scrollbar and half-cut rows signal scrolling.
+
+### Notes (Why, Tip, Watch out)
+- **Style:** hairline disclosure rows: icon, label, chevron; 48px tall, no card.
+
+### Navigation (reader bar)
+- **Style:** a 48px bar on Paper: "‹ Overview" at left, the project name as the centred h1, an icon-only Lucide menu at right. Under it an 8px pill progress bar (Hairline track, chestnut fill) and a Label Brown percentage.
+
+### Finished splash (signature)
+A full chestnut screen with no header: a stitched check illustration (saffron running-stitch ring, cream disc, chestnut check that draws itself, dotted thread and needle, scattered flecks), "You made it", one line of generic copy and one saffron "View other projects" button. Copy and picture are the same for every project. Motion runs once and is off for reduced motion.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep one solid chestnut action per screen and let everything else be text, hairline or tint.
+- **Do** separate surfaces with hairlines (#ecd9d4) and paper/blush tint instead of shadows.
+- **Do** write headings and labels in sentence case, in plain beginner language.
+- **Do** use Lucide icons (custom icons only where Lucide has none), 18–24px, with a visible text label where meaning matters.
+- **Do** keep every target at least 44px and every text pair at AA, aiming for AAA on instructions.
+- **Do** make the selected state a 2px chestnut border, not tint alone.
+
+### Don't:
+- **Don't** use craft-store kitsch: gingham, thread-spool clip art, scrapbook textures.
+- **Don't** build dense app chrome: toolbars, badges or stacked cards competing with the instruction.
+- **Don't** fall into the generic SaaS look: identical rounded cards, gradient washes, soft grey shadows.
+- **Don't** use saffron for actions, links or warnings.
+- **Don't** vary the description's text size within a step, or pair a step number with a differently weighted title.
+- **Don't** let Next complete a step, or let any control move the learner on without their choosing.
