@@ -46,4 +46,28 @@ describe('StepPhoto', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(enlarge).toHaveFocus()
   })
+
+  it('has an icon-only Close button and no visible "Close" text', async () => {
+    render(<Harness src="https://example.com/x.jpg" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Enlarge photo' }))
+    const close = screen.getByRole('button', { name: 'Close' })
+    expect(close).toHaveTextContent('')
+  })
+
+  it('closes when the area outside the photo is clicked, and returns focus', async () => {
+    render(<Harness src="https://example.com/x.jpg" />)
+    const enlarge = screen.getByRole('button', { name: 'Enlarge photo' })
+    await userEvent.click(enlarge)
+    await userEvent.click(screen.getByRole('dialog'))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(enlarge).toHaveFocus()
+  })
+
+  it('stays open when the photo itself is clicked', async () => {
+    render(<Harness src="https://example.com/x.jpg" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Enlarge photo' }))
+    const photos = screen.getAllByRole('img', { name: 'Pinned fabric', hidden: true })
+    await userEvent.click(photos[photos.length - 1])
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
 })

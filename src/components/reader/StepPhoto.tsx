@@ -1,6 +1,5 @@
 import { X, ZoomIn } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
 
 interface StepPhotoProps {
   src: string | null
@@ -90,27 +89,38 @@ export function StepPhoto({
           onOpenChange(false)
           opener.current?.focus()
         }}
-        className="m-auto max-h-svh w-full max-w-3xl rounded-lg bg-white p-4 text-chestnut-900 backdrop:bg-black/70"
+        // Escape closes it natively. A click on the backdrop lands on the dialog
+        // itself, so that closes it too (only visible on screens over 1440px).
+        onClick={(event) => {
+          if (event.target === event.currentTarget) onOpenChange(false)
+        }}
+        className="m-auto h-svh max-h-svh w-screen max-w-[1440px] bg-black p-0 text-white backdrop:bg-black/80"
       >
-        <div className="flex flex-col gap-3">
+        {/* Full screen, up to 1440px wide. Clicking the empty space around the
+            photo closes it as well. */}
+        <div
+          className="flex h-full flex-col items-center justify-center gap-3 p-4"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onOpenChange(false)
+          }}
+        >
           <img
             src={src ?? undefined}
             alt={alt}
             // Lets the browser's own pinch-to-zoom work on the enlarged photo.
             style={{ touchAction: 'pinch-zoom' }}
-            className="max-h-[75svh] w-full rounded-lg object-contain"
+            className="min-h-0 max-w-full flex-1 object-contain"
           />
-          {credit && <p className="text-body-sm text-mushroom-primary">{credit}</p>}
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            className="min-h-11 self-start px-4"
-          >
-            <X className="size-4" aria-hidden="true" />
-            Close
-          </Button>
+          {credit && <p className="shrink-0 text-body-sm text-white">{credit}</p>}
         </div>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => onOpenChange(false)}
+          className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-white text-chestnut-900 shadow outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </button>
       </dialog>
     </>
   )
