@@ -12,6 +12,8 @@ interface ReaderBarProps {
   slug: string
   projectName: string
   percent: number
+  // Changes each time a step is completed; see Progress.
+  progressPulse?: number
   experienced: boolean
   onExperiencedChange: (experienced: boolean) => void
   overviewHref: string
@@ -32,6 +34,7 @@ export function ReaderBar({
   slug,
   projectName,
   percent,
+  progressPulse,
   experienced,
   onExperiencedChange,
   overviewHref,
@@ -95,7 +98,7 @@ export function ReaderBar({
             <p className="min-w-0 max-w-[12rem] shrink truncate text-body font-semibold">
               {projectName}
             </p>
-            <Progress percent={percent} label="compact" />
+            <Progress percent={percent} label="compact" pulse={progressPulse} />
             <div className="relative shrink-0">
               <button
                 ref={buttonRef}
@@ -163,7 +166,7 @@ export function ReaderBar({
                 aria-label="Menu"
                 className="absolute inset-x-0 top-full flex h-[calc(100svh-2.75rem)] flex-col gap-3 rounded-b-card bg-chestnut-primary px-3 pt-1 pb-3 shadow-lg"
               >
-                <Progress percent={percent} label="full" />
+                <Progress percent={percent} label="full" pulse={progressPulse} />
                 <StepsList
                   slug={slug}
                   steps={steps}
