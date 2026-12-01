@@ -7,8 +7,8 @@
 -- step. The resource pages linked from that note (step_resources.note_id) are
 -- the links shown with the tip. Beginner readers only.
 --
--- NOT YET APPLIED to the live project.
+-- Applied to the live project on 2026-12-02.
 
 alter table public.pattern_checklist_items
   add column recommendations text,
-  add column tip_note_id integer references public.step_notes (id) on delete set null;
+  add column tip_note_id bigint references public.step_notes (id) on delete set null;
