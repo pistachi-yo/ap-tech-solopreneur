@@ -129,7 +129,8 @@ export function ContinueCard({
               {step.step_number}
             </span>
             <h2 className={heading}>
-              <span className="sr-only">Step {step.step_number}{step.title ? ': ' : ''}</span>
+              <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
+              {step.title ? ' ' : null}
               {step.title}
             </h2>
           </div>
