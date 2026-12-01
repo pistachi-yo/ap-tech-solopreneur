@@ -242,7 +242,7 @@ export default function StepReader() {
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="font-heading text-step font-normal text-chestnut-900 outline-none @3xl:text-step-lg"
+            className="font-heading text-step font-semibold text-chestnut-900 outline-none @3xl:text-step-lg"
           >
             {title}
             {completed && <span className="sr-only"> (completed)</span>}
