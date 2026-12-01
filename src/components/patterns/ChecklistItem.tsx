@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router'
+import { useId, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/lib/auth'
 import { cn } from '@/lib/utils'
 import type { ChecklistEntry } from '@/hooks/usePatternSteps'
@@ -8,18 +9,26 @@ interface ChecklistItemRowProps {
   item: ChecklistEntry
   checked: boolean
   onToggle: (itemId: number) => Promise<void>
+  // Beginner readers get a "Tips" link when the item has a tip.
+  showTips?: boolean
 }
 
-// One hairline-ruled row. Ticked items turn done-green, the same green as a
-// completed step.
+// One row: the tick box and name, a recommendation under it when there is one,
+// and for beginners a small "Tips" link that opens the tip in a tinted panel
+// with a link to the item's resource page. Ticked items turn done-green, the
+// same green as a completed step.
 export function ChecklistItemRow({
   item,
   checked,
   onToggle,
+  showTips = false,
 }: ChecklistItemRowProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const tipsId = useId()
+  const [tipsOpen, setTipsOpen] = useState(false)
+  const hasTips = showTips && !!item.tips
 
   function handleClick() {
     if (!user) {
@@ -57,11 +66,48 @@ export function ChecklistItemRow({
               <span className="text-chestnut-label">(optional)</span>
             </>
           )}
+          {item.recommendations && (
+            <span className="mt-0.5 block text-body-sm text-chestnut-label">
+              {item.recommendations}
+            </span>
+          )}
           {item.note && (
             <span className="mt-0.5 block text-chestnut-label">{item.note}</span>
           )}
         </span>
       </button>
+      {hasTips && (
+        <div className="-mt-1.5 ml-9 pb-1">
+          <button
+            type="button"
+            aria-expanded={tipsOpen}
+            aria-controls={tipsId}
+            onClick={() => setTipsOpen((open) => !open)}
+            className="link inline-flex min-h-9 items-center text-body-sm"
+          >
+            {tipsOpen ? 'Hide tips' : 'Tips'}
+          </button>
+          {tipsOpen && (
+            <div
+              id={tipsId}
+              className="mt-1 mb-1 rounded-control bg-chestnut-tertiary px-3.5 py-3 text-body-sm text-chestnut-900"
+            >
+              <p>{item.tips}</p>
+              {item.resource && (
+                <p className="mt-2">
+                  <Link
+                    to={`/resources/${item.resource.slug}`}
+                    state={{ from: location.pathname }}
+                    className="link"
+                  >
+                    {item.resource.title}
+                  </Link>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </li>
   )
 }

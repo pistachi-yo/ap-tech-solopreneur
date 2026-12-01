@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
@@ -19,8 +20,8 @@ function stubWide(wide: boolean) {
 }
 
 const checklist: ChecklistEntry[] = [
-  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, resource_id: null, resource: null },
-  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, resource_id: null, resource: null },
+  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, recommendations: null, tips: null, resource_id: null, resource: null },
+  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, recommendations: null, tips: null, resource_id: null, resource: null },
 ]
 const skills: SkillEntry[] = [
   {
@@ -31,7 +32,7 @@ const skills: SkillEntry[] = [
     resource_id: 5,
     resource: { slug: 'pinning', title: 'Pinning', summary: null },
   },
-  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, resource_id: null, resource: null },
+  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, recommendations: null, tips: null, resource_id: null, resource: null },
 ]
 
 function setup({ experienced = false, items = checklist, skillList = skills } = {}) {
@@ -47,6 +48,22 @@ function setup({ experienced = false, items = checklist, skillList = skills } = 
     </MemoryRouter>,
   )
 }
+
+const withTips: ChecklistEntry[] = [
+  {
+    id: 3,
+    pattern_id: 1,
+    kind: 'material',
+    name: 'Sewing machine needle',
+    note: null,
+    optional: false,
+    position: 2,
+    recommendations: 'Universal, size 90/14',
+    tips: 'Change the needle after about eight hours of sewing.',
+    resource_id: 7,
+    resource: { slug: 'needles', title: 'Needles', summary: null },
+  },
+]
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -114,5 +131,27 @@ describe('ProjectOverview', () => {
   it('says "1 skill" for a single skill', () => {
     setup({ skillList: [skills[0]] })
     expect(screen.getByText('1 skill · tap it for a short guide')).toBeInTheDocument()
+  })
+
+  it('shows a recommendation under the item, without a prefix', () => {
+    setup({ items: withTips })
+    expect(screen.getByText('Universal, size 90/14')).toBeInTheDocument()
+    expect(screen.queryByText(/Recommended/)).not.toBeInTheDocument()
+  })
+
+  it('keeps tips behind a Tips link for beginners, with a link to the resource', async () => {
+    setup({ items: withTips })
+    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Tips' }))
+    expect(screen.getByText(/eight hours/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Needles' })).toHaveAttribute('href', '/resources/needles')
+    await userEvent.click(screen.getByRole('button', { name: 'Hide tips' }))
+    expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
+  })
+
+  it('hides tips for experienced readers but keeps the recommendation', () => {
+    setup({ items: withTips, experienced: true })
+    expect(screen.queryByRole('button', { name: 'Tips' })).not.toBeInTheDocument()
+    expect(screen.getByText('Universal, size 90/14')).toBeInTheDocument()
   })
 })
