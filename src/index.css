@@ -11,13 +11,12 @@
   --color-chestnut-primary: #953623;
   --color-chestnut-900: #32120c;
   --color-chestnut-tertiary: #ffece8;
-  --color-mushroom-primary: #846e5c;
   --color-brand-border: #ca9a91;
   /* Warm accent for "coming soon" states; chestnut-900 text on it is 9.56:1 (WCAG AAA needs 7:1). */
   --color-saffron-primary: #f2b84b;
   /* Stronger saffron for small decorative rules only (never text or controls). */
   --color-saffron-strong: #d9962b;
-  /* Small uppercase labels on white (Step 15, Why, Tip, Watch out). */
+  /* The one muted grey: notes, hints, counts and placeholders on white. */
   --color-chestnut-label: #6b4a40;
 
   /* Fonts */
@@ -55,6 +54,56 @@
   --text-step--line-height: 30px;
   --text-step-lg: 31.25px;
   --text-step-lg--line-height: 38px;
+}
+
+/*
+ * Text links (one style everywhere). Chestnut and underlined; on hover it
+ * darkens to ink and the underline thickens; pressed adds a light tint.
+ * The side padding and matching negative margin give the tint room without
+ * moving the text.
+ * `nav-link` is for the main navigation: nothing at rest, hover and pressed only.
+ */
+@utility link {
+  color: var(--color-chestnut-primary);
+  font-weight: 400;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  border-radius: var(--radius-control);
+  padding-inline: 4px;
+  margin-inline: -4px;
+  outline: none;
+  &:hover {
+    color: var(--color-chestnut-900);
+    text-decoration-thickness: 2px;
+  }
+  &:active {
+    color: var(--color-chestnut-900);
+    text-decoration-thickness: 2px;
+    background-color: var(--color-chestnut-tertiary);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-chestnut-900);
+    outline-offset: 1px;
+  }
+}
+
+@utility nav-link {
+  &:hover {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  &:active {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    background-color: #fff;
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-chestnut-900);
+    outline-offset: 1px;
+  }
 }
 
 @layer base {

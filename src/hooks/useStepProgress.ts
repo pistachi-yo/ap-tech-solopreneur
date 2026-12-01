@@ -5,6 +5,8 @@ import { supabase } from '@/lib/supabaseClient'
 interface UseStepProgressResult {
   completedIds: Set<number>
   toggle: (stepId: number) => Promise<void>
+  // Clears every step's progress for this project. Resolves to whether it saved.
+  reset: () => Promise<boolean>
   error: string | null
 }
 
@@ -92,5 +94,24 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
     [userId, loadedIds],
   )
 
-  return { completedIds, toggle, error }
+  const reset = useCallback(async () => {
+    if (!userId || stepKey === '') return false
+    setError(null)
+    try {
+      const { error: dbError } = await supabase
+        .from('instruction_progress')
+        .delete()
+        .eq('user_id', userId)
+        .in('instruction_id', stepKey.split(',').map(Number))
+      if (dbError) throw dbError
+      // Cleared only once it has saved, so a failure leaves the page as it was.
+      setLoadedIds(NO_STEPS)
+      return true
+    } catch {
+      setError('Could not clear your progress. Please try again.')
+      return false
+    }
+  }, [userId, stepKey])
+
+  return { completedIds, toggle, reset, error }
 }

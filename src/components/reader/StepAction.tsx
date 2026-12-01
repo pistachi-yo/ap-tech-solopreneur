@@ -44,7 +44,7 @@ export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
           <button
             type="button"
             onClick={handleClick}
-            className="min-h-11 rounded-control px-2 text-body text-chestnut-900 underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="link inline-flex min-h-11 items-center text-body"
           >
             Undo
           </button>

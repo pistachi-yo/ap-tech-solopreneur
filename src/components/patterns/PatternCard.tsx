@@ -40,7 +40,7 @@ export function PatternCard({
             ],
       )}
     >
-      {pattern.image_url ? (
+      {pattern.image_url && (
         <img
           src={pattern.image_url}
           alt={pattern.pattern_name}
@@ -50,8 +50,6 @@ export function PatternCard({
             pattern.coming_soon && 'grayscale',
           )}
         />
-      ) : (
-        <div className="aspect-video w-full bg-brand-border/30" aria-hidden="true" />
       )}
       {pattern.coming_soon && <ComingSoonBand />}
       <div
@@ -70,7 +68,7 @@ export function PatternCard({
         </CardContent>
         <CardFooter>
           {pattern.coming_soon ? (
-            <p className="text-body-sm font-medium text-mushroom-primary">
+            <p className="text-body-sm font-medium text-chestnut-label">
               Instructions aren’t available yet.
             </p>
           ) : (

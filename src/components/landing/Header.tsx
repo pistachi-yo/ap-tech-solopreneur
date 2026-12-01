@@ -2,6 +2,7 @@
 // The border runs the full width of the screen; the content stays within 1440px (max-w-page).
 // Assets are expected in /public/landing/.
 
+import { CircleUserRound } from 'lucide-react'
 import { Link } from 'react-router'
 import { useAuth } from '@/lib/auth'
 
@@ -19,7 +20,7 @@ export function Header() {
           {/* Figma: "Button - Nova" (ghost) */}
           <Link
             to="/projects"
-            className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 hover:bg-white/60"
+            className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
           >
             Projects
           </Link>
@@ -28,26 +29,26 @@ export function Header() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 hover:bg-white/60"
+              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
             >
               Sign out
             </button>
           ) : (
             <Link
               to="/sign-in"
-              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 hover:bg-white/60"
+              className="flex items-center justify-center rounded-lg px-2.5 py-2 text-body-sm font-medium text-chestnut-900 nav-link"
             >
               Sign in
             </Link>
           )}
 
-          {/* Figma: "Icon Button - Nova" */}
+          {/* The profile icon has no page behind it yet. */}
           <button
             type="button"
-            aria-label="Open menu"
-            className="flex min-h-9 min-w-9 items-center justify-center rounded-lg p-2.5 hover:bg-white/60"
+            aria-label="Profile"
+            className="flex size-11 items-center justify-center rounded-lg hover:bg-white/60 active:bg-white focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
-            <img src="/landing/menu-icon.svg" alt="" className="size-4" />
+            <CircleUserRound className="size-6" aria-hidden="true" />
           </button>
         </nav>
       </div>

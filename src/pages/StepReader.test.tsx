@@ -85,7 +85,7 @@ describe('StepReader', () => {
 
   it('jumps to a step chosen from the menu, and closes the menu', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
-    // Wait for the reader: the loading screen's site header has its own "Open menu".
+    // Wait for the reader: its menu button only exists once the step has loaded.
     await screen.findByRole('heading', { level: 1, name: 'Title 15' })
     await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
     expect(screen.getByRole('link', { name: /Title 15/ })).toHaveAttribute('aria-current', 'step')

@@ -15,7 +15,7 @@ const buttonVariants = cva(
           'bg-chestnut-primary text-white hover:bg-chestnut-primary/90',
         outline:
           'border border-chestnut-primary text-chestnut-900 hover:bg-chestnut-primary/10',
-        ghost: 'text-chestnut-900 hover:bg-white/60',
+        ghost: 'text-chestnut-900 hover:bg-white/60 active:bg-white',
       },
       size: {
         default: 'px-2.5 py-2',

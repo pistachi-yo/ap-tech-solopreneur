@@ -38,7 +38,7 @@ export function StepSnippet({ direction, step, completed, onSelect }: StepSnippe
         type="button"
         disabled
         aria-label="Back, this is the first step"
-        className={cn(CARD, 'text-mushroom-primary opacity-70')}
+        className={cn(CARD, 'text-chestnut-label opacity-70')}
       >
         <span
           aria-hidden="true"
