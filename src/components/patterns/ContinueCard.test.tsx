@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ContinueCard } from '@/components/patterns/ContinueCard'
 import type { PatternStep } from '@/types/database'
 
@@ -52,5 +53,44 @@ describe('ContinueCard', () => {
     setup({ step: null })
     expect(screen.getByText('The steps for this project are coming soon.')).toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
+  })
+
+  it('has no restart link when nothing is done', () => {
+    setup({ mode: 'start' })
+    expect(screen.queryByRole('button', { name: 'Restart project' })).not.toBeInTheDocument()
+  })
+
+  it('puts the restart link below the main button', () => {
+    setup({ onRestart: async () => true })
+    const main = screen.getByRole('link', { name: 'Continue project' })
+    const restart = screen.getByRole('button', { name: 'Restart project' })
+    expect(main.compareDocumentPosition(restart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('asks before clearing, and does nothing if you cancel', async () => {
+    const onRestart = vi.fn(async () => true)
+    setup({ onRestart })
+    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
+    expect(screen.getByText('Clear your progress on every step?')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(onRestart).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Restart project' })).toHaveFocus()
+  })
+
+  it('clears the progress once confirmed', async () => {
+    const onRestart = vi.fn(async () => true)
+    setup({ onRestart })
+    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear progress' }))
+    expect(onRestart).toHaveBeenCalledTimes(1)
+    expect(await screen.findByRole('status')).toHaveTextContent('Progress cleared.')
+  })
+
+  it('says so, and keeps the question open, when clearing fails', async () => {
+    setup({ onRestart: async () => false })
+    await userEvent.click(screen.getByRole('button', { name: 'Restart project' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Clear progress' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not clear your progress')
+    expect(screen.getByRole('button', { name: 'Clear progress' })).toBeEnabled()
   })
 })

@@ -41,7 +41,7 @@ function Overview({ slug }: { slug: string | null }) {
   } = usePatternSteps(slug)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
   const itemIds = useMemo(() => checklist.map((item) => item.id), [checklist])
-  const { completedIds } = useStepProgress(stepIds)
+  const { completedIds, reset } = useStepProgress(stepIds)
   const { checkedIds, toggle: toggleItem } = useChecklistProgress(itemIds)
 
   const completedCount = steps.filter((step) => completedIds.has(step.id)).length
@@ -72,7 +72,12 @@ function Overview({ slug }: { slug: string | null }) {
             onExperiencedChange={setExperienced}
           />
           <div className="relative mx-auto -mt-8 flex max-w-4xl flex-col gap-4 px-4 pb-12 sm:px-6 md:-mt-10 md:gap-6">
-            <ContinueCard slug={slug} step={startStep} mode={mode} />
+            <ContinueCard
+              slug={slug}
+              step={startStep}
+              mode={mode}
+              onRestart={user && completedCount > 0 ? reset : undefined}
+            />
             <ProjectOverview
               checklist={checklist}
               skills={skills}
