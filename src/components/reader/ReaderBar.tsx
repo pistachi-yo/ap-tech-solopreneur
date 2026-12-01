@@ -150,7 +150,12 @@ export function ReaderBar({
                 </div>
               )}
             </div>
-            <ModeToggle experienced={experienced} onChange={onExperiencedChange} onDark />
+            <ModeToggle
+              experienced={experienced}
+              onChange={onExperiencedChange}
+              onDark
+              className="text-body"
+            />
           </div>
         ) : (
           <>
@@ -197,6 +202,7 @@ export function ReaderBar({
                   onChange={onExperiencedChange}
                   onDark
                   fullWidth
+                  className="text-body"
                 />
               </div>
             )}
