@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { prefetchPattern } from '@/hooks/usePatternSteps'
 import { BookmarkButton } from '@/components/patterns/BookmarkButton'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
 import { Badge } from '@/components/ui/badge'
@@ -24,6 +25,8 @@ export function PatternCard({
   bookmarked,
   onToggleBookmark,
 }: PatternCardProps) {
+  // Start loading the project as the pointer or finger reaches the card.
+  const warm = () => prefetchPattern(pattern.slug)
   return (
     <Card
       className={cn(
@@ -75,6 +78,9 @@ export function PatternCard({
             <Button asChild>
               <Link
                 to={`/projects/${pattern.slug}/instructions`}
+                onPointerEnter={warm}
+                onFocus={warm}
+                onTouchStart={warm}
                 className="after:absolute after:inset-0 after:content-['']"
               >
                 Start making

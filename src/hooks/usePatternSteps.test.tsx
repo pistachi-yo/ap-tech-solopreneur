@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { usePatternSteps } from '@/hooks/usePatternSteps'
+import { clearPatternCache, usePatternSteps } from '@/hooks/usePatternSteps'
 import { setTables } from '@/test/supabaseMock'
 
 vi.mock('@/lib/supabaseClient', async () => ({
@@ -19,6 +19,7 @@ const base = {
 
 describe('usePatternSteps', () => {
   beforeEach(() => {
+    clearPatternCache()
     setTables({
       ...base,
       step_notes: [
@@ -37,6 +38,15 @@ describe('usePatternSteps', () => {
       'tip',
       'watch_out',
     ])
+  })
+
+  it('shows a project at once when it was fetched before', async () => {
+    const first = renderHook(() => usePatternSteps('cat-kicker-toy'))
+    await waitFor(() => expect(first.result.current.loading).toBe(false))
+    first.unmount()
+    const second = renderHook(() => usePatternSteps('cat-kicker-toy'))
+    expect(second.result.current.loading).toBe(false)
+    expect(second.result.current.steps.length).toBeGreaterThan(0)
   })
 
   it('is notFound for an unknown slug', async () => {

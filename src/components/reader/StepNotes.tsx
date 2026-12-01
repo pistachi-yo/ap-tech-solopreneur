@@ -61,7 +61,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
         <button
           type="button"
           onClick={toggleAll}
-          className="link relative mb-0.5 self-start text-body after:absolute after:-inset-y-3 after:-inset-x-1 after:content-['']"
+          className="link relative mb-0.5 self-end text-body after:absolute after:-inset-y-3 after:-inset-x-1 after:content-['']"
         >
           {allOpen ? 'Collapse all' : 'Show all'}
         </button>

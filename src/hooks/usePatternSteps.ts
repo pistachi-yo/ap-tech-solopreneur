@@ -63,6 +63,177 @@ const NOTE_KIND_ORDER: Record<StepNote['kind'], number> = {
   watch_out: 2,
 }
 
+class LoadFailed extends Error {}
+
+// Everything one project needs, in three round trips: the project, then its
+// rows, then the notes and links for its steps (both at once).
+async function fetchPattern(patternSlug: string): Promise<Loaded> {
+  const patternResult = await supabase
+    .from('patterns')
+    .select('*')
+    .eq('slug', patternSlug)
+    .maybeSingle()
+  if (patternResult.error) throw new LoadFailed()
+  const pattern = patternResult.data
+  if (pattern === null) {
+    return {
+      slug: patternSlug,
+      pattern: null,
+      steps: [],
+      sections: [],
+      stepLinks: NO_LINKS,
+      notes: NO_NOTES,
+      checklist: [],
+      skills: [],
+    }
+  }
+  const id = pattern.id
+  const [stepsResult, sectionsResult, itemsResult, skillsResult, resourcesResult] =
+    await Promise.all([
+      supabase
+        .from('pattern_instructions')
+        .select('*')
+        .eq('pattern_id', id)
+        .order('step_number'),
+      supabase
+        .from('pattern_sections')
+        .select('*')
+        .eq('pattern_id', id)
+        .order('position'),
+      supabase
+        .from('pattern_checklist_items')
+        .select('*')
+        .eq('pattern_id', id)
+        .order('position'),
+      supabase
+        .from('pattern_skills')
+        .select('*')
+        .eq('pattern_id', id)
+        .order('position'),
+      // The resource list is small; titles and slugs are joined in memory.
+      supabase.from('resources').select('id, slug, title, summary'),
+    ])
+  if (
+    stepsResult.error ||
+    sectionsResult.error ||
+    itemsResult.error ||
+    skillsResult.error ||
+    resourcesResult.error
+  ) {
+    throw new LoadFailed()
+  }
+
+  const steps = stepsResult.data
+  let linkRows: StepResource[] = []
+  let noteRows: StepNote[] = []
+  if (steps.length > 0) {
+    const stepIds = steps.map((step) => step.id)
+    const [notesResult, linksResult] = await Promise.all([
+      supabase
+        .from('step_notes')
+        .select('*')
+        .in('instruction_id', stepIds)
+        .order('position'),
+      supabase
+        .from('step_resources')
+        .select('*')
+        .in('instruction_id', stepIds)
+        .order('position'),
+    ])
+    if (notesResult.error || linksResult.error) throw new LoadFailed()
+    noteRows = notesResult.data.map((row) => ({
+      ...row,
+      kind: row.kind as StepNote['kind'],
+    }))
+    linkRows = linksResult.data
+  }
+
+  const refs = new Map<number, ResourceRef>(
+    resourcesResult.data.map((row) => [
+      row.id,
+      { slug: row.slug, title: row.title, summary: row.summary },
+    ]),
+  )
+  const refFor = (resourceId: number | null): ResourceRef | null =>
+    resourceId === null ? null : (refs.get(resourceId) ?? null)
+
+  const stepLinks = new Map<number, StepLink[]>()
+  for (const row of linkRows) {
+    const ref = refs.get(row.resource_id)
+    if (!ref) continue
+    const list = stepLinks.get(row.instruction_id) ?? []
+    list.push({ ...ref, label: row.label, noteId: row.note_id })
+    stepLinks.set(row.instruction_id, list)
+  }
+
+  const notes = new Map<number, StepNote[]>()
+  for (const row of noteRows) {
+    const list = notes.get(row.instruction_id) ?? []
+    list.push(row)
+    notes.set(row.instruction_id, list)
+  }
+  // Kind order first (why, tip, watch out), then the stored position.
+  for (const list of notes.values()) {
+    list.sort(
+      (a, b) =>
+        NOTE_KIND_ORDER[a.kind] - NOTE_KIND_ORDER[b.kind] ||
+        a.position - b.position,
+    )
+  }
+
+  return {
+    slug: patternSlug,
+    pattern,
+    steps,
+    sections: sectionsResult.data,
+    stepLinks,
+    notes,
+    checklist: itemsResult.data.map((item) => ({
+      ...item,
+      kind: item.kind as ChecklistItem['kind'],
+      resource: refFor(item.resource_id),
+    })),
+    skills: skillsResult.data.map((skill) => ({
+      ...skill,
+      resource: refFor(skill.resource_id),
+    })),
+  }
+}
+
+// Projects already fetched this visit. A page that needs one shows it at once
+// and checks for changes in the background, so moving between the overview and
+// the reader (or opening a project that was prefetched) does not wait.
+const cache = new Map<string, Loaded>()
+const inflight = new Map<string, Promise<Loaded>>()
+
+function getPattern(patternSlug: string): Promise<Loaded> {
+  const existing = inflight.get(patternSlug)
+  if (existing) return existing
+  const promise = fetchPattern(patternSlug)
+    .then((result) => {
+      cache.set(patternSlug, result)
+      return result
+    })
+    .finally(() => {
+      inflight.delete(patternSlug)
+    })
+  inflight.set(patternSlug, promise)
+  return promise
+}
+
+// Start loading a project ahead of the click, for example on hover.
+export function prefetchPattern(patternSlug: string): void {
+  if (cache.has(patternSlug) || inflight.has(patternSlug)) return
+  getPattern(patternSlug).catch(() => {
+    // A failed prefetch is not an error; the page will try again.
+  })
+}
+
+export function clearPatternCache(): void {
+  cache.clear()
+  inflight.clear()
+}
+
 export function usePatternSteps(slug: string | null): UsePatternStepsResult {
   // Results are stored with the slug they belong to, so navigating between
   // patterns never shows the previous pattern's data.
@@ -73,161 +244,14 @@ export function usePatternSteps(slug: string | null): UsePatternStepsResult {
   useEffect(() => {
     if (slug === null) return
     let active = true
-
-    async function load(patternSlug: string) {
-      const patternResult = await supabase
-        .from('patterns')
-        .select('*')
-        .eq('slug', patternSlug)
-        .maybeSingle()
-      if (!active) return
-      if (patternResult.error) {
-        setFailedSlug(patternSlug)
-        return
-      }
-      const pattern = patternResult.data
-      if (pattern === null) {
-        setLoaded({
-          slug: patternSlug,
-          pattern: null,
-          steps: [],
-          sections: [],
-          stepLinks: NO_LINKS,
-          notes: NO_NOTES,
-          checklist: [],
-          skills: [],
-        })
-        return
-      }
-      const id = pattern.id
-      const [
-        stepsResult,
-        sectionsResult,
-        itemsResult,
-        skillsResult,
-        resourcesResult,
-      ] = await Promise.all([
-        supabase
-          .from('pattern_instructions')
-          .select('*')
-          .eq('pattern_id', id)
-          .order('step_number'),
-        supabase
-          .from('pattern_sections')
-          .select('*')
-          .eq('pattern_id', id)
-          .order('position'),
-        supabase
-          .from('pattern_checklist_items')
-          .select('*')
-          .eq('pattern_id', id)
-          .order('position'),
-        supabase
-          .from('pattern_skills')
-          .select('*')
-          .eq('pattern_id', id)
-          .order('position'),
-        // The resource list is small; titles and slugs are joined in memory.
-        supabase.from('resources').select('id, slug, title, summary'),
-      ])
-      if (!active) return
-      if (
-        stepsResult.error ||
-        sectionsResult.error ||
-        itemsResult.error ||
-        skillsResult.error ||
-        resourcesResult.error
-      ) {
-        setFailedSlug(patternSlug)
-        return
-      }
-
-      const steps = stepsResult.data
-      let linkRows: StepResource[] = []
-      let noteRows: StepNote[] = []
-      if (steps.length > 0) {
-        const stepIds = steps.map((step) => step.id)
-        const notesResult = await supabase
-          .from('step_notes')
-          .select('*')
-          .in('instruction_id', stepIds)
-          .order('position')
-        if (!active) return
-        if (notesResult.error) {
-          setFailedSlug(patternSlug)
-          return
-        }
-        noteRows = notesResult.data.map((row) => ({
-          ...row,
-          kind: row.kind as StepNote['kind'],
-        }))
-
-        const linksResult = await supabase
-          .from('step_resources')
-          .select('*')
-          .in('instruction_id', stepIds)
-          .order('position')
-        if (!active) return
-        if (linksResult.error) {
-          setFailedSlug(patternSlug)
-          return
-        }
-        linkRows = linksResult.data
-      }
-
-      const refs = new Map<number, ResourceRef>(
-        resourcesResult.data.map((row) => [
-          row.id,
-          { slug: row.slug, title: row.title, summary: row.summary },
-        ]),
-      )
-      const refFor = (resourceId: number | null): ResourceRef | null =>
-        resourceId === null ? null : (refs.get(resourceId) ?? null)
-
-      const stepLinks = new Map<number, StepLink[]>()
-      for (const row of linkRows) {
-        const ref = refs.get(row.resource_id)
-        if (!ref) continue
-        const list = stepLinks.get(row.instruction_id) ?? []
-        list.push({ ...ref, label: row.label, noteId: row.note_id })
-        stepLinks.set(row.instruction_id, list)
-      }
-
-      const notes = new Map<number, StepNote[]>()
-      for (const row of noteRows) {
-        const list = notes.get(row.instruction_id) ?? []
-        list.push(row)
-        notes.set(row.instruction_id, list)
-      }
-      // Kind order first (why, tip, watch out), then the stored position.
-      for (const list of notes.values()) {
-        list.sort(
-          (a, b) =>
-            NOTE_KIND_ORDER[a.kind] - NOTE_KIND_ORDER[b.kind] ||
-            a.position - b.position,
-        )
-      }
-
-      setLoaded({
-        slug: patternSlug,
-        pattern,
-        steps,
-        sections: sectionsResult.data,
-        stepLinks,
-        notes,
-        checklist: itemsResult.data.map((item) => ({
-          ...item,
-          kind: item.kind as ChecklistItem['kind'],
-          resource: refFor(item.resource_id),
-        })),
-        skills: skillsResult.data.map((skill) => ({
-          ...skill,
-          resource: refFor(skill.resource_id),
-        })),
-      })
-    }
-
-    void load(slug)
+    getPattern(slug).then(
+      (result) => {
+        if (active) setLoaded(result)
+      },
+      () => {
+        if (active) setFailedSlug(slug)
+      },
+    )
     return () => {
       active = false
     }
@@ -254,7 +278,7 @@ export function usePatternSteps(slug: string | null): UsePatternStepsResult {
     }
   }
 
-  const current = loaded?.slug === slug ? loaded : null
+  const current = loaded?.slug === slug ? loaded : (cache.get(slug) ?? null)
   const error =
     failedSlug === slug && !current
       ? 'Could not load this project. Please try again.'

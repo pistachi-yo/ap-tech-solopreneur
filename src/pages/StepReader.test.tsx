@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { clearPatternCache } from '@/hooks/usePatternSteps'
 import StepReader from '@/pages/StepReader'
 import { setTables } from '@/test/supabaseMock'
 
@@ -53,6 +54,7 @@ function renderAt(path: string) {
 
 describe('StepReader', () => {
   beforeEach(() => {
+    clearPatternCache()
     auth.user = { id: 'u1' }
     toggle.mockReset()
     progress.completed = []
@@ -105,6 +107,18 @@ describe('StepReader', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Mark complete' }))
     expect(toggle).toHaveBeenCalledWith(150)
     expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/15')
+  })
+
+  it('hides the previous-step card until a step is complete', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    await screen.findByRole('heading', { level: 1, name: 'Title 15' })
+    expect(screen.queryByRole('button', { name: /Back to step 14/ })).not.toBeInTheDocument()
+  })
+
+  it('shows the previous-step card once a step is complete', async () => {
+    progress.completed = [140]
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    expect(await screen.findByRole('button', { name: /Back to step 14/ })).toBeInTheDocument()
   })
 
   it('goes to the next step from the next snippet', async () => {

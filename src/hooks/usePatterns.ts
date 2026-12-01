@@ -9,9 +9,17 @@ interface UsePatternsResult {
   reload: () => void
 }
 
+// The list from the last visit to the page, shown at once while it is fetched
+// again.
+let cached: Pattern[] | null = null
+
+export function clearPatternsCache(): void {
+  cached = null
+}
+
 export function usePatterns(): UsePatternsResult {
-  const [patterns, setPatterns] = useState<Pattern[]>([])
-  const [loading, setLoading] = useState(true)
+  const [patterns, setPatterns] = useState<Pattern[]>(() => cached ?? [])
+  const [loading, setLoading] = useState(cached === null)
   const [error, setError] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
 
@@ -27,6 +35,7 @@ export function usePatterns(): UsePatternsResult {
       if (dbError) {
         setError('Could not load projects. Please try again.')
       } else {
+        cached = data
         setPatterns(data)
       }
       setLoading(false)

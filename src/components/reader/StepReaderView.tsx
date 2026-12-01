@@ -69,7 +69,7 @@ export function StepReaderView({
             // A scrolling area must be reachable by keyboard.
             tabIndex={0}
             aria-label="Step instructions"
-            className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-t-card p-4 outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900 @3xl:p-[22px]"
+            className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-t-card p-4 motion-safe:animate-step-in outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900 @3xl:p-[22px]"
           >
             {photo}
             {heading}

@@ -83,6 +83,13 @@ export default function StepReader() {
 
   const prevStep = located?.prev ?? null
   const nextStep = located?.next ?? null
+  // Fetch the neighbouring steps' photos ahead, so moving to them shows the
+  // picture at once.
+  useEffect(() => {
+    for (const neighbour of [prevStep, nextStep]) {
+      if (neighbour?.image_url) new Image().src = neighbour.image_url
+    }
+  }, [prevStep, nextStep])
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
@@ -166,12 +173,16 @@ export default function StepReader() {
         />
       }
       prev={
-        <StepSnippet
-          direction="prev"
-          step={prevStep}
-          completed={prevStep ? completedIds.has(prevStep.id) : false}
-          onSelect={() => goTo(prevStep)}
-        />
+        // Not shown until at least one step is done, so a project that has not
+        // been started opens straight on its step.
+        completedCount > 0 ? (
+          <StepSnippet
+            direction="prev"
+            step={prevStep}
+            completed={prevStep ? completedIds.has(prevStep.id) : false}
+            onSelect={() => goTo(prevStep)}
+          />
+        ) : null
       }
       next={
         nextStep ? (

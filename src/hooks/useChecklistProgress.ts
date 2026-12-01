@@ -10,19 +10,33 @@ interface UseChecklistProgressResult {
 
 const NO_ITEMS: Set<number> = new Set()
 
+// Last known ticks for each reader and project this visit, shown at once while
+// the request runs again. See useStepProgress.
+const cache = new Map<string, Set<number>>()
+
+export function clearChecklistProgressCache(): void {
+  cache.clear()
+}
+
 export function useChecklistProgress(
   itemIds: number[],
 ): UseChecklistProgressResult {
   const { user } = useAuth()
   const userId = user?.id ?? null
   const itemKey = itemIds.join(',')
-  const [loadedIds, setLoadedIds] = useState<Set<number>>(NO_ITEMS)
+  const cacheKey = userId && itemKey !== '' ? `${userId}|${itemKey}` : null
+  const [, setVersion] = useState(0)
   const [error, setError] = useState<string | null>(null)
   // Item ids with a save in flight: a second tap on the same one is ignored.
   const pending = useRef<Set<number>>(new Set())
 
+  const write = useCallback((key: string, ids: Set<number>) => {
+    cache.set(key, ids)
+    setVersion((version) => version + 1)
+  }, [])
+
   useEffect(() => {
-    if (!userId || itemKey === '') return
+    if (!userId || !cacheKey) return
     let active = true
 
     async function load() {
@@ -36,7 +50,8 @@ export function useChecklistProgress(
         setError('Could not load your checklist.')
         return
       }
-      setLoadedIds(
+      write(
+        cacheKey!,
         new Set(data.filter((row) => row.checked).map((row) => row.item_id)),
       )
     }
@@ -45,26 +60,26 @@ export function useChecklistProgress(
     return () => {
       active = false
     }
-  }, [userId, itemKey])
+  }, [userId, itemKey, cacheKey, write])
 
-  const checkedIds = userId ? loadedIds : NO_ITEMS
+  const checkedIds = cacheKey ? (cache.get(cacheKey) ?? NO_ITEMS) : NO_ITEMS
 
   const toggle = useCallback(
     async (itemId: number) => {
-      if (!userId || pending.current.has(itemId)) return
+      if (!userId || !cacheKey || pending.current.has(itemId)) return
       pending.current.add(itemId)
       setError(null)
 
-      const wasChecked = loadedIds.has(itemId)
-      const flip = (ids: Set<number>, on: boolean) => {
-        const next = new Set(ids)
+      const wasChecked = (cache.get(cacheKey) ?? NO_ITEMS).has(itemId)
+      const flip = (on: boolean) => {
+        const next = new Set(cache.get(cacheKey) ?? NO_ITEMS)
         if (on) next.add(itemId)
         else next.delete(itemId)
-        return next
+        write(cacheKey, next)
       }
 
       // Optimistic update, reverted below if the save fails.
-      setLoadedIds((current) => flip(current, !wasChecked))
+      flip(!wasChecked)
       try {
         const { error: dbError } = wasChecked
           ? await supabase
@@ -78,13 +93,13 @@ export function useChecklistProgress(
             )
         if (dbError) throw dbError
       } catch {
-        setLoadedIds((current) => flip(current, wasChecked))
+        flip(wasChecked)
         setError('Could not save your checklist. Please try again.')
       } finally {
         pending.current.delete(itemId)
       }
     },
-    [userId, loadedIds],
+    [userId, cacheKey, write],
   )
 
   return { checkedIds, toggle, error }
