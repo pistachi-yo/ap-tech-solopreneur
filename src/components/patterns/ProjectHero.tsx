@@ -50,7 +50,7 @@ export function ProjectHero({
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-body-sm font-semibold text-chestnut-label">Select instructions type</p>
+        <p className="text-body leading-6 font-semibold text-chestnut-label">Select instructions type</p>
         <Segmented
           label="Select instructions type"
           value={experienced ? 'experienced' : 'beginner'}
@@ -63,7 +63,7 @@ export function ProjectHero({
         <p className="text-body text-chestnut-label">
           {experienced
             ? 'Instructions only for more experienced sewists.'
-            : 'Includes detailed instructions and additional tips to help understand each step.'}
+            : 'Includes detailed instructions and extra tips to help understand each step.'}
         </p>
       </div>
     </section>

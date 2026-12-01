@@ -46,7 +46,9 @@ function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) 
         <h2 className="font-heading text-[22px] leading-7 font-normal">{title}</h2>
         {/* The count is a status, so it sits with the chevron, not under the title. */}
         <span className="flex shrink-0 items-center gap-3">
-          {hint && <span className="text-body-sm text-chestnut-label">{hint}</span>}
+          {hint && (
+            <span className="text-body-sm font-semibold text-chestnut-label">{hint}</span>
+          )}
           <ChevronDown
             className="size-[18px] shrink-0 text-chestnut-label transition-transform group-open:rotate-180 motion-reduce:transition-none"
             aria-hidden="true"
@@ -98,7 +100,9 @@ export function ProjectOverview({
               if (items.length === 0) return null
               return (
                 <section key={category.kind}>
-                  <h3 className="pb-2 text-body font-semibold">{category.title}</h3>
+                  <h3 className="pb-2 text-body leading-6 font-semibold text-chestnut-label">
+                    {category.title}
+                  </h3>
                   <ul className="flex flex-col">
                     {items.map((item) => (
                       <ChecklistItemRow
@@ -106,7 +110,6 @@ export function ProjectOverview({
                         item={item}
                         checked={checkedIds.has(item.id)}
                         onToggle={onToggleItem}
-                        showTips={!experienced}
                       />
                     ))}
                   </ul>

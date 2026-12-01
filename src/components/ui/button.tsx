@@ -29,7 +29,7 @@ const buttonVariants = cva(
         // 44px: the minimum touch target.
         default: 'min-h-11 px-5 text-body',
         // 52px: the one action on the reader and overview screens.
-        lg: 'h-[52px] px-6 text-[17px]',
+        lg: 'h-[52px] px-6 text-[18px]',
         icon: 'size-11',
       },
     },

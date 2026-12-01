@@ -35,13 +35,13 @@ export function StepAction({ stepId, stepNumber, completed, onToggle }: StepActi
           aria-pressed="true"
           aria-label={`Step ${stepNumber} complete. Tap to mark as not complete`}
           onClick={handleClick}
-          className="flex h-[52px] w-full items-center justify-between rounded-xl border-2 border-done bg-paper px-[18px] text-[17px] font-semibold tracking-[0.01em] text-done outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+          className="flex h-[52px] w-full items-center justify-between rounded-xl border-2 border-done bg-paper px-[18px] text-[18px] font-semibold tracking-[0.01em] text-done outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
         >
           <span className="flex items-center gap-2">
             <Check className="size-5" strokeWidth={2.25} aria-hidden="true" />
             Completed
           </span>
-          <span className="text-[15px] text-chestnut-label">Undo</span>
+          <span className="text-body-sm text-chestnut-label">Undo</span>
         </button>
       ) : (
         <Button type="button" size="lg" onClick={handleClick} className="w-full">

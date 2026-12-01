@@ -54,11 +54,11 @@
   --text-h1: 40px;
   --text-h1--line-height: 50px;
   --text-h1--letter-spacing: -1.5px;
-  --text-body: 16px;
-  --text-body--line-height: 24px;
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 20px;
-  /* Step reader, major third scale from a 16px base: 16 (text-body), 20, 25, 31.25. */
+  --text-body: 18px;
+  --text-body--line-height: 28px;
+  --text-body-sm: 16px;
+  --text-body-sm--line-height: 24px;
+  /* Step reader: 20 (reader), 25, 31.25 on the major third; body is 18, small text 16. */
   --text-reader: 20px;
   --text-reader--line-height: 30px;
   --text-step: 25px;
