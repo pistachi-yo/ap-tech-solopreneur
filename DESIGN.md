@@ -168,8 +168,8 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 - **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") and of a sheet ("Reading options").
 - **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
 - **Body** (400, 16px/24px): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
-- **Label** (600, 14px/20px, Label Brown): control group labels ("Select instructions type", the reading options), counts and percentages ("14 of 22 steps done", "3 of 8 ready").
-- **List group heading** (600, 16px/20px, Label Brown): the heading above a list of rows (Tools, Materials, a section in the steps list).
+- **Label** (600, 14px/20px, Label Brown): group labels in the reading options, counts and percentages ("14 of 22 steps done", "3 of 8 ready").
+- **Group heading** (600, 16px/20px, Label Brown): the heading above a group of controls or rows on the overview and in the steps list (Select instructions type, Tools, Materials, a section in the steps list).
 - **Action** (600, 17px, 0.01em): Mark complete and the Finished button.
 
 ### Named Rules
