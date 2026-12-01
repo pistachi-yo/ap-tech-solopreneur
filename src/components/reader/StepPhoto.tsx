@@ -5,9 +5,9 @@ interface StepPhotoProps {
   src: string | null
   alt: string
   credit: string | null
-  // Called with whether the photo is on screen, so the reader can pin a
-  // thumbnail strip once it scrolls away. Must be a stable function.
-  onVisibilityChange: (visible: boolean) => void
+  // Optional: called with whether the photo is on screen. Must be a stable
+  // function.
+  onVisibilityChange?: (visible: boolean) => void
   open: boolean
   onOpenChange: (open: boolean) => void
   // False renders only the full-screen viewer (the photo itself is shown as a
@@ -36,7 +36,7 @@ export function StepPhoto({
 
   useEffect(() => {
     const frame = frameRef.current
-    if (!inline || !show || !frame || typeof IntersectionObserver === 'undefined') return
+    if (!onVisibilityChange || !inline || !show || !frame || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(([entry]) => {
       onVisibilityChange(entry.isIntersecting)
     })
@@ -68,16 +68,19 @@ export function StepPhoto({
           type="button"
           aria-label="Enlarge photo"
           onClick={() => onOpenChange(true)}
-          className="relative block w-full shrink-0 cursor-zoom-in overflow-hidden rounded-control outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+          // Takes the space left above the text (never under 120px). On a short
+          // screen it folds away and the "Tap to enlarge" row takes over.
+          className="relative block min-h-30 w-full flex-1 cursor-zoom-in overflow-hidden rounded-xl bg-chestnut-tertiary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900 [@media(max-height:640px)]:hidden"
         >
           <img
             src={src ?? undefined}
             alt={alt}
             loading="lazy"
             onError={() => setFailed(true)}
-            // 21:9 on phones. From 768px up the photo is capped so at least four
-            // lines of the step stay visible beneath it.
-            className="aspect-[21/9] w-full object-cover @3xl:aspect-auto @3xl:h-auto @3xl:max-h-[max(120px,calc(100svh-544px))]"
+            // The photo is the instruction, so it is never cropped: the whole
+            // picture sits in the frame (object-contain, the tint shows around
+            // it).
+            className="absolute inset-0 size-full object-contain"
           />
           <span
             aria-hidden="true"

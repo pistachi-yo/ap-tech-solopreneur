@@ -1,19 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Check } from 'lucide-react'
+import { ZoomIn } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
 import { ReaderBar } from '@/components/reader/ReaderBar'
+import { FinishedScreen } from '@/components/reader/FinishedScreen'
+import { ReaderPanel } from '@/components/reader/ReaderPanel'
 import { StepAction } from '@/components/reader/StepAction'
 import { StepNotes } from '@/components/reader/StepNotes'
 import { StepPhoto } from '@/components/reader/StepPhoto'
 import { StepReaderView } from '@/components/reader/StepReaderView'
-import { StepSnippet } from '@/components/reader/StepSnippet'
+import { FinishedSnippet, StepSnippet } from '@/components/reader/StepSnippet'
 import { Button } from '@/components/ui/button'
 import { useExperiencedMode } from '@/hooks/useExperiencedMode'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePatternSteps } from '@/hooks/usePatternSteps'
+import { useStayAwake } from '@/hooks/useStayAwake'
 import { useStepProgress } from '@/hooks/useStepProgress'
+import { useTextSize } from '@/hooks/useTextSize'
 import { useWakeLock } from '@/hooks/useWakeLock'
-import { locateStep, overviewPath, parseStepParam, stepPath } from '@/lib/stepNav'
+import {
+  FINISHED_SEGMENT,
+  finishedPath,
+  locateStep,
+  overviewPath,
+  parseStepParam,
+  stepPath,
+} from '@/lib/stepNav'
 import type { PatternStep } from '@/types/database'
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -24,35 +36,36 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 // One step at a time, chosen by the URL. Marking a step complete never moves
-// the reader; only Back, Next and the snippets do.
+// the reader; only Previous, Next, the steps list and the arrow keys do. After
+// the last step, Next leads to the Finished screen (/instructions/finished).
 export default function StepReader() {
   const { slug, step: stepParam } = useParams()
   const navigate = useNavigate()
   const [experienced, setExperienced] = useExperiencedMode()
+  const [textSize, setTextSize] = useTextSize()
+  const [stayAwake, setStayAwake] = useStayAwake()
   const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
   const { completedIds, toggle, error: progressError } = useStepProgress(stepIds)
+  // From 1024px up the options and steps sit in a rail; below, in a sheet.
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const [sheetOpen, setSheetOpen] = useState(false)
 
-  useWakeLock()
+  useWakeLock(stayAwake)
 
+  const isFinished = stepParam === FINISHED_SEGMENT
   const stepNumber = parseStepParam(stepParam)
   const located = stepNumber === null ? null : locateStep(steps, stepNumber)
   const step = located ? steps[located.index] : null
   const comingSoon = pattern?.coming_soon === true
   const ready = !loading && !error && !notFound && pattern !== null && !comingSoon
 
-  // Photo visibility and the viewer are remembered with the step they belong
-  // to, so they reset on their own when the step changes.
+  // The viewer is remembered with the step it belongs to, so it closes on its
+  // own when the step changes.
   const stepId = step?.id ?? null
-  const [visibility, setVisibility] = useState<{ id: number | null; visible: boolean } | null>(null)
   const [viewerFor, setViewerFor] = useState<number | null>(null)
-  const photoVisible = visibility?.id === stepId ? visibility.visible : true
   const viewerOpen = stepId !== null && viewerFor === stepId
-  const onVisibilityChange = useCallback(
-    (visible: boolean) => setVisibility({ id: stepId, visible }),
-    [stepId],
-  )
   const onViewerChange = useCallback(
     (open: boolean) => setViewerFor(open ? stepId : null),
     [stepId],
@@ -81,20 +94,30 @@ export default function StepReader() {
     }
   }, [step, pattern, title])
 
-  const prevStep = located?.prev ?? null
+  // On the Finished screen the previous step is the last one.
+  const lastStep = steps[steps.length - 1] ?? null
+  const prevStep = isFinished ? lastStep : (located?.prev ?? null)
   const nextStep = located?.next ?? null
+  const onLastStep = located !== null && nextStep === null
+  const goNext = useCallback(() => {
+    if (nextStep) goTo(nextStep)
+    else if (slug) navigate(finishedPath(slug))
+  }, [goTo, navigate, nextStep, slug])
+  const canGoNext = !isFinished && located !== null
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
       if (isTypingTarget(event.target) || document.querySelector('dialog[open]')) return
       if (event.key === 'ArrowLeft') goTo(prevStep)
-      else if (event.key === 'ArrowRight') goTo(nextStep)
+      else if (event.key === 'ArrowRight' && canGoNext) goNext()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [goTo, prevStep, nextStep])
+  }, [goTo, goNext, prevStep, canGoNext])
 
   const overview = slug ? overviewPath(slug) : '/projects'
+
+  if (ready && isFinished && pattern) return <FinishedScreen projectName={pattern.pattern_name} />
 
   if (!ready || !located || !step || !pattern || !slug) {
     return (
@@ -148,30 +171,48 @@ export default function StepReader() {
   const hasPhoto = Boolean(step.image_url)
   const completed = completedIds.has(step.id)
 
+  const panel = (
+    <ReaderPanel
+      slug={slug}
+      steps={steps}
+      sections={sections}
+      currentStepId={step.id}
+      finishedCurrent={false}
+      completedIds={completedIds}
+      experienced={experienced}
+      onExperiencedChange={setExperienced}
+      textSize={textSize}
+      onTextSizeChange={setTextSize}
+      stayAwake={stayAwake}
+      onStayAwakeChange={setStayAwake}
+      onNavigate={() => setSheetOpen(false)}
+    />
+  )
+
   return (
     <StepReaderView
       contentKey={step.id}
+      textSize={textSize}
       bar={
         <ReaderBar
-          slug={slug}
           projectName={pattern.pattern_name}
           percent={percent}
-          experienced={experienced}
-          onExperiencedChange={setExperienced}
           overviewHref={overview}
-          steps={steps}
-          sections={sections}
-          currentStepId={step.id}
-          completedIds={completedIds}
+          sheet={wide ? null : panel}
+          sheetOpen={sheetOpen}
+          onSheetOpenChange={setSheetOpen}
         />
       }
+      aside={wide ? panel : null}
       prev={
-        <StepSnippet
-          direction="prev"
-          step={prevStep}
-          completed={prevStep ? completedIds.has(prevStep.id) : false}
-          onSelect={() => goTo(prevStep)}
-        />
+        prevStep ? (
+          <StepSnippet
+            direction="prev"
+            step={prevStep}
+            completed={completedIds.has(prevStep.id)}
+            onSelect={() => goTo(prevStep)}
+          />
+        ) : null
       }
       next={
         nextStep ? (
@@ -181,14 +222,9 @@ export default function StepReader() {
             completed={completedIds.has(nextStep.id)}
             onSelect={() => goTo(nextStep)}
           />
-        ) : (
-          <Link
-            to={overview}
-            className="flex min-h-11 shrink-0 items-center justify-center rounded-control border border-brand-border/60 bg-white/50 px-3 text-body font-semibold text-chestnut-primary underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
-          >
-            Back to overview
-          </Link>
-        )
+        ) : onLastStep ? (
+          <FinishedSnippet onSelect={goNext} />
+        ) : null
       }
       photo={
         <StepPhoto
@@ -196,64 +232,64 @@ export default function StepReader() {
           src={step.image_url}
           alt={title ?? ''}
           credit={step.image_credit}
-          onVisibilityChange={onVisibilityChange}
           open={viewerOpen}
           onOpenChange={onViewerChange}
-          // Experienced mode starts with the photo folded into the strip.
+          // Experienced mode starts with the photo folded into the row.
           inline={!experienced}
         />
       }
-      thumbnail={
-        hasPhoto && (experienced || !photoVisible) ? (
+      photoRow={
+        hasPhoto ? (
           <button
             type="button"
             onClick={() => onViewerChange(true)}
-            className="flex min-h-11 shrink-0 items-center gap-3 rounded-control border border-brand-border/60 bg-white px-1.5 py-1 text-left text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className={
+              // Always shown in Experienced mode; otherwise only on a short
+              // screen, where the photo itself folds away.
+              (experienced ? 'flex' : 'hidden [@media(max-height:640px)]:flex') +
+              ' h-14 shrink-0 items-center gap-3 rounded-xl border border-hairline bg-chestnut-tertiary pr-3 pl-2 text-left text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
+            }
           >
             <img
               src={step.image_url ?? undefined}
               alt=""
-              className="h-8 w-11 rounded-control object-cover"
+              className="h-10 w-14 rounded-lg object-contain"
             />
-            <span>
-              <span className="font-semibold">Photo</span> · Tap to enlarge
-            </span>
+            <span className="flex-1">Tap to enlarge</span>
+            <ZoomIn className="size-5 text-chestnut-label" aria-hidden="true" />
           </button>
         ) : null
       }
       heading={
-        <div>
-          <p className="flex items-center gap-2 text-body font-semibold text-chestnut-label">
-            Step {step.step_number}
-            {completed && (
-              <span
-                aria-hidden="true"
-                className="flex size-[1.25em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
-              >
-                <Check className="size-[0.75em]" />
-              </span>
-            )}
-          </p>
-          {/* Decorative saffron accent. */}
+        // The number and title share a baseline; a long title wraps beneath
+        // itself, not under the number.
+        <div className="flex items-baseline gap-3">
           <span
             aria-hidden="true"
-            className="mt-2 mb-3 block h-[3px] w-7 rounded-full bg-saffron-strong"
-          />
-          <h1
+            className="shrink-0 font-heading text-[30px] leading-[38px] font-normal text-numeral [font-feature-settings:'lnum'] @3xl:text-[34px] @3xl:leading-[42px]"
+          >
+            {step.step_number}
+          </span>
+          <h2
             ref={headingRef}
             tabIndex={-1}
-            className="font-heading text-step font-semibold text-chestnut-900 outline-none @3xl:text-step-lg"
+            className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
           >
+            <span className="sr-only">Step {step.step_number}: </span>
             {title}
             {completed && <span className="sr-only"> (completed)</span>}
-          </h1>
+          </h2>
         </div>
       }
       content={
         <>
-          <p className="whitespace-pre-line text-reader text-chestnut-900">
-            {step.description}
-          </p>
+          {/* One paragraph per line of the description, all one size. */}
+          {step.description
+            .split(/\n+/)
+            .filter((line) => line.trim() !== '')
+            .map((line, index) => (
+              <p key={index}>{line}</p>
+            ))}
           {progressError && (
             <p role="alert" className="text-body text-chestnut-primary">
               {progressError}
@@ -268,7 +304,14 @@ export default function StepReader() {
           />
         </>
       }
-      actions={<StepAction stepId={step.id} completed={completed} onToggle={toggle} />}
+      actions={
+        <StepAction
+          stepId={step.id}
+          stepNumber={step.step_number}
+          completed={completed}
+          onToggle={toggle}
+        />
+      }
     />
   )
 }

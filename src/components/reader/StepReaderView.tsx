@@ -1,23 +1,29 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { TEXT_SIZES, type TextSize } from '@/hooks/useTextSize'
 
 interface StepReaderViewProps {
-  // Changes with the step so the scrolling area starts at the top again.
+  // Changes with the step so the description starts at the top again.
   contentKey: string | number
   bar: ReactNode
-  prev: ReactNode
-  next: ReactNode
-  // The photo (or null). Stacked at the top of the step at every size.
+  // The steps rail. Only passed from 1024px up; null below, where the same
+  // content is in the menu sheet.
+  aside: ReactNode | null
+  // The photo (or null). It takes the space above the text.
   photo: ReactNode
-  // Pinned strip shown once the photo has scrolled out of view.
-  thumbnail: ReactNode
+  // The "Tap to enlarge" row that stands in for the photo when it is folded.
+  photoRow: ReactNode
   heading: ReactNode
   content: ReactNode
   actions: ReactNode
+  // Either may be null (first step has no previous); the slot stays empty.
+  prev: ReactNode | null
+  next: ReactNode | null
+  textSize: TextSize
 }
 
-// True while there is more of the step below the visible part.
+// True while there is more of the description below the visible part.
 function useMoreBelow(contentKey: string | number) {
-  const ref = useRef<HTMLElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
   const [moreBelow, setMoreBelow] = useState(false)
   const update = useCallback(() => {
     const element = ref.current
@@ -37,55 +43,80 @@ function useMoreBelow(contentKey: string | number) {
   return { ref, moreBelow, update }
 }
 
-// Layout only, one centred reading column (760px at most). Pinned: bar,
-// previous card, thumbnail strip and next card. The step card fills the space
-// between them and scrolls inside itself, with Mark complete pinned at the
-// bottom of the card, so a long step never pushes the controls off screen.
-// The `@container` class lets children size themselves from this width.
+// Layout only. One centred column, 720px at most, from the top: the bar, the
+// photo (taking whatever height is left), the step number and title (fixed),
+// and the description. Only the description scrolls, with a fade and a visible
+// scrollbar, so the title is never pushed off screen. The footer is pinned:
+// Mark complete with Previous and Next beneath it.
 export function StepReaderView({
   contentKey,
   bar,
-  prev,
-  next,
+  aside,
   photo,
-  thumbnail,
+  photoRow,
   heading,
   content,
   actions,
+  prev,
+  next,
+  textSize,
 }: StepReaderViewProps) {
   const { ref, moreBelow, update } = useMoreBelow(contentKey)
+  const { size, leading } = TEXT_SIZES[textSize]
+  const textStyle: CSSProperties = { fontSize: size, lineHeight: `${leading}px` }
 
   return (
-    <div className="@container flex h-svh flex-col bg-chestnut-tertiary">
-      {bar}
-      <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col gap-2 px-3 py-2 @3xl:px-7">
-        {prev}
-        {thumbnail}
-        <main className="relative flex min-h-0 flex-1 flex-col rounded-card bg-white shadow-md">
-          <article
-            key={contentKey}
-            ref={ref}
-            onScroll={update}
-            // A scrolling area must be reachable by keyboard.
-            tabIndex={0}
-            aria-label="Step instructions"
-            className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto rounded-t-card p-4 outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900 @3xl:p-[22px]"
-          >
-            {photo}
+    <div className="@container flex h-svh flex-row-reverse bg-paper text-chestnut-900">
+      {aside && (
+        <aside
+          aria-label="Reading options and steps"
+          className="flex w-80 shrink-0 flex-col border-l border-hairline pt-6"
+        >
+          {aside}
+        </aside>
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {bar}
+        <main
+          key={contentKey}
+          className="mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col gap-5 px-6 pt-4"
+        >
+          {photoRow}
+          {photo}
+          <div className="flex min-h-0 flex-[0_1_auto] flex-col gap-3">
             {heading}
-            {content}
-          </article>
-          <div className="relative shrink-0 px-4 pt-2 pb-4 @3xl:px-[22px] @3xl:pb-[22px]">
-            {moreBelow && (
+            <div className="relative flex min-h-0 flex-[0_1_auto] flex-col">
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-full h-9 bg-gradient-to-t from-white to-transparent"
-              />
-            )}
-            {actions}
+                ref={ref}
+                onScroll={update}
+                // A scrolling area must be reachable by keyboard.
+                tabIndex={0}
+                aria-label="Step instructions"
+                style={textStyle}
+                className="reader-scroll flex min-h-0 flex-[0_1_auto] flex-col gap-3 overflow-y-auto outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+              >
+                {content}
+              </div>
+              {moreBelow && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-paper to-transparent"
+                />
+              )}
+            </div>
           </div>
         </main>
-        {next}
+        <footer className="shrink-0 border-t border-hairline bg-paper">
+          <div className="mx-auto w-full max-w-[720px] px-6 pt-3 pb-5">
+            {actions}
+            <div className="mt-3 flex items-stretch">
+              {prev ?? <div className="flex-1" />}
+              {/* The divider only sits between two real neighbours. */}
+              {prev && next && <i aria-hidden="true" className="my-2.5 w-px bg-hairline" />}
+              {next ?? <div className="flex-1" />}
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   )

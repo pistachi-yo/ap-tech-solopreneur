@@ -8,6 +8,12 @@ export function stepPath(slug: string, stepNumber: number): string {
   return `${overviewPath(slug)}/${stepNumber}`
 }
 
+export const FINISHED_SEGMENT = 'finished'
+
+export function finishedPath(slug: string): string {
+  return `${overviewPath(slug)}/${FINISHED_SEGMENT}`
+}
+
 // Only plain positive whole numbers are valid step numbers in a URL.
 export function parseStepParam(param: string | undefined): number | null {
   if (!param || !/^[1-9]\d*$/.test(param)) return null

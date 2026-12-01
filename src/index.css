@@ -18,6 +18,12 @@
   --color-saffron-strong: #d9962b;
   /* The one muted grey: notes, hints, counts and placeholders on white. */
   --color-chestnut-label: #6b4a40;
+  /* Step reader surfaces. Paper is the page, hairline the dividers and empty
+     progress track, done the completed green, numeral the large step number. */
+  --color-paper: #fffaf8;
+  --color-hairline: #ecd9d4;
+  --color-done: #566a3a;
+  --color-numeral: #a35f52;
 
   /* Fonts */
   --font-heading: "Playfair Display", Georgia, serif;
@@ -54,6 +60,41 @@
   --text-step--line-height: 30px;
   --text-step-lg: 31.25px;
   --text-step-lg--line-height: 38px;
+}
+
+/* The Finished screen: stitches pop in once and the check draws itself. Both
+   are static for anyone who prefers reduced motion. */
+@keyframes stitch-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stitch-draw {
+  to { stroke-dashoffset: 0; }
+}
+@utility stitch {
+  opacity: 0;
+  animation: stitch-pop 0.55s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+  }
+}
+@utility stitch-check {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: stitch-draw 1s ease-out 0.3s forwards;
+  @media (prefers-reduced-motion: reduce) {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* A thin, visible scrollbar for the description (thumb 3.9:1 on paper). */
+@utility reader-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-numeral) transparent;
 }
 
 /*

@@ -1,18 +1,19 @@
 import { Check } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router'
-import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth'
 
 interface StepActionProps {
   stepId: number
+  stepNumber: number
   completed: boolean
   onToggle: (stepId: number) => Promise<void>
 }
 
-// Mark complete (solid chestnut) or, once done, a static "Completed" status and
-// a text-only Undo, in the same 48px slot at the bottom of the step card.
-// Neither ever moves the reader to another step.
-export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
+// The main action of the page. "Mark complete" is a solid chestnut button; once
+// the step is done it becomes a green-outlined "Completed" toggle with Undo, in
+// the same place and the same size. Neither ever moves the reader to another
+// step, and Next never completes a step.
+export function StepAction({ stepId, stepNumber, completed, onToggle }: StepActionProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -26,34 +27,34 @@ export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
   }
 
   return (
-    <div className="flex h-12 items-center justify-center">
+    <>
       {completed ? (
-        <div className="flex items-center gap-4">
-          <span
-            role="status"
-            className="inline-flex items-center gap-2 text-body font-semibold text-chestnut-900"
-          >
+        <button
+          type="button"
+          aria-pressed="true"
+          aria-label={`Step ${stepNumber} complete. Tap to mark as not complete`}
+          onClick={handleClick}
+          className="flex h-[52px] w-full items-center justify-between rounded-xl border-2 border-done bg-paper px-[18px] text-[17px] font-semibold tracking-[0.01em] text-done outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+        >
+          <span className="flex items-center gap-2">
+            <Check className="size-5" strokeWidth={2.25} aria-hidden="true" />
             Completed
-            <span
-              aria-hidden="true"
-              className="flex size-[1.25em] items-center justify-center rounded-full bg-[#566a3a] text-white"
-            >
-              <Check className="size-[0.75em]" />
-            </span>
           </span>
-          <button
-            type="button"
-            onClick={handleClick}
-            className="link inline-flex min-h-11 items-center text-body"
-          >
-            Undo
-          </button>
-        </div>
+          <span className="text-[15px] text-chestnut-label">Undo</span>
+        </button>
       ) : (
-        <Button type="button" onClick={handleClick} className="h-12 w-full rounded-control text-body font-semibold">
+        <button
+          type="button"
+          onClick={handleClick}
+          className="h-[52px] w-full rounded-xl bg-chestnut-primary text-[17px] font-semibold tracking-[0.01em] text-white outline-none hover:bg-chestnut-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+        >
           Mark complete
-        </Button>
+        </button>
       )}
-    </div>
+      {/* Announced when the state changes; the button name alone is not. */}
+      <p role="status" className="sr-only">
+        {completed ? `Step ${stepNumber} marked complete` : ''}
+      </p>
+    </>
   )
 }
