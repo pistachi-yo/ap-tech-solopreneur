@@ -114,11 +114,11 @@ describe('ProjectOverview', () => {
     expect(phone.container.querySelector('details')).toHaveAttribute('open')
   })
 
-  it('keeps Skills you’ll learn closed on every screen, with the count in its header', () => {
+  it('opens Skills you’ll learn on every screen, with the count in its header', () => {
     stubWide(true)
     setup()
     const skillsCard = screen.getByRole('heading', { name: 'Skills you’ll learn' }).closest('details')
-    expect(skillsCard).not.toHaveAttribute('open')
+    expect(skillsCard).toHaveAttribute('open')
     expect(screen.getByText('2 skills')).toBeInTheDocument()
   })
 

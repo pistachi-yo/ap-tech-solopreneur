@@ -71,9 +71,10 @@ export function ProjectOverview({
 }: ProjectOverviewProps) {
   const location = useLocation()
   const { user } = useAuth()
-  // What you'll need starts open on every screen, as in the mockups. Skills
-  // start closed.
+  // Both sections start open on every screen, and open again each time the
+  // page is visited: nothing is remembered.
   const [needsOpen, setNeedsOpen] = useState(true)
+  const [skillsOpen, setSkillsOpen] = useState(true)
 
   const checkedCount = checklist.filter((item) => checkedIds.has(item.id)).length
   const showSkills = !experienced && skills.length > 0
@@ -122,6 +123,8 @@ export function ProjectOverview({
         <Disclosure
           title="Skills you’ll learn"
           hint={skills.length === 1 ? '1 skill' : `${skills.length} skills`}
+          open={skillsOpen}
+          onToggle={setSkillsOpen}
         >
           <ul className="flex flex-wrap gap-2">
             {skills.map((skill) => (
