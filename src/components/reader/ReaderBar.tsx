@@ -130,7 +130,7 @@ export function ReaderBar({
                 onClick={() => setOpen((current) => !current)}
                 className={cn(
                   // 34px to look at, 44px to hit (the ::after extends the target).
-                  'relative inline-flex h-[34px] items-center gap-2 rounded-control border px-3 text-body font-medium outline-none after:absolute after:-inset-y-[5px] after:inset-x-0 after:content-[""] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-chestnut-primary',
+                  'relative inline-flex h-[34px] items-center gap-2 rounded-control border px-3 text-body outline-none after:absolute after:-inset-y-[5px] after:inset-x-0 after:content-[""] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-chestnut-primary',
                   open
                     ? 'border-white bg-white text-chestnut-900'
                     : 'border-white/50 text-white hover:border-white',
@@ -154,7 +154,7 @@ export function ReaderBar({
               experienced={experienced}
               onChange={onExperiencedChange}
               onDark
-              className="text-body"
+              className="text-body font-normal"
             />
           </div>
         ) : (
@@ -202,7 +202,7 @@ export function ReaderBar({
                   onChange={onExperiencedChange}
                   onDark
                   fullWidth
-                  className="text-body"
+                  className="text-body font-normal"
                 />
               </div>
             )}

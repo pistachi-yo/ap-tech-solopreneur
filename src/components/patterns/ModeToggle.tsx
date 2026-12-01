@@ -27,7 +27,7 @@ export function ModeToggle({
       role="radiogroup"
       aria-label="Instruction mode"
       className={cn(
-        'overflow-hidden rounded-lg border text-body-sm',
+        'overflow-hidden rounded-lg border text-body-sm font-medium',
         fullWidth ? 'flex w-full' : 'inline-flex',
         onDark ? 'border-white' : 'border-chestnut-primary',
         className,
@@ -43,7 +43,7 @@ export function ModeToggle({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              'font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset',
+              'outline-none focus-visible:ring-2 focus-visible:ring-inset',
               onDark
                 ? 'min-h-11 px-3 focus-visible:ring-chestnut-900'
                 : 'px-3 py-1.5 focus-visible:ring-chestnut-primary',

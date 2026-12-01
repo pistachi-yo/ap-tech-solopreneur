@@ -44,13 +44,13 @@ export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
           <button
             type="button"
             onClick={handleClick}
-            className="min-h-11 rounded-control px-2 text-body font-medium text-chestnut-900 underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="min-h-11 rounded-control px-2 text-body text-chestnut-900 underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             Undo
           </button>
         </div>
       ) : (
-        <Button type="button" onClick={handleClick} className="h-12 w-full rounded-control text-body">
+        <Button type="button" onClick={handleClick} className="h-12 w-full rounded-control text-body font-semibold">
           Mark complete
         </Button>
       )}

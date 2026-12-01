@@ -61,7 +61,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
         <button
           type="button"
           onClick={toggleAll}
-          className="relative mb-0.5 self-start rounded px-1 text-body font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-y-3 after:-inset-x-1 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+          className="relative mb-0.5 self-start rounded px-1 text-body text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-y-3 after:-inset-x-1 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
         >
           {allOpen ? 'Collapse all' : 'Show all'}
         </button>
@@ -108,7 +108,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                         to={`/resources/${link.slug}`}
                         state={{ from: returnTo }}
                         // The ::after makes the tap target 44px tall.
-                        className="relative inline-block text-body font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+                        className="relative inline-block text-body text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
                       >
                         {link.label ?? link.title}
                       </Link>
