@@ -53,7 +53,7 @@ export function StepSnippet({ direction, step, completed, onSelect }: StepSnippe
         <span className="shrink-0 font-semibold text-chestnut-primary">Next</span>
       )}
       <span className="min-w-0 flex-1 truncate">
-        <span className="font-semibold">{step.step_number}</span> {title}
+        <span className="font-semibold">Step {step.step_number}</span> {title}
       </span>
       {!isPrev && (
         <ChevronRight className="size-4 shrink-0 text-chestnut-primary" aria-hidden="true" />

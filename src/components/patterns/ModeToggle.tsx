@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 interface ModeToggleProps {
   experienced: boolean
   onChange: (experienced: boolean) => void
+  className?: string
 }
 
 const OPTIONS = [
@@ -10,12 +11,15 @@ const OPTIONS = [
   { label: 'Experienced', value: true },
 ] as const
 
-export function ModeToggle({ experienced, onChange }: ModeToggleProps) {
+export function ModeToggle({ experienced, onChange, className }: ModeToggleProps) {
   return (
     <div
       role="radiogroup"
       aria-label="Instruction mode"
-      className="inline-flex overflow-hidden rounded-lg border border-chestnut-primary text-body-sm"
+      className={cn(
+        'inline-flex overflow-hidden rounded-lg border border-chestnut-primary text-body-sm',
+        className,
+      )}
     >
       {OPTIONS.map((option) => {
         const selected = experienced === option.value

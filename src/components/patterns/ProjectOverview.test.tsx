@@ -25,4 +25,27 @@ describe('ProjectOverview stage links', () => {
       '/projects/cat-kicker-toy/instructions/8',
     )
   })
+
+  it('lists the stages before the checklist', () => {
+    render(
+      <MemoryRouter>
+        <ProjectOverview
+          slug="cat-kicker-toy"
+          sectionFirstStep={new Map([[7, 8]])}
+          checklist={[
+            { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, resource_id: null, resource: null },
+          ]}
+          skills={[]}
+          sections={[{ id: 7, pattern_id: 1, position: 3, title: 'Prepare', summary: null }]}
+          sectionProgress={new Map([[7, { done: 0, total: 6 }]])}
+          checkedIds={new Set()}
+          onToggleItem={async () => {}}
+          experienced={false}
+        />
+      </MemoryRouter>,
+    )
+    const stages = screen.getByRole('heading', { name: 'Stages' })
+    const needs = screen.getByRole('heading', { name: /What you’ll need/ })
+    expect(stages.compareDocumentPosition(needs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
 })

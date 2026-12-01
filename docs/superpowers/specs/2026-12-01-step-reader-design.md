@@ -157,3 +157,15 @@ Split screen from a container width of about 768px: the photo and step label are
 - Resource pages return to the reader URL (`/projects/<slug>/instructions/<step_number>`). Resource link generation is updated to carry it, and the old `#step-<id>` overview links redirect into the reader, so nothing already shared breaks.
 - The mode toggle (Beginner/Experienced) sits in the reader's pinned top bar next to Aa, not in a separate menu.
 - A step with no title shows "Step N". In a project with stages, a step with no stage appears after the last stage's steps in order and shows no stage name.
+
+## Revisions after first review (2026-12-01)
+
+These replace anything above that says otherwise.
+
+- **Text size control removed.** No Aa button, no text-size setting, no 16/22px sizes. Body text is fixed at 18px (20px in the split layout). The wake lock, tap-to-enlarge photo and pick-up-where-you-left-off ideas stay.
+- **Beginner/Experienced toggle** now sits directly in the reader's pinned top bar, replacing the Aa entry point.
+- **A completed step shows a check mark beside its title** in the reader.
+- **Mark complete sits above the next-step snippet** (order: previous snippet, step card, Mark complete, next snippet).
+- **Neighbour snippets read "Step N"** before the number, in both directions.
+- **Overview page:** the stages list comes before "What you'll need". Encouragement messages show at 25%, 50%, 75% and 100% of steps complete (the old 90% message became the 100% one). They appear on the overview for signed-in readers; adding them to the reader is not part of this change.
+

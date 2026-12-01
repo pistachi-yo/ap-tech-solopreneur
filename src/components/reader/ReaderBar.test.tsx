@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { ReaderBar } from '@/components/reader/ReaderBar'
 
-function setup(stageTitle: string | null, onTextSizeChange = vi.fn()) {
+function setup(stageTitle: string | null, onExperiencedChange = vi.fn()) {
   render(
     <MemoryRouter>
       <ReaderBar
@@ -13,14 +13,12 @@ function setup(stageTitle: string | null, onTextSizeChange = vi.fn()) {
         stageTitle={stageTitle}
         percent={68}
         experienced={false}
-        onExperiencedChange={() => {}}
-        textSize="md"
-        onTextSizeChange={onTextSizeChange}
+        onExperiencedChange={onExperiencedChange}
         overviewHref="/projects/cat-kicker-toy/instructions"
       />
     </MemoryRouter>,
   )
-  return onTextSizeChange
+  return onExperiencedChange
 }
 
 describe('ReaderBar', () => {
@@ -42,10 +40,9 @@ describe('ReaderBar', () => {
     )
   })
 
-  it('reports the chosen text size from the display options', async () => {
+  it('has the beginner/experienced toggle right in the bar', async () => {
     const onChange = setup(null)
-    await userEvent.click(screen.getByRole('button', { name: 'Aa, display options' }))
-    await userEvent.click(screen.getByRole('radio', { name: 'Large text' }))
-    expect(onChange).toHaveBeenCalledWith('lg')
+    await userEvent.click(screen.getByRole('radio', { name: 'Experienced' }))
+    expect(onChange).toHaveBeenCalledWith(true)
   })
 })

@@ -8,8 +8,6 @@ import {
 } from 'react'
 
 interface StepReaderViewProps {
-  // Body text size in pixels; headings, notes and the split layout scale from it.
-  textSizePx: number
   // Changes with the step so the scrolling area starts at the top again.
   contentKey: string | number
   bar: ReactNode
@@ -26,6 +24,8 @@ interface StepReaderViewProps {
 }
 
 const SPLIT_MIN_WIDTH = 768
+// Body text size in pixels; headings, notes and the split layout scale from it.
+const READER_TEXT_PX = 18
 
 function useIsSplit(ref: RefObject<HTMLElement | null>): boolean {
   const [split, setSplit] = useState(false)
@@ -41,12 +41,11 @@ function useIsSplit(ref: RefObject<HTMLElement | null>): boolean {
   return split
 }
 
-// Layout only. Pinned: bar, previous snippet, next snippet, actions. Only the
+// Layout only. Pinned: bar, previous snippet, actions (Mark complete), next snippet. Only the
 // middle scrolls, so a long step never pushes the controls off screen. From
 // about 768px wide the photo moves to a fixed left pane. The `@container` class
 // lets children size themselves from this element's width.
 export function StepReaderView({
-  textSizePx,
   contentKey,
   bar,
   prev,
@@ -74,7 +73,7 @@ export function StepReaderView({
     <div
       ref={rootRef}
       className="@container flex h-svh flex-col bg-chestnut-tertiary"
-      style={{ '--reader-text': `${textSizePx}px` } as CSSProperties}
+      style={{ '--reader-text': `${READER_TEXT_PX}px` } as CSSProperties}
     >
       {bar}
       {split ? (
@@ -85,8 +84,8 @@ export function StepReaderView({
           <div className="flex min-h-0 flex-col">
             {prev}
             {card}
-            {next}
             {actions}
+            {next}
           </div>
         </div>
       ) : (
@@ -94,8 +93,8 @@ export function StepReaderView({
           {prev}
           {thumbnail}
           {card}
-          {next}
           {actions}
+          {next}
         </>
       )}
     </div>

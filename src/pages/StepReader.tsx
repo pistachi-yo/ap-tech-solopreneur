@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
 import { StepToggle } from '@/components/patterns/StepToggle'
@@ -11,10 +12,8 @@ import { Button } from '@/components/ui/button'
 import { useExperiencedMode } from '@/hooks/useExperiencedMode'
 import { usePatternSteps } from '@/hooks/usePatternSteps'
 import { useStepProgress } from '@/hooks/useStepProgress'
-import { useTextSize } from '@/hooks/useTextSize'
 import { useWakeLock } from '@/hooks/useWakeLock'
 import { locateStep, overviewPath, parseStepParam, stepPath } from '@/lib/stepNav'
-import { TEXT_SIZE_PX } from '@/lib/textSize'
 import type { PatternStep } from '@/types/database'
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -30,7 +29,6 @@ export default function StepReader() {
   const { slug, step: stepParam } = useParams()
   const navigate = useNavigate()
   const [experienced, setExperienced] = useExperiencedMode()
-  const [textSize, setTextSize] = useTextSize()
   const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
@@ -152,10 +150,10 @@ export default function StepReader() {
       : null
   const here = stepPath(slug, step.step_number)
   const hasPhoto = Boolean(step.image_url)
+  const completed = completedIds.has(step.id)
 
   return (
     <StepReaderView
-      textSizePx={TEXT_SIZE_PX[textSize]}
       contentKey={step.id}
       bar={
         <ReaderBar
@@ -165,8 +163,6 @@ export default function StepReader() {
           percent={percent}
           experienced={experienced}
           onExperiencedChange={setExperienced}
-          textSize={textSize}
-          onTextSizeChange={setTextSize}
           overviewHref={overview}
         />
       }
@@ -232,9 +228,20 @@ export default function StepReader() {
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="font-heading font-normal text-chestnut-900 outline-none text-[length:calc(var(--reader-text)*1.45)] leading-tight @3xl:text-[length:calc(var(--reader-text)*1.65)]"
+            className="flex items-start gap-2 font-heading font-normal text-chestnut-900 outline-none text-[length:calc(var(--reader-text)*1.45)] leading-tight @3xl:text-[length:calc(var(--reader-text)*1.65)]"
           >
-            {title}
+            {completed && (
+              <span
+                aria-hidden="true"
+                className="mt-[0.15em] flex size-[1em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
+              >
+                <Check className="size-[0.7em]" />
+              </span>
+            )}
+            <span>
+              {title}
+              {completed && <span className="sr-only"> (completed)</span>}
+            </span>
           </h1>
         </div>
       }
@@ -261,7 +268,7 @@ export default function StepReader() {
         <div className="shrink-0 border-t border-brand-border/60 bg-white p-3">
           <StepToggle
             stepId={step.id}
-            completed={completedIds.has(step.id)}
+            completed={completed}
             onToggle={toggle}
             className="min-h-11 w-full text-body"
           />

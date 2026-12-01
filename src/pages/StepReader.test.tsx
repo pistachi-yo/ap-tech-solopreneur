@@ -7,6 +7,7 @@ import { setTables } from '@/test/supabaseMock'
 
 const auth = vi.hoisted(() => ({ user: null as null | { id: string } }))
 const toggle = vi.hoisted(() => vi.fn())
+const progress = vi.hoisted(() => ({ completed: [] as number[] }))
 
 vi.mock('@/lib/supabaseClient', async () => ({
   supabase: (await import('@/test/supabaseMock')).supabaseMock,
@@ -15,7 +16,7 @@ vi.mock('@/lib/auth', () => ({
   useAuth: () => ({ user: auth.user, signOut: async () => {} }),
 }))
 vi.mock('@/hooks/useStepProgress', () => ({
-  useStepProgress: () => ({ completedIds: new Set<number>(), toggle, error: null }),
+  useStepProgress: () => ({ completedIds: new Set<number>(progress.completed), toggle, error: null }),
 }))
 
 function step(n: number) {
@@ -54,6 +55,7 @@ describe('StepReader', () => {
   beforeEach(() => {
     auth.user = { id: 'u1' }
     toggle.mockReset()
+    progress.completed = []
     setTables({
       patterns: [{ id: 1, slug: 'cat-kicker-toy', pattern_name: 'Cat Kicker Toy', coming_soon: false }],
       pattern_instructions: [step(14), step(15), step(16)],
@@ -91,6 +93,31 @@ describe('StepReader', () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
     await userEvent.click(await screen.findByRole('button', { name: /Next: step 16/ }))
     expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/16')
+  })
+
+  it('shows a check beside the title once the step is complete', async () => {
+    progress.completed = [150]
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    expect(await screen.findByRole('heading', { level: 1, name: /Title 15 \(completed\)/ })).toBeInTheDocument()
+  })
+
+  it('shows no check while the step is not complete', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    const heading = await screen.findByRole('heading', { level: 1, name: 'Title 15' })
+    expect(heading).not.toHaveTextContent('completed')
+  })
+
+  it('puts Mark complete above the next step snippet', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    const mark = await screen.findByRole('button', { name: 'Mark complete' })
+    const next = screen.getByRole('button', { name: /Next: step 16/ })
+    expect(mark.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('labels the neighbouring steps with the word Step', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    expect(await screen.findByText('Step 14')).toBeInTheDocument()
+    expect(screen.getByText('Step 16')).toBeInTheDocument()
   })
 
   it('disables Back on the first step', async () => {
