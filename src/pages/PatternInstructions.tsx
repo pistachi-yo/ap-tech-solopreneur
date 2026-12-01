@@ -64,7 +64,7 @@ function Overview({ slug }: { slug: string | null }) {
       <OverviewBar />
       {instructionsView && pattern && slug && (
         <main>
-          <div className="mx-auto flex w-full max-w-[720px] flex-col gap-5 px-6 pb-10 md:gap-6">
+          <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pb-10">
             <ProjectHero
               pattern={pattern}
               percent={showProgress ? percent : null}

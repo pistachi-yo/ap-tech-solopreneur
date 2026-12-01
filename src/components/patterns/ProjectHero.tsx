@@ -24,8 +24,8 @@ export function ProjectHero({
 }: ProjectHeroProps) {
   const photo = pattern.image_url
   return (
-    <section aria-labelledby="project-title" className="flex flex-col gap-5">
-      <div className="flex flex-col gap-4">
+    <section aria-labelledby="project-title" className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2">
         <div className="flex items-center gap-4">
           {photo && (
             <img

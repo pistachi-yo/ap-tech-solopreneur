@@ -44,14 +44,15 @@ function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) 
       <summary
         className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden ${FOCUS}`}
       >
-        <div>
-          <h2 className="font-heading text-[22px] leading-7 font-normal">{title}</h2>
-          {hint && <p className="mt-0.5 text-body-sm text-chestnut-label">{hint}</p>}
-        </div>
-        <ChevronDown
-          className="size-[18px] shrink-0 text-chestnut-label transition-transform group-open:rotate-180 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
+        <h2 className="font-heading text-[22px] leading-7 font-normal">{title}</h2>
+        {/* The count is a status, so it sits with the chevron, not under the title. */}
+        <span className="flex shrink-0 items-center gap-3">
+          {hint && <span className="text-body-sm text-chestnut-label">{hint}</span>}
+          <ChevronDown
+            className="size-[18px] shrink-0 text-chestnut-label transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </span>
       </summary>
       <div className="pb-5">{children}</div>
     </details>
