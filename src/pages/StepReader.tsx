@@ -29,7 +29,7 @@ export default function StepReader() {
   const { slug, step: stepParam } = useParams()
   const navigate = useNavigate()
   const [experienced, setExperienced] = useExperiencedMode()
-  const { pattern, steps, stepLinks, notes, loading, error, notFound, reload } =
+  const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
   const { completedIds, toggle, error: progressError } = useStepProgress(stepIds)
@@ -153,13 +153,16 @@ export default function StepReader() {
       contentKey={step.id}
       bar={
         <ReaderBar
-          position={located.index + 1}
-          total={total}
+          slug={slug}
           projectName={pattern.pattern_name}
           percent={percent}
           experienced={experienced}
           onExperiencedChange={setExperienced}
           overviewHref={overview}
+          steps={steps}
+          sections={sections}
+          currentStepId={step.id}
+          completedIds={completedIds}
         />
       }
       prev={
@@ -181,7 +184,7 @@ export default function StepReader() {
         ) : (
           <Link
             to={overview}
-            className="mx-3 my-1 flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-brand-border/60 bg-white px-3 text-body-sm font-semibold text-chestnut-primary underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="flex min-h-11 shrink-0 items-center justify-center rounded-control border border-brand-border/60 bg-white/50 px-3 text-body font-semibold text-chestnut-primary underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             Back to overview
           </Link>
@@ -196,19 +199,21 @@ export default function StepReader() {
           onVisibilityChange={onVisibilityChange}
           open={viewerOpen}
           onOpenChange={onViewerChange}
+          // Experienced mode starts with the photo folded into the strip.
+          inline={!experienced}
         />
       }
       thumbnail={
-        hasPhoto && !photoVisible ? (
+        hasPhoto && (experienced || !photoVisible) ? (
           <button
             type="button"
             onClick={() => onViewerChange(true)}
-            className="mx-3 my-1 flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-brand-border/60 bg-white px-1.5 py-1 text-left text-body-sm text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="flex min-h-11 shrink-0 items-center gap-3 rounded-control border border-brand-border/60 bg-white px-1.5 py-1 text-left text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             <img
               src={step.image_url ?? undefined}
               alt=""
-              className="h-8 w-11 rounded object-cover"
+              className="h-8 w-11 rounded-control object-cover"
             />
             <span>
               <span className="font-semibold">Photo</span> · Tap to enlarge
@@ -218,7 +223,7 @@ export default function StepReader() {
       }
       heading={
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-chestnut-label uppercase">
+          <p className="flex items-center gap-2 text-body font-semibold text-chestnut-label">
             Step {step.step_number}
             {completed && (
               <span
@@ -237,7 +242,7 @@ export default function StepReader() {
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="font-heading font-normal text-chestnut-900 outline-none text-[length:calc(var(--reader-text)*1.45)] leading-tight @3xl:text-[length:calc(var(--reader-text)*1.78)]"
+            className="font-heading text-step font-normal text-chestnut-900 outline-none @3xl:text-step-lg"
           >
             {title}
             {completed && <span className="sr-only"> (completed)</span>}
@@ -246,11 +251,11 @@ export default function StepReader() {
       }
       content={
         <>
-          <p className="whitespace-pre-line text-chestnut-900 text-[length:var(--reader-text)] leading-relaxed @3xl:text-[length:calc(var(--reader-text)*1.11)]">
+          <p className="whitespace-pre-line text-reader text-chestnut-900">
             {step.description}
           </p>
           {progressError && (
-            <p role="alert" className="text-body-sm text-chestnut-primary">
+            <p role="alert" className="text-body text-chestnut-primary">
               {progressError}
             </p>
           )}

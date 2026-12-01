@@ -10,7 +10,8 @@ interface StepActionProps {
 }
 
 // Mark complete (solid chestnut) or, once done, a static "Completed" status and
-// a text-only Undo. Neither ever moves the reader to another step.
+// a text-only Undo, in the same 48px slot at the bottom of the step card.
+// Neither ever moves the reader to another step.
 export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -25,7 +26,7 @@ export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
   }
 
   return (
-    <div className="mx-3 my-1 flex h-12 shrink-0 items-center justify-center">
+    <div className="flex h-12 items-center justify-center">
       {completed ? (
         <div className="flex items-center gap-4">
           <span
@@ -43,13 +44,13 @@ export function StepAction({ stepId, completed, onToggle }: StepActionProps) {
           <button
             type="button"
             onClick={handleClick}
-            className="min-h-11 rounded-lg px-2 text-body font-medium text-chestnut-primary underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="min-h-11 rounded-control px-2 text-body font-medium text-chestnut-900 underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             Undo
           </button>
         </div>
       ) : (
-        <Button type="button" onClick={handleClick} className="h-12 w-full text-body">
+        <Button type="button" onClick={handleClick} className="h-12 w-full rounded-control text-body">
           Mark complete
         </Button>
       )}

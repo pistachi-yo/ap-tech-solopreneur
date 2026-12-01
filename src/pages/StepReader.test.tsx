@@ -80,7 +80,22 @@ describe('StepReader', () => {
   it('shows the project name and the position in the header', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
     expect(await screen.findByText('Cat Kicker Toy')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '2 of 3' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument()
+  })
+
+  it('jumps to a step chosen from the menu, and closes the menu', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    await userEvent.click(await screen.findByRole('button', { name: 'Open menu' }))
+    expect(screen.getByRole('link', { name: /Title 15/ })).toHaveAttribute('aria-current', 'step')
+    await userEvent.click(screen.getByRole('link', { name: /Title 16/ }))
+    expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/16')
+    expect(screen.queryByRole('dialog', { name: 'Menu' })).not.toBeInTheDocument()
+  })
+
+  it('pins Mark complete inside the step card', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    const mark = await screen.findByRole('button', { name: 'Mark complete' })
+    expect(mark.closest('main')).toContainElement(screen.getByRole('heading', { level: 1 }))
   })
 
   it('keeps the reader on the step when Mark complete is tapped', async () => {

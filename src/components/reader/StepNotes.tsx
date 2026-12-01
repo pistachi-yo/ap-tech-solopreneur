@@ -61,7 +61,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
         <button
           type="button"
           onClick={toggleAll}
-          className="relative mb-0.5 self-start rounded px-1 text-body-sm font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-y-3 after:-inset-x-1 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+          className="relative mb-0.5 self-start rounded px-1 text-body font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-y-3 after:-inset-x-1 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
         >
           {allOpen ? 'Collapse all' : 'Show all'}
         </button>
@@ -75,7 +75,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
         return (
           <section
             key={note.id}
-            className="rounded-lg border border-brand-border bg-white"
+            className="rounded-control border border-brand-border bg-white"
           >
             <h2 className="m-0">
               <button
@@ -83,7 +83,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 aria-expanded={open}
                 aria-controls={bodyId}
                 onClick={() => toggleOne(note.id)}
-                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-xs font-semibold tracking-wider text-chestnut-label uppercase outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-control px-3 py-2 text-left text-body leading-5 font-semibold tracking-[0.08em] text-chestnut-label uppercase outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
               >
                 <span className="inline-flex items-center gap-2">
                   <Icon className="size-4 shrink-0" aria-hidden="true" />
@@ -99,11 +99,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
               </button>
             </h2>
             <div id={bodyId} hidden={!open} className="px-3 pb-3 text-chestnut-900">
-              <p
-                style={{ fontSize: 'calc(var(--reader-text, 18px) * 0.85)', lineHeight: 1.5 }}
-              >
-                {note.body}
-              </p>
+              <p className="text-body">{note.body}</p>
               {noteLinks.length > 0 && (
                 <ul className="mt-1 flex flex-col">
                   {noteLinks.map((link) => (
@@ -112,7 +108,7 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                         to={`/resources/${link.slug}`}
                         state={{ from: returnTo }}
                         // The ::after makes the tap target 44px tall.
-                        className="relative inline-block text-body-sm font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+                        className="relative inline-block text-body font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
                       >
                         {link.label ?? link.title}
                       </Link>

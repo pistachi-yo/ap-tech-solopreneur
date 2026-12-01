@@ -24,6 +24,24 @@ function Harness({
   )
 }
 
+describe('StepPhoto without the inline photo', () => {
+  it('shows no photo or enlarge button, but still opens the viewer', () => {
+    render(
+      <StepPhoto
+        src="https://example.com/x.jpg"
+        alt="Pinned fabric"
+        credit={null}
+        onVisibilityChange={() => {}}
+        open
+        onOpenChange={() => {}}
+        inline={false}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: 'Enlarge photo' })).not.toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+  })
+})
+
 describe('StepPhoto', () => {
   it('renders nothing and reports nothing when there is no photo', () => {
     const spy = vi.fn()

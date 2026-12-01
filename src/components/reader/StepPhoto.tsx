@@ -10,6 +10,9 @@ interface StepPhotoProps {
   onVisibilityChange: (visible: boolean) => void
   open: boolean
   onOpenChange: (open: boolean) => void
+  // False renders only the full-screen viewer (the photo itself is shown as a
+  // strip elsewhere), as in Experienced mode.
+  inline?: boolean
 }
 
 // The step photo with a full-screen viewer. The whole photo is the enlarge
@@ -23,6 +26,7 @@ export function StepPhoto({
   onVisibilityChange,
   open,
   onOpenChange,
+  inline = true,
 }: StepPhotoProps) {
   const [failed, setFailed] = useState(false)
   const frameRef = useRef<HTMLButtonElement>(null)
@@ -32,13 +36,13 @@ export function StepPhoto({
 
   useEffect(() => {
     const frame = frameRef.current
-    if (!show || !frame || typeof IntersectionObserver === 'undefined') return
+    if (!inline || !show || !frame || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(([entry]) => {
       onVisibilityChange(entry.isIntersecting)
     })
     observer.observe(frame)
     return () => observer.disconnect()
-  }, [show, onVisibilityChange])
+  }, [inline, show, onVisibilityChange])
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -58,29 +62,31 @@ export function StepPhoto({
 
   return (
     <>
-      <button
-        ref={frameRef}
-        type="button"
-        aria-label="Enlarge photo"
-        onClick={() => onOpenChange(true)}
-        className="relative block w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
-      >
-        <img
-          src={src ?? undefined}
-          alt={alt}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          // 16:9 on phones. From 768px up the photo is capped so at least four
-          // lines of the step stay visible beneath it.
-          className="aspect-video w-full object-cover @3xl:aspect-auto @3xl:h-auto @3xl:max-h-[max(120px,calc(100svh-544px))]"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full bg-white text-chestnut-900 shadow"
+      {inline && (
+        <button
+          ref={frameRef}
+          type="button"
+          aria-label="Enlarge photo"
+          onClick={() => onOpenChange(true)}
+          className="relative block w-full shrink-0 cursor-zoom-in overflow-hidden rounded-control outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
         >
-          <ZoomIn className="size-[15px]" />
-        </span>
-      </button>
+          <img
+            src={src ?? undefined}
+            alt={alt}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            // 21:9 on phones. From 768px up the photo is capped so at least four
+            // lines of the step stay visible beneath it.
+            className="aspect-[21/9] w-full object-cover @3xl:aspect-auto @3xl:h-auto @3xl:max-h-[max(120px,calc(100svh-544px))]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full bg-white text-chestnut-900 shadow"
+          >
+            <ZoomIn className="size-[15px]" />
+          </span>
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -111,7 +117,7 @@ export function StepPhoto({
             style={{ touchAction: 'pinch-zoom' }}
             className="min-h-0 max-w-full flex-1 object-contain"
           />
-          {credit && <p className="shrink-0 text-body-sm text-white">{credit}</p>}
+          {credit && <p className="shrink-0 text-body text-white">{credit}</p>}
         </div>
         <button
           type="button"

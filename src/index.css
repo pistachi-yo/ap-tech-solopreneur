@@ -26,6 +26,10 @@
 
   /* Radius (Figma: radius-lg = 10px) */
   --radius-lg: 10px;
+  /* The reader uses two corner sizes: 8px for controls, rows and neighbour
+     cards, 16px for cards and panels (rounded-control, rounded-card). */
+  --radius-control: 8px;
+  --radius-card: 16px;
 
   /*
    * Wide breakpoint: adds a `wide:` variant that applies from 1440px up.
@@ -44,6 +48,13 @@
   --text-body--line-height: 24px;
   --text-body-sm: 14px;
   --text-body-sm--line-height: 20px;
+  /* Step reader, major third scale from a 16px base: 16 (text-body), 20, 25, 31.25. */
+  --text-reader: 20px;
+  --text-reader--line-height: 30px;
+  --text-step: 25px;
+  --text-step--line-height: 30px;
+  --text-step-lg: 31.25px;
+  --text-step-lg--line-height: 38px;
 }
 
 @layer base {

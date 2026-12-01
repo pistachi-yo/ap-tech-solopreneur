@@ -12,7 +12,7 @@ interface StepSnippetProps {
 }
 
 const CARD =
-  'group mx-3 my-1 flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-brand-border/60 bg-white px-1.5 text-left text-body-sm text-chestnut-900 outline-none'
+  'group flex min-h-11 shrink-0 items-center gap-2 rounded-control border border-brand-border/60 bg-white/50 px-1.5 text-left text-body text-chestnut-900 outline-none'
 
 // The round arrow on the outer edge. Pressed: solid chestnut with a white arrow.
 function Arrow({ direction }: { direction: 'prev' | 'next' }) {
@@ -60,12 +60,12 @@ export function StepSnippet({ direction, step, completed, onSelect }: StepSnippe
       aria-label={`${isPrev ? 'Back to' : 'Next:'} step ${step.step_number}, ${title}${completed ? ', completed' : ''}`}
       className={cn(
         CARD,
-        'hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:bg-white',
+        'hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:border-chestnut-primary active:bg-white',
       )}
     >
       {isPrev && arrow}
       <span className="flex min-w-0 flex-1 items-center gap-1.5 px-1">
-        <span className="shrink-0 font-semibold">Step {step.step_number}</span>
+        <span className="shrink-0 font-semibold text-chestnut-label">Step {step.step_number}</span>
         {completed && (
           <span
             aria-hidden="true"
