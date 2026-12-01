@@ -70,42 +70,28 @@ describe('ContinueCard', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('has no Start over link when nothing is done', () => {
+  it('has no Start over button when nothing is done', () => {
     setup({ mode: 'start' })
     expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument()
   })
 
-  it('puts the Start over link below the main button', () => {
+  it('puts the Start over button below the main button', () => {
     setup({ onRestart: async () => true })
     const main = screen.getByRole('link', { name: 'Continue' })
     const restart = screen.getByRole('button', { name: 'Start over' })
     expect(main.compareDocumentPosition(restart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
-  it('asks before clearing, and does nothing if you cancel', async () => {
-    const onRestart = vi.fn(async () => true)
-    setup({ onRestart, stepCount: 22 })
-    await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
-    expect(
-      screen.getByText('Start over? This clears progress on all 22 steps and can’t be undone.'),
-    ).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }))
-    expect(onRestart).not.toHaveBeenCalled()
-    expect(screen.getByRole('button', { name: 'Start over' })).toHaveFocus()
-  })
-
-  it('clears the progress once confirmed', async () => {
+  it('clears the progress straight away', async () => {
     const onRestart = vi.fn(async () => true)
     setup({ onRestart })
-    await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
     await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
     expect(onRestart).toHaveBeenCalledTimes(1)
     expect(await screen.findByRole('status')).toHaveTextContent('Progress cleared.')
   })
 
-  it('says so, and keeps the question open, when clearing fails', async () => {
+  it('says so, and stays ready to try again, when clearing fails', async () => {
     setup({ onRestart: async () => false })
-    await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
     await userEvent.click(screen.getByRole('button', { name: 'Start over' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t clear your progress')
     expect(screen.getByRole('button', { name: 'Start over' })).toBeEnabled()

@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { stepPath } from '@/lib/stepNav'
 import type { PatternStep } from '@/types/database'
@@ -12,11 +12,10 @@ interface ContinueCardProps {
   step: PatternStep | null
   mode: ContinueMode
   // Given once at least one step is done: clears all progress, resolving to
-  // whether it saved. Without it there is no start-over link.
+  // whether it saved. Without it there is no Start over button.
   onRestart?: () => Promise<boolean>
   // For "You finished …" once every step is done.
   projectName?: string
-  stepCount?: number
   // False shows the "Sign in to save your progress" line under the button.
   signedIn?: boolean
 }
@@ -26,22 +25,13 @@ const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
   start: 'Start',
 }
 
-// A text link under the heading. Clearing progress cannot be undone, so it
-// asks first, in place, and puts focus back where it was if you cancel.
-function StartOver({
-  onRestart,
-  stepCount,
-}: {
-  onRestart: () => Promise<boolean>
-  stepCount?: number
-}) {
-  const questionId = useId()
-  const [confirming, setConfirming] = useState(false)
-  const [returned, setReturned] = useState(false)
+// A ghost button under the heading. It clears all progress at once, with no
+// confirmation; if saving fails it says so and stays ready to try again.
+function StartOver({ onRestart }: { onRestart: () => Promise<boolean> }) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  async function confirm() {
+  async function restart() {
     setBusy(true)
     setFailed(false)
     const saved = await onRestart()
@@ -50,58 +40,19 @@ function StartOver({
     if (!saved) setFailed(true)
   }
 
-  function cancel() {
-    setConfirming(false)
-    setFailed(false)
-    setReturned(true)
-  }
-
-  if (!confirming) {
-    return (
+  return (
+    <div className="mt-3">
       <Button
         type="button"
-        variant="secondary"
-        size="lg"
-        autoFocus={returned}
-        onClick={() => setConfirming(true)}
-        className="mt-3 w-full hover:bg-white/60"
+        variant="ghost"
+        disabled={busy}
+        onClick={() => void restart()}
+        className="-ml-3 hover:bg-white/60"
       >
         Start over
       </Button>
-    )
-  }
-
-  const scope = stepCount ? `all ${stepCount} steps` : 'every step'
-  return (
-    <div
-      role="group"
-      aria-labelledby={questionId}
-      className="mt-4 rounded-xl border border-hairline bg-paper p-4"
-    >
-      <p id={questionId} className="text-body">
-        Start over? This clears progress on {scope} and can’t be undone.
-      </p>
-      <div className="mt-3 flex items-center gap-4">
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={busy}
-          onClick={() => void confirm()}
-        >
-          Start over
-        </Button>
-        <button
-          type="button"
-          autoFocus
-          disabled={busy}
-          onClick={cancel}
-          className="link inline-flex min-h-11 items-center text-body"
-        >
-          Cancel
-        </button>
-      </div>
       {failed && (
-        <p role="alert" className="mt-3 text-body">
+        <p role="alert" className="mt-1 text-body">
           Couldn’t clear your progress. Try again.
         </p>
       )}
@@ -111,14 +62,13 @@ function StartOver({
 
 // The way into the reader, as a blush band like the current row in the steps
 // list: the next step's number and name, then one chestnut button. When every
-// step is done the band keeps the heading and offers only a Start over link.
+// step is done the band keeps the heading and offers only a Start over button.
 export function ContinueCard({
   slug,
   step,
   mode,
   onRestart,
   projectName,
-  stepCount,
   signedIn = true,
 }: ContinueCardProps) {
   const startRef = useRef<HTMLAnchorElement>(null)
@@ -158,7 +108,7 @@ export function ContinueCard({
           <h2 className={heading}>
             You finished {projectName ?? 'this project'}
           </h2>
-          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} />}
+          {onRestart && <StartOver onRestart={handleRestart} />}
         </>
       ) : (
         <>
@@ -194,7 +144,7 @@ export function ContinueCard({
               </div>
             </>
           )}
-          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} />}
+          {onRestart && <StartOver onRestart={handleRestart} />}
         </>
       )}
       <p role="status" className="sr-only">

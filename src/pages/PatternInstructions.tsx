@@ -78,7 +78,6 @@ function Overview({ slug }: { slug: string | null }) {
               mode={mode}
               onRestart={user && completedCount > 0 ? reset : undefined}
               projectName={pattern.pattern_name}
-              stepCount={steps.length}
               signedIn={!!user}
             />
             <ProjectOverview
