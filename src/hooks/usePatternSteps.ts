@@ -18,6 +18,8 @@ export interface ResourceRef {
 
 export interface StepLink extends ResourceRef {
   label: string | null
+  // The note this link belongs to; null shows it in the step's first note.
+  noteId: number | null
 }
 
 export interface ChecklistEntry extends ChecklistItem {
@@ -187,7 +189,7 @@ export function usePatternSteps(slug: string | null): UsePatternStepsResult {
         const ref = refs.get(row.resource_id)
         if (!ref) continue
         const list = stepLinks.get(row.instruction_id) ?? []
-        list.push({ ...ref, label: row.label })
+        list.push({ ...ref, label: row.label, noteId: row.note_id })
         stepLinks.set(row.instruction_id, list)
       }
 

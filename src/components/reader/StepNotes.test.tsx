@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
@@ -48,7 +48,7 @@ describe('StepNotes', () => {
     expect(screen.queryByRole('button', { name: /all/i })).not.toBeInTheDocument()
   })
 
-  it('renders nothing with no notes and no links', () => {
+  it('renders nothing with no notes', () => {
     const { container } = renderNotes({ notes: [] })
     expect(container).toBeEmptyDOMElement()
   })
@@ -58,14 +58,43 @@ describe('StepNotes', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('links to a resource and remembers the reader page to return to', () => {
+  it('shows a link inside the note it belongs to', () => {
     renderNotes({
-      notes: [],
-      links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null }],
+      links: [
+        { slug: 'backstitching', title: 'Backstitching', summary: null, label: 'How to backstitch', noteId: 1 },
+        { slug: 'pins', title: 'Pins', summary: null, label: null, noteId: 3 },
+      ],
     })
-    expect(screen.getByRole('link', { name: 'Backstitching' })).toHaveAttribute(
+    const why = screen.getByRole('button', { name: 'Why' }).closest('section')!
+    const watch = screen.getByRole('button', { name: 'Watch out' }).closest('section')!
+    expect(within(why).getByRole('link', { name: 'How to backstitch' })).toHaveAttribute(
       'href',
       '/resources/backstitching',
     )
+    expect(within(why).queryByRole('link', { name: 'Pins' })).not.toBeInTheDocument()
+    expect(within(watch).getByRole('link', { name: 'Pins' })).toBeInTheDocument()
+  })
+
+  it('puts a link with no note inside the first note', () => {
+    renderNotes({
+      links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: null }],
+    })
+    const why = screen.getByRole('button', { name: 'Why' }).closest('section')!
+    expect(within(why).getByRole('link', { name: 'Backstitching' })).toBeInTheDocument()
+  })
+
+  it('has no separate Learn more section', () => {
+    renderNotes({
+      links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: 1 }],
+    })
+    expect(screen.queryByText('Learn more')).not.toBeInTheDocument()
+  })
+
+  it('hides links with the notes in experienced mode', () => {
+    const { container } = renderNotes({
+      experienced: true,
+      links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: 1 }],
+    })
+    expect(container).toBeEmptyDOMElement()
   })
 })

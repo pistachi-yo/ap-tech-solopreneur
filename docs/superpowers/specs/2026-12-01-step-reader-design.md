@@ -169,3 +169,18 @@ These replace anything above that says otherwise.
 - **Neighbour snippets read "Step N"** before the number, in both directions.
 - **Overview page:** the stages list comes before "What you'll need". Encouragement messages show at 25%, 50%, 75% and 100% of steps complete (the old 90% message became the 100% one). They appear on the overview for signed-in readers; adding them to the reader is not part of this change.
 
+
+## Revisions after the mockup review (2026-12-01, approved)
+
+These replace anything above that says otherwise, including the split layout and the check beside the title.
+
+- **Header, phones (under 768px):** one 44px bar with the back arrow (44 x 44 hit area), the project name, and one button reading "15 of 22" with a chevron (34px to look at, 44px to hit). The button opens a panel that drops over the content (it does not push it) with the progress bar and "64% complete", then the full-width Beginner / Experienced toggle. It closes with the same button, Escape, or a tap on the content. On the dark bar the selected toggle option is white with dark text.
+- **Header, 768px and up:** always open, one 56px row: back arrow, project name, "15 of 22", progress bar with percent, toggle. The stage name and encouragement text are not shown in the reader.
+- **Layout:** always one centred reading column, 760px at most. The photo is stacked on top of the step at every size (16:9 on phones). From 768px up the photo is capped at `max(120px, 100svh - 544px)` so at least four lines of text stay visible. There is no split layout.
+- **Neighbour cards:** one 44px line: "Step N", a solid green check when done, and the title, which truncates on one row. A round 32px chestnut-outlined arrow sits on the outer edge (pressed: solid). No "Previous" / "Next" words; the aria-label carries the direction. The first step shows a disabled "First step".
+- **Step card:** white, soft shadow, no border. It fills the height between the pinned parts, scrolls inside itself (keyboard focusable, fade at the bottom while there is more). The label "STEP 15" (12px uppercase) carries the solid green check when done, with a short saffron rule under it. Title 26px serif (32px from 768px), body 18px (20px from 768px).
+- **Photo:** always shown, never inside a collapsible. The whole photo is the enlarge button (accessible name "Enlarge photo"); the small white icon in the corner is only a cue. A thumbnail strip, "Photo · Tap to enlarge", is pinned when the photo scrolls out of view.
+- **Actions:** Mark complete is solid chestnut and never advances. Once complete it shows a static "Completed" status (`role="status"`, solid green check) and a text-only underlined Undo, which marks the step incomplete and lowers the progress.
+- **Notes:** Why, Tip and Watch out share one colour and are told apart by the Lucide icons circle-help, lightbulb and triangle-alert. They are collapsible and open by default; "Show all" / "Collapse all" sits 8px above the first box. Experienced mode hides them.
+- **Reference links live inside the note they explain.** There is no separate "Learn more" section in the reader. `step_resources.note_id` (nullable, added in migration `20261201010000_step_resources_note_id.sql`) says which note a link belongs to. A link with no `note_id` (every existing row) shows inside the step's first note. A step with links but no notes shows no links in the reader (they stay on the overview page). Links have 44px tap areas.
+- **Accent:** saffron, decorative only. Soft saffron (`saffron-primary`, #f2b84b) fills the header progress bar. Stronger saffron (`saffron-strong`, #d9962b) draws the rule under the step label. The notes have no left bar. Chestnut stays the colour of actions; green only means done.

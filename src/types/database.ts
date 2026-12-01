@@ -401,18 +401,21 @@ export type Database = {
         Row: {
           instruction_id: number
           label: string | null
+          note_id: number | null
           position: number
           resource_id: number
         }
         Insert: {
           instruction_id: number
           label?: string | null
+          note_id?: number | null
           position?: number
           resource_id: number
         }
         Update: {
           instruction_id?: number
           label?: string | null
+          note_id?: number | null
           position?: number
           resource_id?: number
         }
@@ -422,6 +425,13 @@ export type Database = {
             columns: ["instruction_id"]
             isOneToOne: false
             referencedRelation: "pattern_instructions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "step_resources_note_id_fkey"
+            columns: ["note_id"]
+            isOneToOne: false
+            referencedRelation: "step_notes"
             referencedColumns: ["id"]
           },
           {

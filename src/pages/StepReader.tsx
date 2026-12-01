@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
-import { StepToggle } from '@/components/patterns/StepToggle'
 import { ReaderBar } from '@/components/reader/ReaderBar'
+import { StepAction } from '@/components/reader/StepAction'
 import { StepNotes } from '@/components/reader/StepNotes'
 import { StepPhoto } from '@/components/reader/StepPhoto'
 import { StepReaderView } from '@/components/reader/StepReaderView'
@@ -29,7 +29,7 @@ export default function StepReader() {
   const { slug, step: stepParam } = useParams()
   const navigate = useNavigate()
   const [experienced, setExperienced] = useExperiencedMode()
-  const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
+  const { pattern, steps, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
   const { completedIds, toggle, error: progressError } = useStepProgress(stepIds)
@@ -144,10 +144,6 @@ export default function StepReader() {
   const total = steps.length
   const completedCount = steps.filter((s) => completedIds.has(s.id)).length
   const percent = total > 0 ? (completedCount / total) * 100 : 0
-  const stage =
-    sections.length > 0 && step.section_id !== null
-      ? (sections.find((section) => section.id === step.section_id)?.title ?? null)
-      : null
   const here = stepPath(slug, step.step_number)
   const hasPhoto = Boolean(step.image_url)
   const completed = completedIds.has(step.id)
@@ -159,7 +155,7 @@ export default function StepReader() {
         <ReaderBar
           position={located.index + 1}
           total={total}
-          stageTitle={stage}
+          projectName={pattern.pattern_name}
           percent={percent}
           experienced={experienced}
           onExperiencedChange={setExperienced}
@@ -185,7 +181,7 @@ export default function StepReader() {
         ) : (
           <Link
             to={overview}
-            className="flex min-h-11 w-full shrink-0 items-center justify-center border-t border-brand-border/60 bg-white px-3 text-body-sm font-semibold text-chestnut-primary underline underline-offset-2"
+            className="mx-3 my-1 flex min-h-11 shrink-0 items-center justify-center rounded-lg border border-brand-border/60 bg-white px-3 text-body-sm font-semibold text-chestnut-primary underline underline-offset-2 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             Back to overview
           </Link>
@@ -207,7 +203,7 @@ export default function StepReader() {
           <button
             type="button"
             onClick={() => onViewerChange(true)}
-            className="flex min-h-11 w-full shrink-0 items-center gap-3 border-b border-brand-border/60 bg-white px-3 py-1 text-left text-body-sm text-chestnut-900 outline-none focus-visible:ring-2 focus-visible:ring-chestnut-primary focus-visible:ring-inset"
+            className="mx-3 my-1 flex min-h-11 shrink-0 items-center gap-3 rounded-lg border border-brand-border/60 bg-white px-1.5 py-1 text-left text-body-sm text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
           >
             <img
               src={step.image_url ?? undefined}
@@ -215,33 +211,36 @@ export default function StepReader() {
               className="h-8 w-11 rounded object-cover"
             />
             <span>
-              <span className="font-semibold">Step {step.step_number} photo</span> · Tap to enlarge
+              <span className="font-semibold">Photo</span> · Tap to enlarge
             </span>
           </button>
         ) : null
       }
       heading={
         <div>
-          <p className="text-body-sm font-semibold text-chestnut-primary">
+          <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-chestnut-label uppercase">
             Step {step.step_number}
-          </p>
-          <h1
-            ref={headingRef}
-            tabIndex={-1}
-            className="flex items-start gap-2 font-heading font-normal text-chestnut-900 outline-none text-[length:calc(var(--reader-text)*1.45)] leading-tight @3xl:text-[length:calc(var(--reader-text)*1.65)]"
-          >
             {completed && (
               <span
                 aria-hidden="true"
-                className="mt-[0.15em] flex size-[1em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
+                className="flex size-[1.25em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
               >
-                <Check className="size-[0.7em]" />
+                <Check className="size-[0.75em]" />
               </span>
             )}
-            <span>
-              {title}
-              {completed && <span className="sr-only"> (completed)</span>}
-            </span>
+          </p>
+          {/* Decorative saffron accent. */}
+          <span
+            aria-hidden="true"
+            className="mt-2 mb-3 block h-[3px] w-7 rounded-full bg-saffron-strong"
+          />
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-heading font-normal text-chestnut-900 outline-none text-[length:calc(var(--reader-text)*1.45)] leading-tight @3xl:text-[length:calc(var(--reader-text)*1.78)]"
+          >
+            {title}
+            {completed && <span className="sr-only"> (completed)</span>}
           </h1>
         </div>
       }
@@ -264,16 +263,7 @@ export default function StepReader() {
           />
         </>
       }
-      actions={
-        <div className="shrink-0 border-t border-brand-border/60 bg-white p-3">
-          <StepToggle
-            stepId={step.id}
-            completed={completed}
-            onToggle={toggle}
-            className="min-h-11 w-full text-body"
-          />
-        </div>
-      }
+      actions={<StepAction stepId={step.id} completed={completed} onToggle={toggle} />}
     />
   )
 }

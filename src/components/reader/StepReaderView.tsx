@@ -1,10 +1,10 @@
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
   type ReactNode,
-  type RefObject,
 } from 'react'
 
 interface StepReaderViewProps {
@@ -13,38 +13,44 @@ interface StepReaderViewProps {
   bar: ReactNode
   prev: ReactNode
   next: ReactNode
-  // The photo (or null). Sits inside the card on phones, fixed on the left in
-  // the split layout.
+  // The photo (or null). Stacked at the top of the step at every size.
   photo: ReactNode
-  // Pinned strip shown on phones once the photo has scrolled out of view.
+  // Pinned strip shown once the photo has scrolled out of view.
   thumbnail: ReactNode
   heading: ReactNode
   content: ReactNode
   actions: ReactNode
 }
 
-const SPLIT_MIN_WIDTH = 768
-// Body text size in pixels; headings, notes and the split layout scale from it.
+// Body text size in pixels; headings and notes scale from it.
 const READER_TEXT_PX = 18
 
-function useIsSplit(ref: RefObject<HTMLElement | null>): boolean {
-  const [split, setSplit] = useState(false)
+// True while there is more of the step below the visible part.
+function useMoreBelow(contentKey: string | number) {
+  const ref = useRef<HTMLElement>(null)
+  const [moreBelow, setMoreBelow] = useState(false)
+  const update = useCallback(() => {
+    const element = ref.current
+    if (!element) return
+    setMoreBelow(element.scrollTop + element.clientHeight < element.scrollHeight - 2)
+  }, [])
   useEffect(() => {
     const element = ref.current
-    if (!element || typeof ResizeObserver === 'undefined') return
-    const observer = new ResizeObserver(([entry]) => {
-      setSplit(entry.contentRect.width >= SPLIT_MIN_WIDTH)
-    })
+    if (!element) return
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(update)
     observer.observe(element)
+    for (const child of Array.from(element.children)) observer.observe(child)
     return () => observer.disconnect()
-  }, [ref])
-  return split
+  }, [contentKey, update])
+  return { ref, moreBelow, update }
 }
 
-// Layout only. Pinned: bar, previous snippet, actions (Mark complete), next snippet. Only the
-// middle scrolls, so a long step never pushes the controls off screen. From
-// about 768px wide the photo moves to a fixed left pane. The `@container` class
-// lets children size themselves from this element's width.
+// Layout only, one centred reading column (760px at most). Pinned: bar,
+// previous card, thumbnail strip, Mark complete, next card. Only the step card
+// between them scrolls, so a long step never pushes the controls off screen.
+// The `@container` class lets children size themselves from this width.
 export function StepReaderView({
   contentKey,
   bar,
@@ -56,47 +62,41 @@ export function StepReaderView({
   content,
   actions,
 }: StepReaderViewProps) {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const split = useIsSplit(rootRef)
-
-  const card = (
-    <main key={contentKey} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-      <article className="flex flex-col gap-4 rounded-2xl border-2 border-chestnut-primary bg-white p-4 shadow-md">
-        {!split && photo}
-        {heading}
-        {content}
-      </article>
-    </main>
-  )
+  const { ref, moreBelow, update } = useMoreBelow(contentKey)
 
   return (
     <div
-      ref={rootRef}
       className="@container flex h-svh flex-col bg-chestnut-tertiary"
       style={{ '--reader-text': `${READER_TEXT_PX}px` } as CSSProperties}
     >
       {bar}
-      {split ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[5fr_6fr]">
-          <div className="overflow-y-auto border-r border-brand-border/60 bg-white p-4">
+      <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col pt-1">
+        {prev}
+        {thumbnail}
+        <main className="relative min-h-0 flex-1 px-3 py-1">
+          <article
+            key={contentKey}
+            ref={ref}
+            onScroll={update}
+            // A scrolling area must be reachable by keyboard.
+            tabIndex={0}
+            aria-label="Step instructions"
+            className="flex h-full flex-col gap-4 overflow-y-auto rounded-2xl bg-white p-4 shadow-md outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+          >
             {photo}
-          </div>
-          <div className="flex min-h-0 flex-col">
-            {prev}
-            {card}
-            {actions}
-            {next}
-          </div>
-        </div>
-      ) : (
-        <>
-          {prev}
-          {thumbnail}
-          {card}
-          {actions}
-          {next}
-        </>
-      )}
+            {heading}
+            {content}
+          </article>
+          {moreBelow && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-3 bottom-1 h-10 rounded-b-2xl bg-gradient-to-t from-white to-transparent"
+            />
+          )}
+        </main>
+        {actions}
+        {next}
+      </div>
     </div>
   )
 }

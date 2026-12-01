@@ -13,9 +13,10 @@ interface StepPhotoProps {
   onOpenChange: (open: boolean) => void
 }
 
-// The step photo with a full-screen viewer. A missing or broken photo renders
-// nothing at all (no placeholder block). The parent passes `key={step.id}` so
-// a failed load does not carry over to the next step.
+// The step photo with a full-screen viewer. The whole photo is the enlarge
+// button; the small icon in the corner is only a cue. A missing or broken photo
+// renders nothing at all (no placeholder block). The parent passes
+// `key={step.id}` so a failed load does not carry over to the next step.
 export function StepPhoto({
   src,
   alt,
@@ -25,7 +26,7 @@ export function StepPhoto({
   onOpenChange,
 }: StepPhotoProps) {
   const [failed, setFailed] = useState(false)
-  const frameRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLElement | null>(null)
   const show = Boolean(src) && !failed
@@ -58,24 +59,29 @@ export function StepPhoto({
 
   return (
     <>
-      <div ref={frameRef} className="relative">
+      <button
+        ref={frameRef}
+        type="button"
+        aria-label="Enlarge photo"
+        onClick={() => onOpenChange(true)}
+        className="relative block w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+      >
         <img
           src={src ?? undefined}
           alt={alt}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="aspect-[4/3] w-full rounded-lg object-cover"
+          // 16:9 on phones. From 768px up the photo is capped so at least four
+          // lines of the step stay visible beneath it.
+          className="aspect-video w-full object-cover @3xl:aspect-auto @3xl:h-auto @3xl:max-h-[max(120px,calc(100svh-544px))]"
         />
-        <Button
-          type="button"
-          variant="default"
-          onClick={() => onOpenChange(true)}
-          className="absolute right-2 bottom-2 min-h-11 gap-1 px-3"
+        <span
+          aria-hidden="true"
+          className="absolute right-2 bottom-2 flex size-7 items-center justify-center rounded-full bg-white text-chestnut-900 shadow"
         >
-          <ZoomIn className="size-4" aria-hidden="true" />
-          Enlarge photo
-        </Button>
-      </div>
+          <ZoomIn className="size-[15px]" />
+        </span>
+      </button>
 
       <dialog
         ref={dialogRef}

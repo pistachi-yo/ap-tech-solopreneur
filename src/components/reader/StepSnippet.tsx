@@ -11,7 +11,23 @@ interface StepSnippetProps {
   onSelect: () => void
 }
 
-// One pinned line showing the neighbouring step. Tapping it moves there.
+const CARD =
+  'group mx-3 my-1 flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-brand-border/60 bg-white px-1.5 text-left text-body-sm text-chestnut-900 outline-none'
+
+// The round arrow on the outer edge. Pressed: solid chestnut with a white arrow.
+function Arrow({ direction }: { direction: 'prev' | 'next' }) {
+  const Icon = direction === 'prev' ? ChevronLeft : ChevronRight
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-chestnut-primary text-chestnut-primary group-active:bg-chestnut-primary group-active:text-white"
+    >
+      <Icon className="size-4" />
+    </span>
+  )
+}
+
+// One pinned 44px line showing the neighbouring step. Tapping it moves there.
 export function StepSnippet({ direction, step, completed, onSelect }: StepSnippetProps) {
   const isPrev = direction === 'prev'
 
@@ -22,42 +38,45 @@ export function StepSnippet({ direction, step, completed, onSelect }: StepSnippe
         type="button"
         disabled
         aria-label="Back, this is the first step"
-        className="flex min-h-11 w-full shrink-0 items-center gap-2 border-b border-brand-border/60 bg-white px-3 text-left text-body-sm text-mushroom-primary opacity-70"
+        className={cn(CARD, 'text-mushroom-primary opacity-70')}
       >
-        <ChevronLeft className="size-4" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-current"
+        >
+          <ChevronLeft className="size-4" />
+        </span>
         First step
       </button>
     )
   }
 
   const title = step.title ?? `Step ${step.step_number}`
+  const arrow = <Arrow direction={direction} />
   return (
     <button
       type="button"
       onClick={onSelect}
-      aria-label={`${isPrev ? 'Back to' : 'Next:'} step ${step.step_number}, ${title}`}
+      aria-label={`${isPrev ? 'Back to' : 'Next:'} step ${step.step_number}, ${title}${completed ? ', completed' : ''}`}
       className={cn(
-        'flex min-h-11 w-full shrink-0 items-center gap-2 bg-white px-3 text-left text-body-sm text-chestnut-900 outline-none hover:bg-chestnut-tertiary focus-visible:ring-2 focus-visible:ring-chestnut-primary focus-visible:ring-inset',
-        isPrev ? 'border-b border-brand-border/60' : 'border-t border-brand-border/60',
+        CARD,
+        'hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:bg-white',
       )}
     >
-      {isPrev ? (
-        completed ? (
-          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white">
-            <Check className="size-3" aria-hidden="true" />
+      {isPrev && arrow}
+      <span className="flex min-w-0 flex-1 items-center gap-1.5 px-1">
+        <span className="shrink-0 font-semibold">Step {step.step_number}</span>
+        {completed && (
+          <span
+            aria-hidden="true"
+            className="flex size-[1.25em] shrink-0 items-center justify-center rounded-full bg-[#566a3a] text-white"
+          >
+            <Check className="size-[0.75em]" />
           </span>
-        ) : (
-          <ChevronLeft className="size-4 shrink-0 text-chestnut-primary" aria-hidden="true" />
-        )
-      ) : (
-        <span className="shrink-0 font-semibold text-chestnut-primary">Next</span>
-      )}
-      <span className="min-w-0 flex-1 truncate">
-        <span className="font-semibold">Step {step.step_number}</span> {title}
+        )}
+        <span className="min-w-0 truncate">{title}</span>
       </span>
-      {!isPrev && (
-        <ChevronRight className="size-4 shrink-0 text-chestnut-primary" aria-hidden="true" />
-      )}
+      {!isPrev && arrow}
     </button>
   )
 }

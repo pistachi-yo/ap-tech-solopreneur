@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ReaderBar } from '@/components/reader/ReaderBar'
 
-function setup(stageTitle: string | null, onExperiencedChange = vi.fn()) {
+function setup(onExperiencedChange = vi.fn()) {
   render(
     <MemoryRouter>
       <ReaderBar
         position={15}
         total={22}
-        stageTitle={stageTitle}
+        projectName="Cat Kicker Toy"
         percent={68}
         experienced={false}
         onExperiencedChange={onExperiencedChange}
@@ -21,28 +21,71 @@ function setup(stageTitle: string | null, onExperiencedChange = vi.fn()) {
   return onExperiencedChange
 }
 
-describe('ReaderBar', () => {
-  it('shows the step position and stage', () => {
-    setup('Sew the toy')
-    expect(screen.getByText('Step 15 of 22 · Sew the toy')).toBeInTheDocument()
+function stubWide(wide: boolean) {
+  vi.stubGlobal(
+    'matchMedia',
+    (query: string) => ({
+      matches: wide,
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }),
+  )
+}
+
+afterEach(() => vi.unstubAllGlobals())
+
+describe('ReaderBar on a phone', () => {
+  it('shows the way back, the project name and a "15 of 22" button, with the rest folded', () => {
+    setup()
+    expect(screen.getByRole('link', { name: 'Back to project overview' })).toBeInTheDocument()
+    expect(screen.getByText('Cat Kicker Toy')).toBeInTheDocument()
+    const button = screen.getByRole('button', { name: '15 of 22' })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument()
   })
 
-  it('omits the stage when the project has none', () => {
-    setup(null)
-    expect(screen.getByText('Step 15 of 22')).toBeInTheDocument()
-  })
-
-  it('exposes progress to assistive tech', () => {
-    setup(null)
+  it('opens a panel with progress above the toggle, and closes it again', async () => {
+    setup()
+    const button = screen.getByRole('button', { name: '15 of 22' })
+    await userEvent.click(button)
+    expect(button).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('progressbar', { name: 'Steps completed' })).toHaveAttribute(
       'aria-valuenow',
       '68',
     )
+    expect(screen.getByText('68% complete')).toBeInTheDocument()
+    await userEvent.click(button)
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
   })
 
-  it('has the beginner/experienced toggle right in the bar', async () => {
-    const onChange = setup(null)
+  it('closes the panel with Escape and returns focus to the button', async () => {
+    setup()
+    const button = screen.getByRole('button', { name: '15 of 22' })
+    await userEvent.click(button)
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
+    expect(button).toHaveFocus()
+  })
+
+  it('changes mode from the panel', async () => {
+    const onChange = setup()
+    await userEvent.click(screen.getByRole('button', { name: '15 of 22' }))
     await userEvent.click(screen.getByRole('radio', { name: 'Experienced' }))
     expect(onChange).toHaveBeenCalledWith(true)
+  })
+})
+
+describe('ReaderBar from 768px up', () => {
+  it('is always open on one row, with no button to fold it', () => {
+    stubWide(true)
+    setup()
+    expect(screen.getByText('Cat Kicker Toy')).toBeInTheDocument()
+    expect(screen.getByText('15 of 22')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '15 of 22' })).not.toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Steps completed' })).toBeInTheDocument()
+    expect(screen.getByText('68%')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Beginner' })).toBeChecked()
   })
 })

@@ -77,9 +77,10 @@ describe('StepReader', () => {
     )
   })
 
-  it('works for a project with no stages and omits the stage name', async () => {
+  it('shows the project name and the position in the header', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
-    expect(await screen.findByText('Step 2 of 3')).toBeInTheDocument()
+    expect(await screen.findByText('Cat Kicker Toy')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '2 of 3' })).toBeInTheDocument()
   })
 
   it('keeps the reader on the step when Mark complete is tapped', async () => {
@@ -95,7 +96,7 @@ describe('StepReader', () => {
     expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/16')
   })
 
-  it('shows a check beside the title once the step is complete', async () => {
+  it('puts the check on the Step label and says completed in the title once the step is complete', async () => {
     progress.completed = [150]
     renderAt('/projects/cat-kicker-toy/instructions/15')
     const heading = await screen.findByRole('heading', { level: 1 })
@@ -107,6 +108,28 @@ describe('StepReader', () => {
     const heading = await screen.findByRole('heading', { level: 1 })
     expect(heading).toHaveTextContent('Title 15')
     expect(heading).not.toHaveTextContent('completed')
+  })
+
+  it('shows a static Completed status and an Undo button once complete', async () => {
+    progress.completed = [150]
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    expect(await screen.findByRole('status')).toHaveTextContent('Completed')
+    expect(screen.queryByRole('button', { name: 'Mark complete' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Completed' })).not.toBeInTheDocument()
+  })
+
+  it('Undo marks the step incomplete and stays on the step', async () => {
+    progress.completed = [150]
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+    expect(toggle).toHaveBeenCalledWith(150)
+    expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/15')
+  })
+
+  it('does not show the progress or the stage message in the header', async () => {
+    renderAt('/projects/cat-kicker-toy/instructions/15')
+    await screen.findByText('Cat Kicker Toy')
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
   })
 
   it('puts Mark complete above the next step snippet', async () => {

@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, CircleHelp, Lightbulb, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import type { StepLink } from '@/hooks/usePatternSteps'
@@ -7,23 +7,19 @@ import type { StepNote } from '@/types/database'
 
 interface StepNotesProps {
   notes: StepNote[]
+  // Reference pages. Each shows inside the note it belongs to (noteId); a link
+  // with no note shows inside the first note.
   links: StepLink[]
   experienced: boolean
-  // Where "Learn more" pages send the reader back to (the reader URL).
+  // Where reference pages send the reader back to (the reader URL).
   returnTo: string
 }
 
-const KINDS: Record<
-  StepNote['kind'],
-  { label: string; bar: string; text: string }
-> = {
-  why: { label: 'Why', bar: 'border-l-mushroom-primary', text: 'text-mushroom-primary' },
-  tip: { label: 'Tip', bar: 'border-l-[#566a3a]', text: 'text-[#566a3a]' },
-  watch_out: {
-    label: 'Watch out',
-    bar: 'border-l-chestnut-primary',
-    text: 'text-chestnut-primary',
-  },
+// One colour for all three; the icon says which is which.
+const KINDS: Record<StepNote['kind'], { label: string; Icon: LucideIcon }> = {
+  why: { label: 'Why', Icon: CircleHelp },
+  tip: { label: 'Tip', Icon: Lightbulb },
+  watch_out: { label: 'Watch out', Icon: TriangleAlert },
 }
 
 // The collapsible extras under a step's instruction. Everything starts open.
@@ -33,9 +29,16 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
   const baseId = useId()
   const [collapsed, setCollapsed] = useState<Set<number>>(new Set())
 
-  if (experienced || (notes.length === 0 && links.length === 0)) return null
+  if (experienced || notes.length === 0) return null
 
   const allOpen = collapsed.size === 0
+  const noteIds = new Set(notes.map((note) => note.id))
+  const linksFor = (note: StepNote, index: number) =>
+    links.filter(
+      (link) =>
+        link.noteId === note.id ||
+        (index === 0 && (link.noteId === null || !noteIds.has(link.noteId))),
+    )
 
   function toggleOne(id: number) {
     setCollapsed((current) => {
@@ -51,28 +54,28 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-1.5">
       {notes.length > 1 && (
+        // Grouped with the boxes: 8px above the first one. The ::after keeps the
+        // tap target at 44px.
         <button
           type="button"
           onClick={toggleAll}
-          className="min-h-11 self-start rounded-lg px-2 text-body-sm font-medium text-chestnut-primary underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-chestnut-primary"
+          className="relative mb-0.5 self-start rounded px-1 text-body-sm font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-y-3 after:-inset-x-1 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
         >
           {allOpen ? 'Collapse all' : 'Show all'}
         </button>
       )}
 
-      {notes.map((note) => {
-        const kind = KINDS[note.kind]
+      {notes.map((note, index) => {
+        const { label, Icon } = KINDS[note.kind]
         const open = !collapsed.has(note.id)
         const bodyId = `${baseId}-note-${note.id}`
+        const noteLinks = linksFor(note, index)
         return (
           <section
             key={note.id}
-            className={cn(
-              'rounded-lg border border-l-4 border-brand-border bg-white',
-              kind.bar,
-            )}
+            className="rounded-lg border border-brand-border bg-white"
           >
             <h2 className="m-0">
               <button
@@ -80,12 +83,12 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 aria-expanded={open}
                 aria-controls={bodyId}
                 onClick={() => toggleOne(note.id)}
-                className={cn(
-                  'flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-xs font-semibold tracking-wider uppercase outline-none focus-visible:ring-2 focus-visible:ring-chestnut-primary',
-                  kind.text,
-                )}
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-xs font-semibold tracking-wider text-chestnut-label uppercase outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
               >
-                {kind.label}
+                <span className="inline-flex items-center gap-2">
+                  <Icon className="size-4 shrink-0" aria-hidden="true" />
+                  {label}
+                </span>
                 <ChevronDown
                   className={cn(
                     'size-4 shrink-0 motion-safe:transition-transform',
@@ -95,39 +98,32 @@ export function StepNotes({ notes, links, experienced, returnTo }: StepNotesProp
                 />
               </button>
             </h2>
-            <p
-              id={bodyId}
-              hidden={!open}
-              className="px-3 pb-3 text-chestnut-900"
-              style={{ fontSize: 'calc(var(--reader-text, 18px) * 0.85)', lineHeight: 1.5 }}
-            >
-              {note.body}
-            </p>
+            <div id={bodyId} hidden={!open} className="px-3 pb-3 text-chestnut-900">
+              <p
+                style={{ fontSize: 'calc(var(--reader-text, 18px) * 0.85)', lineHeight: 1.5 }}
+              >
+                {note.body}
+              </p>
+              {noteLinks.length > 0 && (
+                <ul className="mt-1 flex flex-col">
+                  {noteLinks.map((link) => (
+                    <li key={link.slug}>
+                      <Link
+                        to={`/resources/${link.slug}`}
+                        state={{ from: returnTo }}
+                        // The ::after makes the tap target 44px tall.
+                        className="relative inline-block text-body-sm font-medium text-chestnut-primary underline underline-offset-2 outline-none after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
+                      >
+                        {link.label ?? link.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </section>
         )
       })}
-
-      {links.length > 0 && (
-        <section aria-label="Learn more">
-          <h2 className="mb-2 text-body-sm font-medium text-chestnut-900">Learn more</h2>
-          <ul className="flex flex-col gap-3">
-            {links.map((link) => (
-              <li key={link.slug}>
-                <Link
-                  to={`/resources/${link.slug}`}
-                  state={{ from: returnTo }}
-                  className="text-body-sm font-medium text-chestnut-primary underline underline-offset-2"
-                >
-                  {link.label ?? link.title}
-                </Link>
-                {link.summary && (
-                  <p className="text-body-sm text-mushroom-primary">{link.summary}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   )
 }
