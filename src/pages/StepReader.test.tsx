@@ -86,6 +86,9 @@ describe('StepReader', () => {
   it('jumps to a step chosen from the menu, and closes the menu', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
     await userEvent.click(await screen.findByRole('button', { name: 'Open menu' }))
+    // TEMP diagnostic: shows whether the menu is open and what it holds.
+    const menu = screen.getByRole('dialog', { name: 'Menu' })
+    console.log('MENU HTML:', menu.innerHTML)
     expect(screen.getByRole('link', { name: /Title 15/ })).toHaveAttribute('aria-current', 'step')
     await userEvent.click(screen.getByRole('link', { name: /Title 16/ }))
     expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/16')
