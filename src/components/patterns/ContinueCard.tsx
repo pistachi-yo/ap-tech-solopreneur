@@ -100,8 +100,10 @@ export function ContinueCard({
       aria-label="Continue"
       className={
         mode === 'again'
-          ? '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center'
-          : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 ${signedIn ? 'pb-6' : 'pb-2'}`
+          ? // Full width on phones; from 640px it sits inside the column, with the
+          // same edges as the photo and progress bar above it.
+          '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center sm:mx-0 sm:rounded-xl sm:border-2'
+          : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 sm:mx-0 sm:rounded-xl sm:border ${signedIn ? 'pb-6' : 'pb-2'}`
       }
     >
       {mode === 'again' ? (
