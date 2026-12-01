@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { ContinueCard } from '@/components/patterns/ContinueCard'
@@ -6,7 +7,7 @@ import type { PatternStep } from '@/types/database'
 
 const step = { id: 160, step_number: 16, title: 'Turn right side out' } as PatternStep
 
-function setup(props: Partial<React.ComponentProps<typeof ContinueCard>> = {}) {
+function setup(props: Partial<ComponentProps<typeof ContinueCard>> = {}) {
   return render(
     <MemoryRouter>
       <ContinueCard slug="cat-kicker-toy" step={step} mode="continue" {...props} />

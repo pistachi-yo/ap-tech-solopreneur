@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { ProjectHero } from '@/components/patterns/ProjectHero'
@@ -13,7 +14,7 @@ const pattern = {
 } as Pattern
 
 function setup(
-  props: Partial<React.ComponentProps<typeof ProjectHero>> = {},
+  props: Partial<ComponentProps<typeof ProjectHero>> = {},
   onChange = vi.fn(),
 ) {
   render(
