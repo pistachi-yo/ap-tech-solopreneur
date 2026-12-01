@@ -32,7 +32,7 @@ export default function StepReader() {
   const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
-  const { completedIds, toggle, error: progressError } = useStepProgress(stepIds)
+  const { completedIds, toggle, advances, error: progressError } = useStepProgress(stepIds)
 
   useWakeLock()
 
@@ -156,6 +156,7 @@ export default function StepReader() {
           slug={slug}
           projectName={pattern.pattern_name}
           percent={percent}
+          progressPulse={advances}
           experienced={experienced}
           onExperiencedChange={setExperienced}
           overviewHref={overview}
