@@ -106,7 +106,11 @@ export function ContinueCard({
     >
       {mode === 'again' ? (
         <>
-          <h2 className={heading}>Congratulations, you finished this project.</h2>
+          <h2
+            className={`${heading} text-[26px] leading-8 break-words sm:text-[30px] sm:leading-[38px]`}
+          >
+            Congratulations, you finished this project.
+          </h2>
           {onRestart && <StartOver onRestart={handleRestart} />}
         </>
       ) : (
