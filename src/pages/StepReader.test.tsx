@@ -171,12 +171,15 @@ describe('StepReader', () => {
   })
 
   it('labels the neighbouring steps with the word Step', async () => {
+    // The previous-step card only appears once a step is complete.
+    progress.completed = [140]
     renderAt('/projects/cat-kicker-toy/instructions/15')
     expect(await screen.findByText('Step 14')).toBeInTheDocument()
     expect(screen.getByText('Step 16')).toBeInTheDocument()
   })
 
   it('disables Back on the first step', async () => {
+    progress.completed = [140]
     renderAt('/projects/cat-kicker-toy/instructions/14')
     expect(await screen.findByRole('button', { name: /first step/ })).toBeDisabled()
   })
