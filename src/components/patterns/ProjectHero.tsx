@@ -37,7 +37,7 @@ export function ProjectHero({
       >
         <Link
           to="/projects"
-          className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-control text-body font-semibold text-white outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white md:col-start-1"
+          className="link-light inline-flex min-h-11 items-center gap-2 justify-self-start text-body font-semibold md:col-start-1"
         >
           <ArrowLeft className="size-5" aria-hidden="true" />
           Back to projects

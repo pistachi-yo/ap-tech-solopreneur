@@ -23,9 +23,6 @@ const COPY: Record<ContinueMode, { label: string; action: string }> = {
   again: { label: 'All steps done', action: 'Start again' },
 }
 
-const FOCUS =
-  'outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900'
-
 // A text link under the main button. Clearing progress cannot be undone, so it
 // asks first, in place, and puts focus back where it was if you cancel.
 function Restart({ onRestart }: { onRestart: () => Promise<boolean> }) {
@@ -52,14 +49,16 @@ function Restart({ onRestart }: { onRestart: () => Promise<boolean> }) {
 
   if (!confirming) {
     return (
-      <button
-        type="button"
-        autoFocus={returned}
-        onClick={() => setConfirming(true)}
-        className={`mt-3 flex min-h-11 w-full items-center justify-center rounded-control text-body underline underline-offset-2 hover:no-underline ${FOCUS}`}
-      >
-        Restart project
-      </button>
+      <div className="mt-3 flex justify-center">
+        <button
+          type="button"
+          autoFocus={returned}
+          onClick={() => setConfirming(true)}
+          className="link inline-flex min-h-11 items-center text-body"
+        >
+          Restart project
+        </button>
+      </div>
     )
   }
 
@@ -87,7 +86,7 @@ function Restart({ onRestart }: { onRestart: () => Promise<boolean> }) {
           autoFocus
           disabled={busy}
           onClick={cancel}
-          className={`min-h-11 rounded-control px-2 text-body underline underline-offset-2 hover:no-underline ${FOCUS}`}
+          className="link inline-flex min-h-11 items-center text-body"
         >
           Cancel
         </button>

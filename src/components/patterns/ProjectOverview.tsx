@@ -99,7 +99,7 @@ export function ProjectOverview({
                     <Link
                       to={`/resources/${category.guideSlug}`}
                       state={{ from: location.pathname }}
-                      className={`rounded-control text-body font-semibold text-chestnut-primary underline underline-offset-2 ${FOCUS}`}
+                      className="link text-body font-semibold"
                     >
                       Learn more
                     </Link>

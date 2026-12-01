@@ -28,10 +28,10 @@ export default function Resource() {
       <main className="mx-auto max-w-3xl px-3 py-8 sm:px-6">
         <Link
           to={back}
-          className="mb-6 inline-flex items-center gap-2 text-body-sm font-medium text-chestnut-900 hover:underline"
+          className="link mb-6 inline-flex min-h-11 items-center gap-2 text-body font-semibold"
         >
-          <ArrowLeft className="size-4" />
-          {back === '/projects' ? 'All projects' : 'Back to the project'}
+          <ArrowLeft className="size-5" aria-hidden="true" />
+          {back === '/projects' ? 'Back to projects' : 'Back to the project'}
         </Link>
 
         {loading && (

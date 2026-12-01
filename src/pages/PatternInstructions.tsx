@@ -93,9 +93,9 @@ function Overview({ slug }: { slug: string | null }) {
         <main className="mx-auto max-w-4xl px-3 pt-8 pb-6 sm:px-6">
           <Link
             to="/projects"
-            className="mb-6 inline-flex items-center gap-2 text-body-sm font-medium text-chestnut-900 hover:underline"
+            className="link mb-6 inline-flex min-h-11 items-center gap-2 text-body font-semibold"
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-5" aria-hidden="true" />
             Back to projects
           </Link>
 

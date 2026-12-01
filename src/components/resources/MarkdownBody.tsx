@@ -39,7 +39,7 @@ export function MarkdownBody({ markdown }: MarkdownBodyProps) {
         <Link
           to={href}
           state={location.state}
-          className="font-medium text-chestnut-primary underline underline-offset-2"
+          className="link"
         >
           {children}
         </Link>
@@ -48,7 +48,7 @@ export function MarkdownBody({ markdown }: MarkdownBodyProps) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="font-medium text-chestnut-primary underline underline-offset-2"
+          className="link"
         >
           {children}
         </a>
