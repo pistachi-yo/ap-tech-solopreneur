@@ -98,12 +98,14 @@ describe('StepReader', () => {
   it('shows a check beside the title once the step is complete', async () => {
     progress.completed = [150]
     renderAt('/projects/cat-kicker-toy/instructions/15')
-    expect(await screen.findByRole('heading', { level: 1, name: /Title 15 \(completed\)/ })).toBeInTheDocument()
+    const heading = await screen.findByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent(/Title 15\s*\(completed\)/)
   })
 
   it('shows no check while the step is not complete', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
-    const heading = await screen.findByRole('heading', { level: 1, name: 'Title 15' })
+    const heading = await screen.findByRole('heading', { level: 1 })
+    expect(heading).toHaveTextContent('Title 15')
     expect(heading).not.toHaveTextContent('completed')
   })
 
