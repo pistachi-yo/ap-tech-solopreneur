@@ -39,7 +39,6 @@ function setup({ experienced = false, items = checklist, skillList = skills } = 
   return render(
     <MemoryRouter>
       <ProjectOverview
-        slug="cat-kicker-toy"
         checklist={items}
         skills={skillList}
         checkedIds={new Set([1])}
@@ -145,16 +144,13 @@ describe('ProjectOverview', () => {
     expect(screen.queryByText(/Recommended/)).not.toBeInTheDocument()
   })
 
-  it('keeps the tip from the step behind a Tips link for beginners, with links to its resource and step', async () => {
+  it('keeps the tip from the step behind a Tips link for beginners, with a link to its resource', async () => {
     setup({ items: withTips })
     expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Tips' }))
     expect(screen.getByText(/eight hours/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Needles' })).toHaveAttribute('href', '/resources/needles')
-    expect(screen.getByRole('link', { name: 'Step 14' })).toHaveAttribute(
-      'href',
-      '/projects/cat-kicker-toy/instructions/14',
-    )
+    expect(screen.queryByRole('link', { name: /^Step \d+$/ })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Hide tips' }))
     expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
   })

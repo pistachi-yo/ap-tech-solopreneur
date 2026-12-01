@@ -2,7 +2,6 @@ import { Check } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/lib/auth'
-import { stepPath } from '@/lib/stepNav'
 import { cn } from '@/lib/utils'
 import type { ChecklistEntry } from '@/hooks/usePatternSteps'
 
@@ -10,8 +9,6 @@ interface ChecklistItemRowProps {
   item: ChecklistEntry
   checked: boolean
   onToggle: (itemId: number) => Promise<void>
-  // The project, for the link to the step the tip comes from.
-  slug: string
   // Beginner readers get a "Tips" link when the item has a tip.
   showTips?: boolean
 }
@@ -24,7 +21,6 @@ export function ChecklistItemRow({
   item,
   checked,
   onToggle,
-  slug,
   showTips = false,
 }: ChecklistItemRowProps) {
   const { user } = useAuth()
@@ -114,9 +110,6 @@ export function ChecklistItemRow({
                     {link.title}
                   </Link>
                 ))}
-                <Link to={stepPath(slug, tip!.stepNumber)} className="link">
-                  Step {tip!.stepNumber}
-                </Link>
               </p>
             </div>
           )}

@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/auth'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
 interface ProjectOverviewProps {
-  slug: string
   checklist: ChecklistEntry[]
   skills: SkillEntry[]
   checkedIds: Set<number>
@@ -63,7 +62,6 @@ const chip =
   'inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1 text-body text-chestnut-900'
 
 export function ProjectOverview({
-  slug,
   checklist,
   skills,
   checkedIds,
@@ -108,7 +106,6 @@ export function ProjectOverview({
                         item={item}
                         checked={checkedIds.has(item.id)}
                         onToggle={onToggleItem}
-                        slug={slug}
                         showTips={!experienced}
                       />
                     ))}
