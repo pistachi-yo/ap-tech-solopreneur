@@ -2,6 +2,7 @@
 // The border runs the full width of the screen; the content stays within 1440px (max-w-page).
 // Assets are expected in /public/landing/.
 
+import { CircleUserRound } from 'lucide-react'
 import { Link } from 'react-router'
 import { useAuth } from '@/lib/auth'
 
@@ -41,13 +42,13 @@ export function Header() {
             </Link>
           )}
 
-          {/* Figma: "Icon Button - Nova" */}
+          {/* The profile icon has no page behind it yet. */}
           <button
             type="button"
-            aria-label="Open menu"
-            className="flex min-h-9 min-w-9 items-center justify-center rounded-lg p-2.5 hover:bg-white/60"
+            aria-label="Profile"
+            className="flex size-11 items-center justify-center rounded-lg hover:bg-white/60"
           >
-            <img src="/landing/menu-icon.svg" alt="" className="size-4" />
+            <CircleUserRound className="size-6" aria-hidden="true" />
           </button>
         </nav>
       </div>

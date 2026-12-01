@@ -34,33 +34,27 @@ export function ChecklistItemRow({
         role="checkbox"
         aria-checked={checked}
         onClick={handleClick}
-        className="flex w-full items-start gap-3 rounded-lg py-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-chestnut-primary"
+        className="flex min-h-11 w-full items-start gap-3 rounded-control py-2.5 text-left outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
       >
         <span
           aria-hidden="true"
           className={cn(
-            'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border border-chestnut-primary',
+            'flex size-6 shrink-0 items-center justify-center rounded-control border border-chestnut-primary',
             checked ? 'bg-chestnut-primary text-white' : 'bg-white',
           )}
         >
-          {checked && <Check className="size-3.5" />}
+          {checked && <Check className="size-4" />}
         </span>
-        <span className="min-w-0">
-          <span
-            className={cn(
-              'block text-body-sm text-chestnut-900',
-              checked && 'line-through opacity-70',
-            )}
-          >
-            {item.name}
-            {item.optional && (
-              <span className="ml-2 text-mushroom-primary">(optional)</span>
-            )}
-          </span>
+        <span className="min-w-0 text-body">
+          {item.name}
+          {item.optional && (
+            <>
+              {' '}
+              <span className="text-chestnut-label">(optional)</span>
+            </>
+          )}
           {item.note && (
-            <span className="block text-body-sm text-mushroom-primary">
-              {item.note}
-            </span>
+            <span className="mt-0.5 block text-chestnut-label">{item.note}</span>
           )}
         </span>
       </button>

@@ -2,6 +2,7 @@ import { ArrowLeft, List, Menu, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ModeToggle } from '@/components/patterns/ModeToggle'
+import { Progress } from '@/components/reader/Progress'
 import { StepsList } from '@/components/reader/StepsList'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { cn } from '@/lib/utils'
@@ -24,37 +25,6 @@ interface ReaderBarProps {
 // popover. Below it the header is a hamburger menu that holds progress, the
 // steps list and the mode toggle.
 const WIDE_QUERY = '(min-width: 768px)'
-
-function Progress({ percent, label }: { percent: number; label: 'compact' | 'full' }) {
-  const rounded = Math.round(percent)
-  return (
-    <div
-      className={cn(
-        'flex items-center gap-3',
-        // Compact stretches along the header row; full is its own row in the menu.
-        label === 'compact' ? 'min-w-20 flex-1' : 'shrink-0',
-      )}
-    >
-      <div
-        role="progressbar"
-        aria-label="Steps completed"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={rounded}
-        className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-white/30"
-      >
-        <div
-          // Decorative accent; the number beside it carries the meaning.
-          className="h-full bg-saffron-primary motion-safe:transition-[width]"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-      <p className="shrink-0 text-body font-semibold">
-        {rounded}%{label === 'full' ? ' complete' : ''}
-      </p>
-    </div>
-  )
-}
 
 // Pinned at the top of the reader: the way back, the project name and where
 // you are. White on chestnut-primary is well above AAA for all text sizes.

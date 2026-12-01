@@ -1,25 +1,12 @@
-import { Check, ChevronDown } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronDown, ChevronRight } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ChecklistItemRow } from '@/components/patterns/ChecklistItem'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
-import { stepPath } from '@/lib/stepNav'
-import { cn } from '@/lib/utils'
-import type { PatternSection } from '@/types/database'
-
-export interface SectionProgress {
-  done: number
-  total: number
-}
 
 interface ProjectOverviewProps {
-  slug: string
-  // First step number of each stage, used for the stage links.
-  sectionFirstStep: Map<number, number>
   checklist: ChecklistEntry[]
   skills: SkillEntry[]
-  sections: PatternSection[]
-  sectionProgress: Map<number, SectionProgress>
   checkedIds: Set<number>
   onToggleItem: (itemId: number) => Promise<void>
   experienced: boolean
@@ -31,20 +18,58 @@ const CATEGORIES = [
   { kind: 'material', title: 'Materials', guideSlug: 'materials-guide' },
 ] as const
 
+const FOCUS =
+  'outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900'
+
+interface DisclosureProps {
+  title: string
+  hint: string | null
+  // Controlled when `open` is given; otherwise the browser keeps the state.
+  open?: boolean
+  onToggle?: (open: boolean) => void
+  children: ReactNode
+}
+
+// A card that opens and closes with its whole header. It is a native
+// <details>, so the open state and keyboard use come from the browser.
+function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) {
+  return (
+    <details
+      open={open}
+      onToggle={onToggle ? (event) => onToggle(event.currentTarget.open) : undefined}
+      className="group rounded-card bg-white shadow-md"
+    >
+      <summary
+        className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-card p-5 md:p-7 [&::-webkit-details-marker]:hidden ${FOCUS}`}
+      >
+        <div>
+          <h2 className="font-heading text-step font-normal">{title}</h2>
+          {hint && <p className="mt-1 text-body text-chestnut-label">{hint}</p>}
+        </div>
+        <ChevronDown
+          className="size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </summary>
+      <div className="border-t border-brand-border/60 p-5 md:p-7">{children}</div>
+    </details>
+  )
+}
+
+const chip =
+  'inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-chestnut-tertiary px-4 py-2.5 text-body text-chestnut-900'
+
 export function ProjectOverview({
-  slug,
-  sectionFirstStep,
   checklist,
   skills,
-  sections,
-  sectionProgress,
   checkedIds,
   onToggleItem,
   experienced,
 }: ProjectOverviewProps) {
   const location = useLocation()
-  // Open on larger screens, collapsed on phones so the steps come first.
-  const [open, setOpen] = useState(
+  // What you'll need opens on larger screens and stays closed on phones, so
+  // the way into the steps comes first. Skills start closed everywhere.
+  const [needsOpen, setNeedsOpen] = useState(
     () =>
       typeof window === 'undefined' ||
       typeof window.matchMedia !== 'function' ||
@@ -53,150 +78,77 @@ export function ProjectOverview({
 
   const checkedCount = checklist.filter((item) => checkedIds.has(item.id)).length
   const showSkills = !experienced && skills.length > 0
-  const hasChecklist = checklist.length > 0 || showSkills
-
-  if (!hasChecklist && sections.length === 0) return null
 
   return (
-    <div className="flex flex-col gap-4">
-      {sections.length > 0 && (
-        <nav
-          aria-label="Go to a stage"
-          className="rounded-lg border border-brand-border bg-white p-4 sm:p-5"
+    <>
+      {checklist.length > 0 && (
+        <Disclosure
+          title="What you’ll need"
+          hint={`${checkedCount} of ${checklist.length} ready`}
+          open={needsOpen}
+          onToggle={setNeedsOpen}
         >
-          <h2 className="mb-3 text-body font-medium text-chestnut-900">
-            Stages
-          </h2>
-          <ol className="grid gap-2 sm:grid-cols-2">
-            {sections.map((section) => {
-              const progress = sectionProgress.get(section.id) ?? {
-                done: 0,
-                total: 0,
-              }
-              const complete = progress.total > 0 && progress.done === progress.total
-              const firstStep = sectionFirstStep.get(section.id)
+          <div className="grid gap-8 md:grid-cols-2">
+            {CATEGORIES.map((category) => {
+              const items = checklist.filter((item) => item.kind === category.kind)
+              if (items.length === 0) return null
               return (
-                <li key={section.id}>
-                  <Link
-                    to={
-                      firstStep === undefined
-                        ? '#'
-                        : stepPath(slug, firstStep)
-                    }
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-brand-border/60 bg-chestnut-tertiary px-3 py-2 text-body-sm text-chestnut-900 hover:underline"
-                  >
-                    <span>
-                      {section.position}. {section.title}
-                    </span>
-                    <span
-                      className={cn(
-                        'flex shrink-0 items-center gap-1 font-medium',
-                        complete ? 'text-chestnut-primary' : 'text-mushroom-primary',
-                      )}
+                <section key={category.kind}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-body font-semibold">{category.title}</h3>
+                    <Link
+                      to={`/resources/${category.guideSlug}`}
+                      state={{ from: location.pathname }}
+                      className={`rounded-control text-body font-semibold text-chestnut-primary underline underline-offset-2 ${FOCUS}`}
                     >
-                      {complete && <Check className="size-4" aria-hidden="true" />}
-                      {progress.done}/{progress.total} completed
-                    </span>
-                  </Link>
-                </li>
+                      Learn more
+                    </Link>
+                  </div>
+                  <ul className="mt-2 flex flex-col">
+                    {items.map((item) => (
+                      <ChecklistItemRow
+                        key={item.id}
+                        item={item}
+                        checked={checkedIds.has(item.id)}
+                        onToggle={onToggleItem}
+                      />
+                    ))}
+                  </ul>
+                </section>
               )
             })}
-          </ol>
-        </nav>
-      )}
-      {hasChecklist && (
-        <details
-          open={open}
-          onToggle={(event) => setOpen(event.currentTarget.open)}
-          className="group rounded-lg border border-brand-border bg-white"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
-            <div>
-              <h2 className="font-heading text-2xl font-normal text-chestnut-900">
-                What you’ll need
-              </h2>
-              {checklist.length > 0 && (
-                <p className="mt-1 text-body-sm text-mushroom-primary">
-                  {checkedCount} of {checklist.length} ready
-                </p>
-              )}
-            </div>
-            <span className="flex shrink-0 items-center gap-2 text-body-sm font-medium text-chestnut-900">
-              <span className="group-open:hidden">Show</span>
-              <span className="hidden group-open:inline">Hide</span>
-              <ChevronDown
-                className="size-5 transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </span>
-          </summary>
-
-          <div className="flex flex-col gap-6 border-t border-brand-border/60 p-4 sm:p-5">
-            <div className="grid gap-6 md:grid-cols-2">
-              {CATEGORIES.map((category) => {
-                const items = checklist.filter(
-                  (item) => item.kind === category.kind,
-                )
-                if (items.length === 0) return null
-                return (
-                  <section key={category.kind}>
-                    <div className="mb-2 flex items-baseline justify-between gap-3">
-                      <h3 className="text-body font-medium text-chestnut-900">
-                        {category.title}
-                      </h3>
-                      <Link
-                        to={`/resources/${category.guideSlug}`}
-                        state={{ from: location.pathname }}
-                        className="text-body-sm font-medium text-chestnut-primary underline underline-offset-2"
-                      >
-                        Learn more
-                      </Link>
-                    </div>
-                    <ul className="flex flex-col">
-                      {items.map((item) => (
-                        <ChecklistItemRow
-                          key={item.id}
-                          item={item}
-                          checked={checkedIds.has(item.id)}
-                          onToggle={onToggleItem}
-                        />
-                      ))}
-                    </ul>
-                  </section>
-                )
-              })}
-            </div>
-
-            {showSkills && (
-              <section>
-                <h3 className="mb-3 text-body font-medium text-chestnut-900">
-                  Skills you’ll learn
-                </h3>
-                <ul className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <li key={skill.id}>
-                      {skill.resource ? (
-                        <Link
-                          to={`/resources/${skill.resource.slug}`}
-                          state={{ from: location.pathname }}
-                          className="inline-block rounded-full border border-brand-border bg-chestnut-tertiary px-3 py-1 text-body-sm text-chestnut-900 hover:underline"
-                        >
-                          {skill.label}
-                        </Link>
-                      ) : (
-                        <span className="inline-block rounded-full border border-brand-border bg-chestnut-tertiary px-3 py-1 text-body-sm text-chestnut-900">
-                          {skill.label}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
           </div>
-        </details>
+        </Disclosure>
       )}
 
-    </div>
+      {showSkills && (
+        <Disclosure
+          title="Skills you’ll learn"
+          hint={`${skills.length} ${skills.length === 1 ? 'skill' : 'skills'}`}
+        >
+          <ul className="flex flex-wrap gap-2">
+            {skills.map((skill) => (
+              <li key={skill.id}>
+                {skill.resource ? (
+                  <Link
+                    to={`/resources/${skill.resource.slug}`}
+                    state={{ from: location.pathname }}
+                    className={`${chip} hover:underline ${FOCUS}`}
+                  >
+                    {skill.label}
+                    <ChevronRight
+                      className="size-4 shrink-0 text-chestnut-primary"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ) : (
+                  <span className={chip}>{skill.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
+      )}
+    </>
   )
 }
