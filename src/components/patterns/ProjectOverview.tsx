@@ -14,10 +14,9 @@ interface ProjectOverviewProps {
   experienced: boolean
 }
 
-// One "Learn more" page per checklist category (slugs live in `resources`).
 const CATEGORIES = [
-  { kind: 'tool', title: 'Tools', guide: 'Tools guide', guideSlug: 'sewing-tools-guide' },
-  { kind: 'material', title: 'Materials', guide: 'Materials guide', guideSlug: 'materials-guide' },
+  { kind: 'tool', title: 'Tools' },
+  { kind: 'material', title: 'Materials' },
 ] as const
 
 const FOCUS =
@@ -99,16 +98,7 @@ export function ProjectOverview({
               if (items.length === 0) return null
               return (
                 <section key={category.kind}>
-                  <div className="flex items-baseline justify-between gap-3 pb-2">
-                    <h3 className="text-body font-semibold">{category.title}</h3>
-                    <Link
-                      to={`/resources/${category.guideSlug}`}
-                      state={{ from: location.pathname }}
-                      className="link text-body"
-                    >
-                      {category.guide}
-                    </Link>
-                  </div>
+                  <h3 className="pb-2 text-body font-semibold">{category.title}</h3>
                   <ul className="flex flex-col">
                     {items.map((item) => (
                       <ChecklistItemRow
@@ -131,7 +121,7 @@ export function ProjectOverview({
       {showSkills && (
         <Disclosure
           title="Skills you’ll learn"
-          hint={skills.length === 1 ? '1 skill · tap it for a short guide' : `${skills.length} skills · tap one for a short guide`}
+          hint={skills.length === 1 ? '1 skill' : `${skills.length} skills`}
         >
           <ul className="flex flex-wrap gap-2">
             {skills.map((skill) => (

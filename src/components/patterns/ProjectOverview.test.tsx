@@ -96,11 +96,11 @@ describe('ProjectOverview', () => {
     expect(screen.getByText('Tap to tick things off. Sign in to keep your ticks.')).toBeInTheDocument()
   })
 
-  it('names the two guides', () => {
+  it('has no Tools or Materials guide links', () => {
     stubWide(true)
     setup()
-    expect(screen.getByRole('link', { name: 'Tools guide' })).toHaveAttribute('href', '/resources/sewing-tools-guide')
-    expect(screen.getByRole('link', { name: 'Materials guide' })).toHaveAttribute('href', '/resources/materials-guide')
+    expect(screen.queryByRole('link', { name: 'Tools guide' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Materials guide' })).not.toBeInTheDocument()
   })
 
   it('opens What you’ll need on every screen', () => {
@@ -119,7 +119,7 @@ describe('ProjectOverview', () => {
     setup()
     const skillsCard = screen.getByRole('heading', { name: 'Skills you’ll learn' }).closest('details')
     expect(skillsCard).not.toHaveAttribute('open')
-    expect(screen.getByText('2 skills · tap one for a short guide')).toBeInTheDocument()
+    expect(screen.getByText('2 skills')).toBeInTheDocument()
   })
 
   it('links a skill to its page and leaves a skill without one as plain text', () => {
@@ -136,7 +136,7 @@ describe('ProjectOverview', () => {
 
   it('says "1 skill" for a single skill', () => {
     setup({ skillList: [skills[0]] })
-    expect(screen.getByText('1 skill · tap it for a short guide')).toBeInTheDocument()
+    expect(screen.getByText('1 skill')).toBeInTheDocument()
   })
 
   it('shows a recommendation under the item, without a prefix', () => {
