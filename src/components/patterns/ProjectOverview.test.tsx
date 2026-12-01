@@ -32,7 +32,7 @@ const skills: SkillEntry[] = [
     resource_id: 5,
     resource: { slug: 'pinning', title: 'Pinning', summary: null },
   },
-  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
+  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, resource_id: null, resource: null },
 ]
 
 function setup({ experienced = false, items = checklist, skillList = skills } = {}) {
