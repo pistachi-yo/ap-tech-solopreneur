@@ -66,7 +66,7 @@ describe('ProjectHero', () => {
 
   it('says what each level shows', () => {
     setup()
-    expect(screen.getByText('Includes detailed instructions and additional tips to help understand each step.')).toBeInTheDocument()
+    expect(screen.getByText('Includes detailed instructions and extra tips to help understand each step.')).toBeInTheDocument()
   })
 
   it('says in experienced mode that the notes are hidden', () => {

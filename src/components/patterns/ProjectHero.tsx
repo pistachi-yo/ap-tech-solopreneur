@@ -63,7 +63,7 @@ export function ProjectHero({
         <p className="text-body text-chestnut-label">
           {experienced
             ? 'Instructions only for more experienced sewists.'
-            : 'Includes detailed instructions and additional tips to help understand each step.'}
+            : 'Includes detailed instructions and extra tips to help understand each step.'}
         </p>
       </div>
     </section>
