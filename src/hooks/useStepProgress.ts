@@ -7,9 +7,6 @@ interface UseStepProgressResult {
   toggle: (stepId: number) => Promise<void>
   // Clears every step's progress for this project. Resolves to whether it saved.
   reset: () => Promise<boolean>
-  // Goes up by one each time a step is marked complete, so the interface can
-  // react to moving forward without reacting to progress loading in.
-  advances: number
   error: string | null
 }
 
@@ -21,7 +18,6 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
   const stepKey = stepIds.join(',')
   const [loadedIds, setLoadedIds] = useState<Set<number>>(NO_STEPS)
   const [error, setError] = useState<string | null>(null)
-  const [advances, setAdvances] = useState(0)
   // Step ids with a save in flight: a second tap on the same one is ignored.
   const pending = useRef<Set<number>>(new Set())
 
@@ -71,7 +67,6 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
 
       // Optimistic update, reverted below if the save fails.
       setLoadedIds((current) => flip(current, !wasCompleted))
-      if (!wasCompleted) setAdvances((count) => count + 1)
       try {
         const { error: dbError } = wasCompleted
           ? await supabase
@@ -118,5 +113,5 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
     }
   }, [userId, stepKey])
 
-  return { completedIds, toggle, reset, advances, error }
+  return { completedIds, toggle, reset, error }
 }

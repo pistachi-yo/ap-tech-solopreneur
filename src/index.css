@@ -19,22 +19,6 @@
   /* The one muted grey: notes, hints, counts and placeholders on white. */
   --color-chestnut-label: #6b4a40;
 
-  /* One soft sweep of light over the progress bar when a step is completed. */
-  --animate-progress-sheen: progress-sheen 900ms ease-out 200ms both;
-  @keyframes progress-sheen {
-    from {
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    25% {
-      opacity: 1;
-    }
-    to {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-  }
-
   /* Fonts */
   --font-heading: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
