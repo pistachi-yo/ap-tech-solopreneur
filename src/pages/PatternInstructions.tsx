@@ -80,6 +80,7 @@ function Overview({ slug }: { slug: string | null }) {
               signedIn={!!user}
             />
             <ProjectOverview
+              slug={slug}
               checklist={checklist}
               skills={skills}
               checkedIds={checkedIds}

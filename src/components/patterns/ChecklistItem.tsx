@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '@/lib/auth'
+import { stepPath } from '@/lib/stepNav'
 import { cn } from '@/lib/utils'
 import type { ChecklistEntry } from '@/hooks/usePatternSteps'
 
@@ -9,6 +10,8 @@ interface ChecklistItemRowProps {
   item: ChecklistEntry
   checked: boolean
   onToggle: (itemId: number) => Promise<void>
+  // The project, for the link to the step the tip comes from.
+  slug: string
   // Beginner readers get a "Tips" link when the item has a tip.
   showTips?: boolean
 }
@@ -21,6 +24,7 @@ export function ChecklistItemRow({
   item,
   checked,
   onToggle,
+  slug,
   showTips = false,
 }: ChecklistItemRowProps) {
   const { user } = useAuth()
@@ -28,7 +32,8 @@ export function ChecklistItemRow({
   const location = useLocation()
   const tipsId = useId()
   const [tipsOpen, setTipsOpen] = useState(false)
-  const hasTips = showTips && !!item.tips
+  const tip = item.tip
+  const hasTips = showTips && !!tip
 
   function handleClick() {
     if (!user) {
@@ -92,18 +97,27 @@ export function ChecklistItemRow({
               id={tipsId}
               className="mt-1 mb-1 rounded-control bg-chestnut-tertiary px-3.5 py-3 text-body-sm text-chestnut-900"
             >
-              <p>{item.tips}</p>
-              {item.resource && (
-                <p className="mt-2">
+              <p>{tip!.body}</p>
+              <p className="mt-2 flex flex-wrap gap-x-4">
+                {(tip!.links.length > 0
+                  ? tip!.links
+                  : item.resource
+                    ? [item.resource]
+                    : []
+                ).map((link) => (
                   <Link
-                    to={`/resources/${item.resource.slug}`}
+                    key={link.slug}
+                    to={`/resources/${link.slug}`}
                     state={{ from: location.pathname }}
                     className="link"
                   >
-                    {item.resource.title}
+                    {link.title}
                   </Link>
-                </p>
-              )}
+                ))}
+                <Link to={stepPath(slug, tip!.stepNumber)} className="link">
+                  Step {tip!.stepNumber}
+                </Link>
+              </p>
             </div>
           )}
         </div>

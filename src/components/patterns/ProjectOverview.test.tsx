@@ -20,8 +20,8 @@ function stubWide(wide: boolean) {
 }
 
 const checklist: ChecklistEntry[] = [
-  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, recommendations: null, tips: null, resource_id: null, resource: null },
-  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, recommendations: null, tips: null, resource_id: null, resource: null },
+  { id: 1, pattern_id: 1, kind: 'tool', name: 'Scissors', note: null, optional: false, position: 0, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
+  { id: 2, pattern_id: 1, kind: 'material', name: 'Thread', note: null, optional: false, position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
 ]
 const skills: SkillEntry[] = [
   {
@@ -32,13 +32,14 @@ const skills: SkillEntry[] = [
     resource_id: 5,
     resource: { slug: 'pinning', title: 'Pinning', summary: null },
   },
-  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, recommendations: null, tips: null, resource_id: null, resource: null },
+  { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, recommendations: null, tip_note_id: null, resource_id: null, resource: null, tip: null },
 ]
 
 function setup({ experienced = false, items = checklist, skillList = skills } = {}) {
   return render(
     <MemoryRouter>
       <ProjectOverview
+        slug="cat-kicker-toy"
         checklist={items}
         skills={skillList}
         checkedIds={new Set([1])}
@@ -59,9 +60,14 @@ const withTips: ChecklistEntry[] = [
     optional: false,
     position: 2,
     recommendations: 'Universal, size 90/14',
-    tips: 'Change the needle after about eight hours of sewing.',
+    tip_note_id: 9,
     resource_id: 7,
     resource: { slug: 'needles', title: 'Needles', summary: null },
+    tip: {
+      body: 'Change the needle after about eight hours of sewing.',
+      stepNumber: 14,
+      links: [{ slug: 'needles', title: 'Needles', summary: null, label: null, noteId: 9 }],
+    },
   },
 ]
 
@@ -139,12 +145,16 @@ describe('ProjectOverview', () => {
     expect(screen.queryByText(/Recommended/)).not.toBeInTheDocument()
   })
 
-  it('keeps tips behind a Tips link for beginners, with a link to the resource', async () => {
+  it('keeps the tip from the step behind a Tips link for beginners, with links to its resource and step', async () => {
     setup({ items: withTips })
     expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Tips' }))
     expect(screen.getByText(/eight hours/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Needles' })).toHaveAttribute('href', '/resources/needles')
+    expect(screen.getByRole('link', { name: 'Step 14' })).toHaveAttribute(
+      'href',
+      '/projects/cat-kicker-toy/instructions/14',
+    )
     await userEvent.click(screen.getByRole('button', { name: 'Hide tips' }))
     expect(screen.queryByText(/eight hours/)).not.toBeInTheDocument()
   })

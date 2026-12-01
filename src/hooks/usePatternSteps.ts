@@ -22,8 +22,17 @@ export interface StepLink extends ResourceRef {
   noteId: number | null
 }
 
+// The tip note on a step that an item points at, with the step it is in and
+// the resource pages that note links to.
+export interface ChecklistTip {
+  body: string
+  stepNumber: number
+  links: StepLink[]
+}
+
 export interface ChecklistEntry extends ChecklistItem {
   resource: ResourceRef | null
+  tip: ChecklistTip | null
 }
 
 export interface SkillEntry extends PatternSkill {
@@ -215,11 +224,27 @@ export function usePatternSteps(slug: string | null): UsePatternStepsResult {
         sections: sectionsResult.data,
         stepLinks,
         notes,
-        checklist: itemsResult.data.map((item) => ({
-          ...item,
-          kind: item.kind as ChecklistItem['kind'],
-          resource: refFor(item.resource_id),
-        })),
+        checklist: itemsResult.data.map((item) => {
+          const note = noteRows.find(
+            (row) => row.id === item.tip_note_id && row.kind === 'tip',
+          )
+          const step = note && steps.find((row) => row.id === note.instruction_id)
+          return {
+            ...item,
+            kind: item.kind as ChecklistItem['kind'],
+            resource: refFor(item.resource_id),
+            tip:
+              note && step
+                ? {
+                    body: note.body,
+                    stepNumber: step.step_number,
+                    links: (stepLinks.get(step.id) ?? []).filter(
+                      (link) => link.noteId === note.id,
+                    ),
+                  }
+                : null,
+          }
+        }),
         skills: skillsResult.data.map((skill) => ({
           ...skill,
           resource: refFor(skill.resource_id),
