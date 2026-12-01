@@ -92,7 +92,7 @@ export function ProjectOverview({
               Tap to tick things off. Sign in to keep your ticks.
             </p>
           )}
-          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+          <div className="flex flex-col gap-6">
             {CATEGORIES.map((category) => {
               const items = checklist.filter((item) => item.kind === category.kind)
               if (items.length === 0) return null
