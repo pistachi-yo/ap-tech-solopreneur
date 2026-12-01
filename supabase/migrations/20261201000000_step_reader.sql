@@ -1,8 +1,7 @@
 -- Step reader: project slugs for URLs, and step_notes for Why / Tip / Watch out.
 --
--- NOT YET APPLIED. Run this on a Supabase branch or a copy first (free plans
--- may not offer branching; in that case review the SQL, then run it once in
--- the SQL editor). The unique constraint on (pattern_id, step_number) will make
+-- APPLIED to the live project on 2026-12-01 (as two migrations: step_reader and
+-- step_notes_read_only, whose revoke line is at the bottom of this file). The unique constraint on (pattern_id, step_number) will make
 -- the whole migration fail, changing nothing, if any step numbers are
 -- duplicated; fix those rows first. pattern_instructions.why is left in place
 -- and is no longer read by the app.
@@ -48,6 +47,7 @@ create policy "step_notes are readable by everyone"
   using (true);
 
 grant select on public.step_notes to anon, authenticated;
+revoke insert, update, delete, truncate on public.step_notes from anon, authenticated;
 
 insert into public.step_notes (instruction_id, kind, body, position)
 select id, 'why', trim(why), 0
