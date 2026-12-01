@@ -65,6 +65,7 @@
  */
 @utility link {
   color: var(--color-chestnut-primary);
+  font-weight: 400;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
