@@ -30,7 +30,7 @@ export function ChecklistItemRow({
   }
 
   return (
-    <li>
+    <li className="break-inside-avoid">
       <button
         type="button"
         role="checkbox"

@@ -67,7 +67,7 @@ export function StepsList({
           return (
             <div key={group.key}>
               {group.title && (
-                <h3 className="flex items-baseline justify-between px-2 pt-5 pb-1 text-body leading-6 font-semibold text-chestnut-label">
+                <h3 className="flex items-baseline justify-between px-2 pt-5 pb-1 text-body-sm font-semibold text-chestnut-label">
                   <span>{group.title}</span>
                   <span className="font-normal">
                     {done} of {group.steps.length} done

@@ -90,20 +90,20 @@ export function ProjectOverview({
           onToggle={setNeedsOpen}
         >
           {!user && (
-            <p className="mb-3 text-body text-chestnut-label">
+            <p className="mb-3 text-body-sm text-chestnut-label">
               Tap to tick things off. Sign in to keep your ticks.
             </p>
           )}
-          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
+          <div className="flex flex-col gap-6">
             {CATEGORIES.map((category) => {
               const items = checklist.filter((item) => item.kind === category.kind)
               if (items.length === 0) return null
               return (
                 <section key={category.kind}>
-                  <h3 className="pb-2 text-body leading-6 font-semibold text-chestnut-label">
+                  <h3 className="pb-2 text-body-sm font-semibold text-chestnut-label">
                     {category.title}
                   </h3>
-                  <ul className="flex flex-col">
+                  <ul className="md:columns-2 md:gap-x-10">
                     {items.map((item) => (
                       <ChecklistItemRow
                         key={item.id}

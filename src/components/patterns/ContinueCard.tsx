@@ -111,7 +111,7 @@ export function ContinueCard({
       {mode === 'again' ? (
         <>
           <h2
-            className={`${heading} text-step break-words sm:text-[30px] sm:leading-[38px]`}
+            className={`${heading} text-step break-words`}
           >
             Congratulations, you finished this project.
           </h2>
@@ -120,17 +120,17 @@ export function ContinueCard({
       ) : (
         <>
           {mode === 'continue' && (
-            <p className="mb-2 text-body text-chestnut-900">Continue where you left off</p>
+            <p className="mb-2 text-body-sm text-chestnut-label">Continue where you left off</p>
           )}
           {/* The number and title share a baseline, as in the reader. */}
           <div className="flex items-baseline gap-3">
             <span
               aria-hidden="true"
-              className="shrink-0 font-heading text-[30px] leading-[38px] font-normal text-numeral [font-feature-settings:'lnum']"
+              className="shrink-0 font-heading text-step font-normal text-numeral [font-feature-settings:'lnum']"
             >
               {step.step_number}
             </span>
-            <h2 className={`${heading} text-[30px] leading-[38px]`}>
+            <h2 className={`${heading} text-step`}>
               <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
               {step.title ? ' ' : null}
               {step.title}

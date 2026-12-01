@@ -4,6 +4,7 @@ import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
 import { LegacyInstructionsRedirect } from '@/components/patterns/LegacyInstructionsRedirect'
 import { ContinueCard, type ContinueMode } from '@/components/patterns/ContinueCard'
+import { ExperienceToggle } from '@/components/patterns/ExperienceToggle'
 import { ProjectHero } from '@/components/patterns/ProjectHero'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
 import { Button } from '@/components/ui/button'
@@ -69,8 +70,6 @@ function Overview({ slug }: { slug: string | null }) {
               pattern={pattern}
               percent={showProgress ? percent : null}
               doneLabel={showProgress ? `${completedCount} of ${steps.length} steps done` : null}
-              experienced={experienced}
-              onExperiencedChange={setExperienced}
             />
             <ContinueCard
               slug={slug}
@@ -78,6 +77,10 @@ function Overview({ slug }: { slug: string | null }) {
               mode={mode}
               onRestart={user && completedCount > 0 ? reset : undefined}
               signedIn={!!user}
+            />
+            <ExperienceToggle
+              experienced={experienced}
+              onExperiencedChange={setExperienced}
             />
             <ProjectOverview
               checklist={checklist}

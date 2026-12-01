@@ -1,8 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { ProjectHero } from '@/components/patterns/ProjectHero'
 import type { Pattern } from '@/types/database'
 
@@ -13,22 +12,16 @@ const pattern = {
   image_url: 'https://example.com/cat-kicker.jpg',
 } as Pattern
 
-function setup(
-  props: Partial<ComponentProps<typeof ProjectHero>> = {},
-  onChange = vi.fn(),
-) {
+function setup(props: Partial<ComponentProps<typeof ProjectHero>> = {}) {
   render(
     <MemoryRouter>
       <ProjectHero
         pattern={pattern}
         percent={52}
-        experienced={false}
-        onExperiencedChange={onChange}
         {...props}
       />
     </MemoryRouter>,
   )
-  return onChange
 }
 
 describe('ProjectHero', () => {
@@ -56,21 +49,5 @@ describe('ProjectHero', () => {
   it('leaves out the photo when the project has none', () => {
     setup({ pattern: { ...pattern, image_url: null } })
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
-  })
-
-  it('changes the experience level from the control', async () => {
-    const onChange = setup()
-    await userEvent.click(screen.getByRole('radio', { name: 'Experienced' }))
-    expect(onChange).toHaveBeenCalledWith(true)
-  })
-
-  it('says what each level shows', () => {
-    setup()
-    expect(screen.getByText('Includes detailed instructions and extra tips to help understand each step.')).toBeInTheDocument()
-  })
-
-  it('says in experienced mode that the notes are hidden', () => {
-    setup({ experienced: true })
-    expect(screen.getByText('Instructions only for more experienced sewists.')).toBeInTheDocument()
   })
 })
