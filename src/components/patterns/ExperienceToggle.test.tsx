@@ -26,7 +26,10 @@ describe('ExperienceToggle', () => {
   })
 
   it('is one tab stop, and the arrow keys choose the neighbour', async () => {
-    const onChange = setup()
+    const onChange = vi.fn()
+    const { rerender } = render(
+      <ExperienceToggle experienced={false} onExperiencedChange={onChange} />,
+    )
     const beginner = screen.getByRole('radio', { name: 'Beginner' })
     const experienced = screen.getByRole('radio', { name: 'Experienced' })
     expect(beginner).toHaveAttribute('tabindex', '0')
@@ -37,7 +40,13 @@ describe('ExperienceToggle', () => {
     expect(onChange).toHaveBeenLastCalledWith(true)
     expect(experienced).toHaveFocus()
 
+    // The parent applies the change; now Experienced is the tab stop.
+    rerender(<ExperienceToggle experienced onExperiencedChange={onChange} />)
+    expect(experienced).toHaveAttribute('tabindex', '0')
+    expect(beginner).toHaveAttribute('tabindex', '-1')
+
     await userEvent.keyboard('{ArrowUp}')
     expect(onChange).toHaveBeenLastCalledWith(false)
+    expect(beginner).toHaveFocus()
   })
 })
