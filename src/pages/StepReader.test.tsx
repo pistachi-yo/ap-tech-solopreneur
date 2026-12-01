@@ -85,9 +85,17 @@ describe('StepReader', () => {
 
   it('jumps to a step chosen from the menu, and closes the menu', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
-    await userEvent.click(await screen.findByRole('button', { name: 'Open menu' }))
-    // TEMP diagnostic: shows whether the menu is open and what it holds.
-    console.log('HEADER HTML:', document.querySelector('header')?.outerHTML)
+    const hamburger = await screen.findByRole('button', { name: 'Open menu' })
+    // TEMP diagnostic: records what happens to the button around the click.
+    const seen: string[] = []
+    document.addEventListener('click', (e) => seen.push(`click on ${(e.target as Element).tagName} ${(e.target as Element).getAttribute('aria-label') ?? ''}`), true)
+    const observer = new MutationObserver(() =>
+      seen.push(`mutation: expanded=${hamburger.getAttribute('aria-expanded')} connected=${hamburger.isConnected}`),
+    )
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true })
+    await userEvent.click(hamburger)
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    console.log('DIAG:', JSON.stringify(seen, null, 1), 'finalExpanded=', hamburger.getAttribute('aria-expanded'), 'connected=', hamburger.isConnected)
     const menu = screen.getByRole('dialog', { name: 'Menu' })
     console.log('MENU HTML:', menu.innerHTML)
     expect(screen.getByRole('link', { name: /Title 15/ })).toHaveAttribute('aria-current', 'step')
