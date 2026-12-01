@@ -30,13 +30,13 @@ export function ChecklistItemRow({
   }
 
   return (
-    <li className="border-t border-hairline">
+    <li>
       <button
         type="button"
         role="checkbox"
         aria-checked={checked}
         onClick={handleClick}
-        className="flex min-h-13 w-full items-start gap-3 py-3.5 text-left outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
+        className="flex min-h-11 w-full items-start gap-3 py-2.5 text-left outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900"
       >
         <span
           aria-hidden="true"

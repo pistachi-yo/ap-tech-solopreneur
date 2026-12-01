@@ -59,7 +59,7 @@ function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) 
 }
 
 const chip =
-  'inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-hairline bg-paper px-4 py-2.5 text-body text-chestnut-900'
+  'inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-full border border-hairline bg-paper px-3 py-1 text-body text-chestnut-900'
 
 export function ProjectOverview({
   checklist,

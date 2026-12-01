@@ -50,7 +50,7 @@ describe('ContinueCard', () => {
     expect(screen.queryByText('Sign in to save your progress.')).not.toBeInTheDocument()
   })
 
-  it('when every step is done, says so and has only a Start over link, no button', () => {
+  it('when every step is done, x', () => {
     setup({ mode: 'again', projectName: 'Cat Kicker Toy', onRestart: async () => true })
     expect(
       screen.getByRole('heading', { level: 2, name: 'You finished Cat Kicker Toy' }),

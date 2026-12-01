@@ -25,6 +25,10 @@ const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
   start: 'Start',
 }
 
+// The secondary button: outlined in chestnut on the blush band, no fill.
+const SECONDARY =
+  'inline-flex items-center justify-center rounded-xl border-2 border-chestnut-primary bg-transparent font-semibold text-chestnut-900 hover:bg-white/60 disabled:opacity-60'
+
 const FOCUS =
   'outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
 
@@ -33,11 +37,9 @@ const FOCUS =
 function StartOver({
   onRestart,
   stepCount,
-  align,
 }: {
   onRestart: () => Promise<boolean>
   stepCount?: number
-  align: 'center' | 'start'
 }) {
   const questionId = useId()
   const [confirming, setConfirming] = useState(false)
@@ -62,16 +64,14 @@ function StartOver({
 
   if (!confirming) {
     return (
-      <div className={align === 'center' ? 'mt-1 flex justify-center' : 'mt-2 flex justify-start'}>
-        <button
-          type="button"
-          autoFocus={returned}
-          onClick={() => setConfirming(true)}
-          className="link inline-flex min-h-11 items-center text-body"
-        >
-          Start over
-        </button>
-      </div>
+      <button
+        type="button"
+        autoFocus={returned}
+        onClick={() => setConfirming(true)}
+        className={`mt-3 h-[52px] w-full text-[17px] tracking-[0.01em] ${SECONDARY} ${FOCUS}`}
+      >
+        Start over
+      </button>
     )
   }
 
@@ -90,7 +90,7 @@ function StartOver({
           type="button"
           disabled={busy}
           onClick={() => void confirm()}
-          className="link inline-flex min-h-11 items-center text-body"
+          className={`h-11 px-4 text-body ${SECONDARY} ${FOCUS}`}
         >
           Start over
         </button>
@@ -155,14 +155,14 @@ export function ContinueCard({
   return (
     <section
       aria-label="Continue"
-      className={`-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 ${onRestart || !signedIn ? 'pb-2' : 'pb-6'}`}
+      className={`-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 ${signedIn ? 'pb-6' : 'pb-2'}`}
     >
       {mode === 'again' ? (
         <>
           <h2 className={heading}>
             You finished {projectName ?? 'this project'}
           </h2>
-          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} align="start" />}
+          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} />}
         </>
       ) : (
         <>
@@ -200,7 +200,7 @@ export function ContinueCard({
               </div>
             </>
           )}
-          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} align="center" />}
+          {onRestart && <StartOver onRestart={handleRestart} stepCount={stepCount} />}
         </>
       )}
       <p role="status" className="sr-only">

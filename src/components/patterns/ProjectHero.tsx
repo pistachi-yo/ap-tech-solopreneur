@@ -50,9 +50,9 @@ export function ProjectHero({
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-body-sm font-semibold text-chestnut-label">Experience level</p>
+        <p className="text-body-sm font-semibold text-chestnut-label">Select instructions type</p>
         <Segmented
-          label="Experience level"
+          label="Select instructions type"
           value={experienced ? 'experienced' : 'beginner'}
           onChange={(value) => onExperiencedChange(value === 'experienced')}
           options={[
