@@ -71,16 +71,16 @@ function Overview({ slug }: { slug: string | null }) {
               percent={showProgress ? percent : null}
               doneLabel={showProgress ? `${completedCount} of ${steps.length} steps done` : null}
             />
+            <ExperienceToggle
+              experienced={experienced}
+              onExperiencedChange={setExperienced}
+            />
             <ContinueCard
               slug={slug}
               step={startStep}
               mode={mode}
               onRestart={user && completedCount > 0 ? reset : undefined}
               signedIn={!!user}
-            />
-            <ExperienceToggle
-              experienced={experienced}
-              onExperiencedChange={setExperienced}
             />
             <ProjectOverview
               checklist={checklist}
