@@ -287,6 +287,7 @@ export type Database = {
           pattern_description: string | null
           pattern_name: string
           skill_level: string
+          slug: string
         }
         Insert: {
           coming_soon?: boolean
@@ -296,6 +297,7 @@ export type Database = {
           pattern_description?: string | null
           pattern_name: string
           skill_level?: string
+          slug: string
         }
         Update: {
           coming_soon?: boolean
@@ -305,6 +307,7 @@ export type Database = {
           pattern_description?: string | null
           pattern_name?: string
           skill_level?: string
+          slug?: string
         }
         Relationships: []
       }
@@ -361,6 +364,38 @@ export type Database = {
           title?: string
         }
         Relationships: []
+      }
+      step_notes: {
+        Row: {
+          body: string
+          id: number
+          instruction_id: number
+          kind: string
+          position: number
+        }
+        Insert: {
+          body: string
+          id?: number
+          instruction_id: number
+          kind: string
+          position?: number
+        }
+        Update: {
+          body?: string
+          id?: number
+          instruction_id?: number
+          kind?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "step_notes_instruction_id_fkey"
+            columns: ["instruction_id"]
+            isOneToOne: false
+            referencedRelation: "pattern_instructions"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       step_resources: {
         Row: {
@@ -425,6 +460,9 @@ export type Resource = Tables<'resources'>
 export type StepResource = Tables<'step_resources'>
 export type ChecklistItem = Omit<Tables<'pattern_checklist_items'>, 'kind'> & {
   kind: 'tool' | 'material'
+}
+export type StepNote = Omit<Tables<'step_notes'>, 'kind'> & {
+  kind: 'why' | 'tip' | 'watch_out'
 }
 export type PatternSkill = Tables<'pattern_skills'>
 export type ChecklistProgress = Tables<'checklist_progress'>

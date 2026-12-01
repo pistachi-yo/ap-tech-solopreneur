@@ -76,7 +76,7 @@ export function PatternCard({
           ) : (
             <Button asChild>
               <Link
-                to={`/projects/${pattern.id}/instructions`}
+                to={`/projects/${pattern.slug}/instructions`}
                 className="after:absolute after:inset-0 after:content-['']"
               >
                 Start making

@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ChecklistItemRow } from '@/components/patterns/ChecklistItem'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
+import { stepPath } from '@/lib/stepNav'
 import { cn } from '@/lib/utils'
 import type { PatternSection } from '@/types/database'
 
@@ -12,6 +13,9 @@ export interface SectionProgress {
 }
 
 interface ProjectOverviewProps {
+  slug: string
+  // First step number of each stage, used for the stage links.
+  sectionFirstStep: Map<number, number>
   checklist: ChecklistEntry[]
   skills: SkillEntry[]
   sections: PatternSection[]
@@ -28,6 +32,8 @@ const CATEGORIES = [
 ] as const
 
 export function ProjectOverview({
+  slug,
+  sectionFirstStep,
   checklist,
   skills,
   sections,
@@ -147,11 +153,11 @@ export function ProjectOverview({
 
       {sections.length > 0 && (
         <nav
-          aria-label="Jump to a stage"
+          aria-label="Go to a stage"
           className="rounded-lg border border-brand-border bg-white p-4 sm:p-5"
         >
           <h2 className="mb-3 text-body font-medium text-chestnut-900">
-            Jump to
+            Stages
           </h2>
           <ol className="grid gap-2 sm:grid-cols-2">
             {sections.map((section) => {
@@ -160,11 +166,16 @@ export function ProjectOverview({
                 total: 0,
               }
               const complete = progress.total > 0 && progress.done === progress.total
+              const firstStep = sectionFirstStep.get(section.id)
               return (
                 <li key={section.id}>
-                  <a
-                    href={`#section-${section.id}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-brand-border/60 bg-chestnut-tertiary px-3 py-2 text-body-sm text-chestnut-900 hover:underline"
+                  <Link
+                    to={
+                      firstStep === undefined
+                        ? '#'
+                        : stepPath(slug, firstStep)
+                    }
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-brand-border/60 bg-chestnut-tertiary px-3 py-2 text-body-sm text-chestnut-900 hover:underline"
                   >
                     <span>
                       {section.position}. {section.title}
@@ -178,7 +189,7 @@ export function ProjectOverview({
                       {complete && <Check className="size-4" aria-hidden="true" />}
                       {progress.done}/{progress.total} completed
                     </span>
-                  </a>
+                  </Link>
                 </li>
               )
             })}
