@@ -18,6 +18,8 @@ export interface ReaderPanelProps {
   onStayAwakeChange: (stayAwake: boolean) => void
   // Called after a step is chosen, so a sheet around the panel can close.
   onNavigate: () => void
+  // The rail has no sheet title above it, so it carries its own.
+  showTitle?: boolean
 }
 
 const SIZE_OPTIONS: TextSize[] = ['sm', 'md', 'lg']
@@ -39,9 +41,13 @@ export function ReaderPanel({
   stayAwake,
   onStayAwakeChange,
   onNavigate,
+  showTitle = false,
 }: ReaderPanelProps) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-5">
+      {showTitle && (
+        <h2 className="shrink-0 px-6 font-heading text-[22px] font-normal">Reading options</h2>
+      )}
       <div className="flex shrink-0 flex-col gap-4 px-6">
         <div className="flex flex-col gap-2">
           <p className="text-body-sm font-semibold text-chestnut-label">Experience level</p>

@@ -86,11 +86,18 @@ export function StepsList({
                         aria-current={current ? 'step' : undefined}
                         onClick={onNavigate}
                         className={cn(
-                          'flex min-h-12 items-center gap-2.5 rounded-control px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
-                          current && 'bg-chestnut-tertiary font-semibold',
+                          'flex min-h-[52px] items-center gap-3.5 px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
+                          current &&
+                            'min-h-14 border-y border-hairline bg-chestnut-tertiary text-[17px] font-semibold',
                         )}
                       >
-                        <span className="w-7 shrink-0 text-right font-heading text-[20px] tabular-nums">
+                        <span
+                          className={cn(
+                            'w-7 shrink-0 text-right font-heading text-[20px] tabular-nums',
+                            complete && 'text-done',
+                            current && 'text-[22px] text-chestnut-primary',
+                          )}
+                        >
                           {step.step_number}
                         </span>
                         <span className="min-w-0 flex-1 truncate">
@@ -98,14 +105,17 @@ export function StepsList({
                         </span>
                         {complete && (
                           <>
-                            <span
-                              aria-hidden="true"
-                              className="flex size-5 shrink-0 items-center justify-center rounded-full bg-done text-white"
-                            >
-                              <Check className="size-3.5" />
-                            </span>
+                            <Check className="size-[18px] shrink-0 text-done" aria-hidden="true" />
                             <span className="sr-only">(completed)</span>
                           </>
+                        )}
+                        {current && !complete && (
+                          <span
+                            aria-hidden="true"
+                            className="shrink-0 text-body-sm font-semibold text-chestnut-primary"
+                          >
+                            Now
+                          </span>
                         )}
                       </Link>
                     </li>
@@ -121,7 +131,7 @@ export function StepsList({
           aria-current={finishedCurrent ? 'step' : undefined}
           onClick={onNavigate}
           className={cn(
-            'mt-1 flex min-h-12 items-center gap-2.5 rounded-control px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
+            'mt-1 flex min-h-[52px] items-center gap-3.5 px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
             finishedCurrent && 'bg-chestnut-tertiary font-semibold',
           )}
         >
