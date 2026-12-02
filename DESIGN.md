@@ -210,7 +210,7 @@ Four styles. A screen has at most one solid chestnut button.
 - **Splash (Finished):** Saffron fill with Chestnut Ink text; focus outline is white.
 
 ### Step navigation
-- **Style:** two text halves, no boxes. First line "‹ Step 21" or "Next ›" in chestnut 600, second line the title in Chestnut Ink on one line with an ellipsis. 56px tall. A hairline divider sits between two real neighbours only.
+- **Style:** two text halves, no boxes. First line "‹ Step 21" or "Next ›" in chestnut 600, second line the title in Chestnut Ink on one line with an ellipsis. 56px tall. A hairline divider sits between two real neighbours only. Hover is a Blush tint and pressed `#f6d9d2`, as on the ghost buttons.
 
 ### Segmented control
 - **Style:** a rounded Segmented Track; the chosen option is a Paper segment with a 2px chestnut border (5.97:1 on the track). Used for Experience level, Text size (three "AA" options drawn at 16/20/24px) and Screen.

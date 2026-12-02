@@ -15,6 +15,7 @@ interface NavHalfProps {
 // One half of the footer's navigation row: two lines of text, no box. Previous
 // is left-aligned with a chevron before it, next is right-aligned with one
 // after it. The row is 56px tall, so the whole half is a comfortable target.
+// Hover is a Blush tint and pressed a deeper one, as on the ghost buttons.
 function NavHalf({ direction, heading, title, ariaLabel, onSelect }: NavHalfProps) {
   const isPrev = direction === 'prev'
   const Icon = isPrev ? ChevronLeft : ChevronRight
@@ -24,7 +25,7 @@ function NavHalf({ direction, heading, title, ariaLabel, onSelect }: NavHalfProp
       onClick={onSelect}
       aria-label={ariaLabel}
       className={cn(
-        'flex h-14 min-w-0 flex-1 flex-col justify-center gap-px rounded-control text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 active:bg-chestnut-tertiary',
+        'flex h-14 min-w-0 flex-1 flex-col justify-center gap-px rounded-control text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 hover:bg-chestnut-tertiary active:bg-tint-pressed motion-safe:transition-colors motion-safe:duration-100',
         isPrev ? 'items-start pr-3 text-left' : 'items-end pl-3 text-right',
       )}
     >
