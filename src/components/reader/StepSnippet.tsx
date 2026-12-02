@@ -26,7 +26,9 @@ function NavHalf({ direction, heading, title, ariaLabel, onSelect }: NavHalfProp
       aria-label={ariaLabel}
       className={cn(
         'flex h-14 min-w-0 flex-1 flex-col justify-center gap-px rounded-control text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900 hover:bg-chestnut-tertiary active:bg-tint-pressed motion-safe:transition-colors motion-safe:duration-100',
-        isPrev ? 'items-start pr-3 text-left' : 'items-end pl-3 text-right',
+        // 8px of padding on the outer side gives the hover tint room around the
+        // text; the matching negative margin keeps the text on the column edge.
+        isPrev ? '-ml-2 items-start pr-3 pl-2 text-left' : '-mr-2 items-end pr-2 pl-3 text-right',
       )}
     >
       <span
