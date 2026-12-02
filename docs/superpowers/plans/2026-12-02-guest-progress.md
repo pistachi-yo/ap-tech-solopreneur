@@ -24,7 +24,8 @@
 
 - Storage unavailable or throwing (private mode): the app works for the visit and never crashes.
 - Corrupt, old or wrong-typed stored data: treated as empty, never thrown.
-- Merge fails (offline, RLS, an id for a deleted step breaking a foreign key): sign-in still completes, local data is kept, the reader sees account data, merge retries next load.
+- Stale ids (a step, project or checklist item deleted since it was saved): dropped before writing, so they never block the merge or leave it retrying forever.
+- Merge fails (offline, RLS, a lookup error): sign-in still completes, local data is kept, the reader sees account data, merge retries next load.
 - Sign in while a page is already open: the open page shows the merged result without a reload.
 - Double-tap on Mark complete / Bookmark does not double-toggle (signed in or out).
 
@@ -61,10 +62,10 @@
 **Interfaces:**
 - Consumes: `readGuest`, `clearGuest`, `isGuestEmpty` (Task 1); `supabase` from `@/lib/supabaseClient`.
 - Produces:
-  - `startMerge(userId: string): Promise<void>`: does nothing when guest data is empty; otherwise upserts into `instruction_progress` (`{ user_id, instruction_id, completed: true, completed_at }`, `onConflict: 'user_id,instruction_id'`, `ignoreDuplicates: true`), `bookmarks` (`{ user_id, pattern_id }`, `onConflict: 'user_id,pattern_id'`, `ignoreDuplicates: true`) and `checklist_progress` (`{ user_id, item_id, checked: true }`, `onConflict: 'user_id,item_id'`, `ignoreDuplicates: true`); calls `clearGuest()` only if all three succeed; never rejects.
+  - `startMerge(userId: string): Promise<void>`: does nothing when guest data is empty. Otherwise it first drops stale ids: for each kind, one lookup of the ids that still exist (`pattern_instructions` for steps, `patterns` for bookmarks, `pattern_checklist_items` for checklist items, each `.select('id').in('id', ids)`); an id missing from the result is stale and is never written. A lookup that errors counts as a failed merge. Then it upserts the surviving ids into `instruction_progress` (`{ user_id, instruction_id, completed: true, completed_at }`, `onConflict: 'user_id,instruction_id'`, `ignoreDuplicates: true`), `bookmarks` (`{ user_id, pattern_id }`, `onConflict: 'user_id,pattern_id'`, `ignoreDuplicates: true`) and `checklist_progress` (`{ user_id, item_id, checked: true }`, `onConflict: 'user_id,item_id'`, `ignoreDuplicates: true`); calls `clearGuest()` only if every lookup and upsert succeeded (stale ids are cleared with the rest); never rejects. Verified against the live schema: primary keys `(user_id, instruction_id)`, `(user_id, pattern_id)` and `(user_id, item_id)` exist, so the `onConflict` targets are valid; the foreign keys point at the three parent tables above.
   - `whenMerged(): Promise<void>`: resolves when the latest `startMerge` has settled (immediately when none is running).
 
-- [ ] **Step 1: Write failing tests** with `vi.mock('@/lib/supabaseClient')` exposing `from(table).upsert` spies: with guest data, all three upserts are called with the rows above and guest data is cleared afterwards; with empty guest data, no upsert is called; when one upsert returns `{ error }`, guest data is kept and `startMerge` still resolves; `whenMerged()` resolves only after an in-flight merge settles.
+- [ ] **Step 1: Write failing tests** with `vi.mock('@/lib/supabaseClient')` exposing `from(table).select().in()` lookups and `from(table).upsert` spies: with guest data, all three upserts are called with the rows above and guest data is cleared afterwards; with a saved step id that the lookup does not return, that id is not upserted and the other ids are, and guest data is still cleared; with empty guest data, no lookup or upsert is called; when a lookup returns `{ error }`, nothing is upserted for that kind and guest data is kept; when one upsert returns `{ error }`, guest data is kept and `startMerge` still resolves; `whenMerged()` resolves only after an in-flight merge settles.
 - [ ] **Step 2: Run** `npx vitest run src/lib/guestMerge.test.ts`. Expected: FAIL.
 - [ ] **Step 3: Implement** `guestMerge.ts` as specified (a module-level `inflight` promise; run the three upserts with `Promise.all`; skip a table whose list is empty). In `auth.tsx` call `void startMerge(session.user.id)` immediately before each `setUser(session?.user ?? null)` when `session?.user` exists.
 - [ ] **Step 4: Run** the test file. Expected: PASS.

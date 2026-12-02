@@ -56,7 +56,9 @@ steps as complete if they don't want to register.")
 - Merge: a `useMergeGuestProgress` hook runs once when a user becomes
   available. It upserts local steps (`instruction_progress`, with the local
   completed time), bookmarks (`bookmarks`, ignoring duplicates) and ticks
-  (`checklist_progress`), then clears the local data. If any write fails, local
+  (`checklist_progress`), then clears the local data. Ids whose step, project
+  or checklist item no longer exists are dropped first (owner asked for this),
+  so they can never block the merge. If any write fails, local
   data is kept and the merge is retried at the next sign-in or page load. The
   hooks then reload from the account.
 - Docs: update the `PRODUCT.md` line saying these need sign-in, and the notes in
