@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/lib/auth'
+import { whenMerged } from '@/lib/guestMerge'
+import { readGuest, updateGuest } from '@/lib/guestStore'
 import { supabase } from '@/lib/supabaseClient'
 
 interface UseStepProgressResult {
@@ -17,15 +19,25 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
   const userId = user?.id ?? null
   const stepKey = stepIds.join(',')
   const [loadedIds, setLoadedIds] = useState<Set<number>>(NO_STEPS)
+  // Signed-out readers keep their progress in this browser (see guestStore).
+  const [guestSteps, setGuestSteps] = useState<Record<number, string>>(() => readGuest().steps)
   const [error, setError] = useState<string | null>(null)
   // Step ids with a save in flight: a second tap on the same one is ignored.
   const pending = useRef<Set<number>>(new Set())
+
+  // Signing out leaves the store empty (it joined the account), so read it again.
+  useEffect(() => {
+    if (!userId) setGuestSteps(readGuest().steps)
+  }, [userId])
 
   useEffect(() => {
     if (!userId || stepKey === '') return
     let active = true
 
     async function load() {
+      // After any guest progress has joined the account.
+      await whenMerged()
+      if (!active) return
       const { data, error: dbError } = await supabase
         .from('instruction_progress')
         .select('instruction_id, completed')
@@ -49,11 +61,28 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
     }
   }, [userId, stepKey])
 
-  const completedIds = userId ? loadedIds : NO_STEPS
+  const guestCompleted = useMemo(
+    () => new Set(stepIds.filter((id) => id in guestSteps)),
+    // stepKey stands for stepIds.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [stepKey, guestSteps],
+  )
+  const completedIds = userId ? loadedIds : guestCompleted
 
   const toggle = useCallback(
     async (stepId: number) => {
-      if (!userId || pending.current.has(stepId)) return
+      if (!userId) {
+        const on = !(stepId in guestSteps)
+        updateGuest((guest) => {
+          const steps = { ...guest.steps }
+          if (on) steps[stepId] = new Date().toISOString()
+          else delete steps[stepId]
+          return { ...guest, steps }
+        })
+        setGuestSteps(readGuest().steps)
+        return
+      }
+      if (pending.current.has(stepId)) return
       pending.current.add(stepId)
       setError(null)
 
@@ -91,12 +120,23 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
         pending.current.delete(stepId)
       }
     },
-    [userId, loadedIds],
+    [userId, loadedIds, guestSteps],
   )
 
   const reset = useCallback(async () => {
-    if (!userId || stepKey === '') return false
+    if (stepKey === '') return false
     setError(null)
+    if (!userId) {
+      const own = new Set(stepKey.split(',').map(Number))
+      updateGuest((guest) => ({
+        ...guest,
+        steps: Object.fromEntries(
+          Object.entries(guest.steps).filter(([id]) => !own.has(Number(id))),
+        ),
+      }))
+      setGuestSteps(readGuest().steps)
+      return true
+    }
     try {
       const { error: dbError } = await supabase
         .from('instruction_progress')
