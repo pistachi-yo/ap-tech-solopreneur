@@ -107,6 +107,61 @@
 }
 
 /*
+ * Bottom drawers (native dialogs). Opening rises from the bottom edge with a
+ * soft ease-out while the backdrop fades in; closing is quicker, since the
+ * reader asked for it. The discrete `display` and `overlay` transitions keep
+ * the dialog in the top layer until the exit finishes. Reduced motion drops the
+ * movement and keeps a short fade. Without support for these features the
+ * drawer simply appears and disappears as before.
+ */
+@utility drawer {
+  --drawer-shift: 100%;
+  --drawer-closed-opacity: 1;
+  translate: 0 var(--drawer-shift);
+  opacity: var(--drawer-closed-opacity);
+  transition:
+    translate 200ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 200ms linear,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+  &[open] {
+    translate: 0 0;
+    opacity: 1;
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    @starting-style {
+      translate: 0 var(--drawer-shift);
+      opacity: var(--drawer-closed-opacity);
+    }
+  }
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-chestnut-900) 40%, transparent);
+    opacity: 0;
+    transition:
+      opacity 200ms linear,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  &[open]::backdrop {
+    opacity: 1;
+    transition-duration: 360ms;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    --drawer-shift: 0px;
+    --drawer-closed-opacity: 0;
+    &,
+    &[open],
+    &::backdrop,
+    &[open]::backdrop {
+      transition-duration: 150ms;
+    }
+  }
+}
+
+/*
  * Text links (one style everywhere). Chestnut and underlined; on hover it
  * darkens to ink and the underline thickens; pressed adds a light tint.
  * The side padding and matching negative margin give the tint room without

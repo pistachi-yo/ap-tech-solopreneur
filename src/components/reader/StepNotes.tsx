@@ -32,6 +32,9 @@ const KINDS: Record<Kind, { Icon: LucideIcon; label: (count: number) => string }
 export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNotesProps) {
   const baseId = useId()
   const [openKind, setOpenKind] = useState<Kind | null>(null)
+  // The sheet keeps showing the last kind while it slides away.
+  const [lastKind, setLastKind] = useState<Kind | null>(null)
+  if (openKind && openKind !== lastKind) setLastKind(openKind)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const chipRefs = useRef<Partial<Record<Kind, HTMLButtonElement | null>>>({})
 
@@ -61,7 +64,7 @@ export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNo
         (note.id === notes[0].id && (link.noteId === null || !noteIds.has(link.noteId))),
     )
 
-  const shown = groups.find((group) => group.kind === openKind) ?? null
+  const shown = groups.find((group) => group.kind === (openKind ?? lastKind)) ?? null
 
   function close() {
     const kind = openKind
@@ -107,7 +110,7 @@ export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNo
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
-        className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[85svh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-2xl bg-paper p-0 text-chestnut-900 backdrop:bg-chestnut-900/40 open:flex"
+        className="drawer fixed inset-x-0 top-auto bottom-0 m-0 mx-auto max-h-[85svh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-2xl bg-paper p-0 text-chestnut-900 open:flex"
       >
         {shown && (
           <>

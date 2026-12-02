@@ -89,7 +89,7 @@ export function ReaderBar({
           onClick={(event) => {
             if (event.target === event.currentTarget) close()
           }}
-          className="fixed inset-x-0 top-auto bottom-0 m-0 mx-auto h-[85svh] max-h-[85svh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-2xl bg-paper p-0 text-chestnut-900 backdrop:bg-chestnut-900/40 open:flex"
+          className="drawer fixed inset-x-0 top-auto bottom-0 m-0 mx-auto h-[85svh] max-h-[85svh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-2xl bg-paper p-0 text-chestnut-900 open:flex"
         >
           <div className="flex h-14 shrink-0 items-center justify-between px-6">
             <h2 className="font-heading text-[22px] font-normal">Reading options</h2>

@@ -44,7 +44,9 @@ describe('StepNotes', () => {
     const sheet = screen.getByRole('dialog', { name: 'Why' })
     expect(within(sheet).getByText('Why body')).toBeInTheDocument()
     await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }))
-    expect(screen.queryByText('Why body')).not.toBeInTheDocument()
+    // The text stays in the page while the drawer slides away, but the dialog
+    // itself is closed.
+    expect(screen.queryByRole('dialog', { name: 'Why' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Why' })).toHaveFocus()
   })
 
