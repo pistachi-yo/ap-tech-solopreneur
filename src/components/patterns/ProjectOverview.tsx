@@ -10,6 +10,8 @@ interface ProjectOverviewProps {
   checkedIds: Set<number>
   onToggleItem: (itemId: number) => Promise<void>
   experienced: boolean
+  // The project's short description, shown first. Nothing shows when it is empty.
+  description?: string | null
 }
 
 const CATEGORIES = [
@@ -68,6 +70,7 @@ export function ProjectOverview({
   checkedIds,
   onToggleItem,
   experienced,
+  description,
 }: ProjectOverviewProps) {
   const location = useLocation()
   // Both sections start open on every screen, and open again each time the
@@ -80,6 +83,14 @@ export function ProjectOverview({
 
   return (
     <>
+      {description && (
+        <section aria-labelledby="about-title" className="border-t border-hairline pt-4">
+          <h2 id="about-title" className="font-heading text-[22px] leading-7 font-normal">
+            About this project
+          </h2>
+          <p className="mt-3 text-body text-chestnut-900">{description}</p>
+        </section>
+      )}
       {checklist.length > 0 && (
         <Disclosure
           title="What you’ll need"

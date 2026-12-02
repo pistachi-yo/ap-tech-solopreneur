@@ -35,7 +35,13 @@ const skills: SkillEntry[] = [
   { id: 2, pattern_id: 1, label: 'Ladder stitch', position: 1, resource_id: null, resource: null },
 ]
 
-function setup({ experienced = false, items = checklist, skillList = skills, onToggle = async () => {} } = {}) {
+function setup({
+  experienced = false,
+  items = checklist,
+  skillList = skills,
+  onToggle = async () => {},
+  description = undefined as string | null | undefined,
+} = {}) {
   return render(
     <MemoryRouter>
       <ProjectOverview
@@ -44,6 +50,7 @@ function setup({ experienced = false, items = checklist, skillList = skills, onT
         checkedIds={new Set([1])}
         onToggleItem={onToggle}
         experienced={experienced}
+        description={description}
       />
     </MemoryRouter>,
   )
@@ -75,6 +82,19 @@ afterEach(() => {
 })
 
 describe('ProjectOverview', () => {
+  it('shows the short description under an About this project heading', () => {
+    setup({ description: 'Two fabric rectangles sewn into a tube.' })
+    expect(screen.getByRole('heading', { level: 2, name: 'About this project' })).toBeInTheDocument()
+    expect(screen.getByText('Two fabric rectangles sewn into a tube.')).toBeInTheDocument()
+  })
+
+  it('leaves out the About section when the project has no description', () => {
+    setup({ description: null })
+    expect(screen.queryByRole('heading', { name: 'About this project' })).not.toBeInTheDocument()
+    setup({ description: '' })
+    expect(screen.queryByRole('heading', { name: 'About this project' })).not.toBeInTheDocument()
+  })
+
   it('has no stages section', () => {
     setup()
     expect(screen.queryByRole('heading', { name: 'Stages' })).not.toBeInTheDocument()

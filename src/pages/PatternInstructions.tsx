@@ -99,6 +99,7 @@ function Overview({ slug }: { slug: string | null }) {
               checkedIds={checkedIds}
               onToggleItem={toggleItem}
               experienced={experienced}
+              description={pattern.pattern_description}
             />
           </div>
         </main>
