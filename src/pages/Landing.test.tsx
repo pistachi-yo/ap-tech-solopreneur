@@ -21,7 +21,7 @@ describe('Landing', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(headings).toEqual([
-      'Nothing to sign up for.',
+      'Start with no experience.',
       'Ready when you are.',
     ])
   })
@@ -40,13 +40,17 @@ describe('Landing', () => {
     expect(screen.queryByText(/Start without signing in/)).not.toBeInTheDocument()
   })
 
-  it('the band has two facts, saved in this browser, and no sign-in fact', () => {
+  it('the band has three features: explained simply, look it up, free with no sign ups', () => {
     setup()
-    expect(screen.getByText('Read everything.')).toBeInTheDocument()
-    expect(screen.getByText('Keep your place.')).toBeInTheDocument()
-    expect(screen.getByText('Ticks, bookmarks and progress save in this browser.')).toBeInTheDocument()
+    expect(screen.getByText('Explained simply.')).toBeInTheDocument()
+    expect(screen.getByText('Plain steps for absolute beginners.')).toBeInTheDocument()
+    expect(screen.getByText('Look it up.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Tap any term to learn more without losing your place.'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Free.')).toBeInTheDocument()
+    expect(screen.getByText('No sign ups required.')).toBeInTheDocument()
     expect(screen.queryByText('Sign in when you like.')).not.toBeInTheDocument()
-    expect(screen.queryByText(/this device/)).not.toBeInTheDocument()
   })
 
   it('has the mission section the page can jump to', () => {

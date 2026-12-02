@@ -1,4 +1,4 @@
-// The sections under the hero: what you can do without signing up, the mission
+// The sections under the hero: the key features in a blush band, the mission
 // as a plain statement, and a closing action. Nothing here is about one
 // project, so the page stays true as projects are added.
 
@@ -7,12 +7,16 @@ import { Button } from '@/components/ui/button'
 
 const FACTS = [
   {
-    title: 'Read everything.',
-    body: 'Every project and every step is open to read.',
+    title: 'Explained simply.',
+    body: 'Plain steps for absolute beginners.',
   },
   {
-    title: 'Keep your place.',
-    body: 'Ticks, bookmarks and progress save in this browser.',
+    title: 'Look it up.',
+    body: 'Tap any term to learn more without losing your place.',
+  },
+  {
+    title: 'Free.',
+    body: 'No sign ups required.',
   },
 ]
 
@@ -24,7 +28,7 @@ export function NoSignUp() {
     <section className="border-y border-hairline bg-chestnut-tertiary px-6 py-12 lg:py-20">
       <div className="mx-auto flex max-w-page flex-col gap-5 lg:grid lg:grid-cols-12 lg:gap-x-6">
         <h2 className={`${sectionHeading} lg:col-span-4`}>
-          Nothing to sign up for.
+          Start with no experience.
         </h2>
         <ul className="lg:col-span-7">
           {FACTS.map((fact) => (
