@@ -85,13 +85,13 @@ export function ProjectOverview({
       {checklist.length > 0 && (
         <Disclosure
           title="What you’ll need"
-          hint={user ? `${checkedCount} of ${checklist.length} ready` : `${checklist.length} ${checklist.length === 1 ? 'item' : 'items'}`}
+          hint={`${checkedCount} of ${checklist.length} ready`}
           open={needsOpen}
           onToggle={setNeedsOpen}
         >
           {!user && (
             <p className="mb-3 text-body-sm text-chestnut-label">
-              Tap to tick things off. Sign in to keep your ticks.
+              Tap to tick things off. Your ticks are saved on this device.
             </p>
           )}
           <div className="flex flex-col gap-6">

@@ -200,12 +200,11 @@ describe('StepReader', () => {
     expect(screen.queryByRole('button', { name: /Back to step/ })).not.toBeInTheDocument()
   })
 
-  it('sends a signed-out reader to sign-in and remembers this step', async () => {
+  it('lets a signed-out reader mark a step complete without leaving the page', async () => {
     auth.user = null
     renderAt('/projects/cat-kicker-toy/instructions/15')
     await userEvent.click(await screen.findByRole('button', { name: 'Mark complete' }))
-    expect(screen.getByTestId('where')).toHaveTextContent(
-      '/sign-in|/projects/cat-kicker-toy/instructions/15',
-    )
+    expect(toggle).toHaveBeenCalledWith(150)
+    expect(screen.getByTestId('where')).toHaveTextContent('/projects/cat-kicker-toy/instructions/15')
   })
 })

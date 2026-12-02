@@ -143,7 +143,7 @@ export function ContinueCard({
           </Button>
           {!signedIn && (
             <>
-              <p className="mt-3 text-center text-body">Sign in to save your progress.</p>
+              <p className="mt-3 text-center text-body">Your progress is saved on this device. Sign in to keep it on every device.</p>
               <div className="flex justify-center">
                 <Link
                   to="/sign-in"

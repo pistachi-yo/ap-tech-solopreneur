@@ -44,15 +44,15 @@ describe('ContinueCard', () => {
     expect(screen.getByRole('link', { name: 'Start project' })).toBeInTheDocument()
   })
 
-  it('asks a signed-out reader to sign in to save progress', () => {
+  it('tells a signed-out reader where progress is saved, and links to sign in', () => {
     setup({ mode: 'start', signedIn: false })
-    expect(screen.getByText('Sign in to save your progress.')).toBeInTheDocument()
+    expect(screen.getByText('Your progress is saved on this device. Sign in to keep it on every device.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in')
   })
 
   it('does not ask a signed-in reader to sign in', () => {
     setup({ mode: 'start' })
-    expect(screen.queryByText('Sign in to save your progress.')).not.toBeInTheDocument()
+    expect(screen.queryByText(/saved on this device/)).not.toBeInTheDocument()
   })
 
   it('when every step is done, congratulates and offers only Start over', () => {

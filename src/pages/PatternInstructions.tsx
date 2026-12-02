@@ -50,15 +50,15 @@ function Overview({ slug }: { slug: string | null }) {
   // Projects marked "coming soon" never show their steps, even via a direct link.
   const comingSoon = pattern?.coming_soon === true
   const instructionsView = ready && pattern !== null && !comingSoon
-  const showProgress = instructionsView && !!user && steps.length > 0
+  const showProgress = instructionsView && steps.length > 0
 
-  // Start / Continue / Start again. Progress only exists for signed-in readers.
+  // Start / Continue / Start again, from the account or, signed out, this browser.
   const allDone = steps.length > 0 && completedCount === steps.length
-  const resumeStep = user ? firstUnfinished(steps, completedIds) : null
+  const resumeStep = firstUnfinished(steps, completedIds)
   const startStep = resumeStep ?? steps[0] ?? null
   let mode: ContinueMode = 'start'
-  if (user && allDone) mode = 'again'
-  else if (user && completedCount > 0 && resumeStep) mode = 'continue'
+  if (allDone) mode = 'again'
+  else if (completedCount > 0 && resumeStep) mode = 'continue'
 
   // The tab and screen readers name the project, like the reader pages do.
   const projectName = instructionsView && pattern ? pattern.pattern_name : null
@@ -90,7 +90,7 @@ function Overview({ slug }: { slug: string | null }) {
               slug={slug}
               step={startStep}
               mode={mode}
-              onRestart={user && completedCount > 0 ? reset : undefined}
+              onRestart={completedCount > 0 ? reset : undefined}
               signedIn={!!user}
             />
             <ProjectOverview
