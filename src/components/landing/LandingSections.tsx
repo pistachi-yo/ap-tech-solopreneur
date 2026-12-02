@@ -12,11 +12,7 @@ const FACTS = [
   },
   {
     title: 'Keep your place.',
-    body: 'Ticks, bookmarks and progress save on this device.',
-  },
-  {
-    title: 'Sign in when you like.',
-    body: 'Whatever you saved joins your account.',
+    body: 'Ticks, bookmarks and progress save in this browser.',
   },
 ]
 

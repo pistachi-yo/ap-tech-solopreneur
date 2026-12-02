@@ -34,10 +34,19 @@ describe('Landing', () => {
     expect(screen.queryByText(/Learn about our Mission/)).not.toBeInTheDocument()
   })
 
-  it('is not about one project and says you can start without signing in', () => {
+  it('is not about one project and has no sign-in line', () => {
     setup()
     expect(screen.queryByText(/Cat Kicker/)).not.toBeInTheDocument()
-    expect(screen.getByText(/Start without signing in/)).toBeInTheDocument()
+    expect(screen.queryByText(/Start without signing in/)).not.toBeInTheDocument()
+  })
+
+  it('the band has two facts, saved in this browser, and no sign-in fact', () => {
+    setup()
+    expect(screen.getByText('Read everything.')).toBeInTheDocument()
+    expect(screen.getByText('Keep your place.')).toBeInTheDocument()
+    expect(screen.getByText('Ticks, bookmarks and progress save in this browser.')).toBeInTheDocument()
+    expect(screen.queryByText('Sign in when you like.')).not.toBeInTheDocument()
+    expect(screen.queryByText(/this device/)).not.toBeInTheDocument()
   })
 
   it('has the mission section the page can jump to', () => {
