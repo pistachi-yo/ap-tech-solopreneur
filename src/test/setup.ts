@@ -1,6 +1,12 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, beforeEach } from 'vitest'
+import { clearQueryCache } from '@/lib/queryCache'
+
+// Every test starts with nothing cached from an earlier one.
+beforeEach(() => {
+  clearQueryCache()
+})
 
 // Globals are off, so Testing Library cannot register its own cleanup.
 afterEach(() => {

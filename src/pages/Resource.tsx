@@ -1,9 +1,27 @@
+import { lazy, Suspense, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Header } from '@/components/landing/Header'
 import { BackButton } from '@/components/patterns/BackButton'
-import { MarkdownBody } from '@/components/resources/MarkdownBody'
 import { Button } from '@/components/ui/button'
 import { useResource } from '@/hooks/useResource'
+
+// The markdown renderer is the heaviest part of the site's code and only this
+// page needs it, so it loads on its own, starting as soon as the page opens
+// (alongside the text being fetched) rather than when the text arrives.
+const loadMarkdownBody = () =>
+  import('@/components/resources/MarkdownBody').then((module) => ({
+    default: module.MarkdownBody,
+  }))
+const MarkdownBody = lazy(loadMarkdownBody)
+
+function BodySkeleton() {
+  return (
+    <div className="flex flex-col gap-4" aria-busy="true">
+      <div className="h-12 w-2/3 animate-pulse rounded-lg bg-brand-border/30" />
+      <div className="h-64 animate-pulse rounded-lg bg-brand-border/30" />
+    </div>
+  )
+}
 
 // Only same-site paths are accepted as a "back" target.
 function backTarget(state: unknown): string {
@@ -22,6 +40,10 @@ export default function Resource() {
   const { resource, loading, error, notFound, reload } = useResource(slug)
   const back = backTarget(location.state)
 
+  useEffect(() => {
+    void loadMarkdownBody()
+  }, [])
+
   return (
     <div className="min-h-svh bg-chestnut-tertiary">
       <Header />
@@ -30,12 +52,7 @@ export default function Resource() {
           {back === '/projects' ? 'Back to projects' : 'Back to the project'}
         </BackButton>
 
-        {loading && (
-          <div className="flex flex-col gap-4" aria-busy="true">
-            <div className="h-12 w-2/3 animate-pulse rounded-lg bg-brand-border/30" />
-            <div className="h-64 animate-pulse rounded-lg bg-brand-border/30" />
-          </div>
-        )}
+        {loading && <BodySkeleton />}
 
         {!loading && error && (
           <div role="alert" className="flex flex-col items-start gap-4">
@@ -71,7 +88,9 @@ export default function Resource() {
               </p>
             )}
             <div className="mt-6">
-              <MarkdownBody markdown={resource.body_md} />
+              <Suspense fallback={<BodySkeleton />}>
+                <MarkdownBody markdown={resource.body_md} />
+              </Suspense>
             </div>
           </article>
         )}

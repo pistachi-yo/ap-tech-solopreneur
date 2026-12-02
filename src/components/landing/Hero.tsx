@@ -34,13 +34,17 @@ export function Hero() {
           </p>
         </div>
 
-        <img
-          src="/landing/hero.png"
-          alt="Hands sewing a pink patterned fabric"
-          width={604}
-          height={453}
-          className="aspect-[4/3] w-full rounded-2xl object-cover lg:col-span-6 lg:col-start-7"
-        />
+        <picture className="block lg:col-span-6 lg:col-start-7">
+          <source srcSet="/landing/hero.webp" type="image/webp" />
+          <img
+            src="/landing/hero.png"
+            alt="Hands sewing a pink patterned fabric"
+            width={604}
+            height={453}
+            fetchPriority="high"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
+        </picture>
       </div>
     </section>
   )
