@@ -7,10 +7,6 @@ vi.mock('@/lib/supabaseClient', async () => ({
   supabase: (await import('@/test/supabaseMock')).supabaseMock,
 }))
 
-vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: null, signOut: async () => {} }),
-}))
-
 function setup() {
   render(
     <MemoryRouter>

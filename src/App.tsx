@@ -1,10 +1,9 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Landing from './pages/Landing'
 import PatternInstructions from './pages/PatternInstructions'
 import StepReader from './pages/StepReader'
 import Patterns from './pages/Patterns'
 import Resource from './pages/Resource'
-import SignIn from './pages/SignIn'
 
 function App() {
   return (
@@ -21,7 +20,8 @@ function App() {
           element={<StepReader />}
         />
         <Route path="/resources/:slug" element={<Resource />} />
-        <Route path="/sign-in" element={<SignIn />} />
+        {/* Any other path, such as an old sign-in link, goes home. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

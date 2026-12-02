@@ -12,7 +12,6 @@ import { useChecklistProgress } from '@/hooks/useChecklistProgress'
 import { useExperiencedMode } from '@/hooks/useExperiencedMode'
 import { usePatternSteps } from '@/hooks/usePatternSteps'
 import { useStepProgress } from '@/hooks/useStepProgress'
-import { useAuth } from '@/lib/auth'
 import { firstUnfinished } from '@/lib/stepNav'
 
 // The project overview: where you are, a way into the reader, what you need
@@ -27,7 +26,6 @@ export default function PatternInstructions() {
 }
 
 function Overview({ slug }: { slug: string | null }) {
-  const { user } = useAuth()
   const [experienced, setExperienced] = useExperiencedMode()
   const {
     pattern,
@@ -56,7 +54,7 @@ function Overview({ slug }: { slug: string | null }) {
     steps.flatMap((step) => (step.section_id === null ? [] : [step.section_id])),
   ).size
 
-  // Start / Continue / Start again, from the account or, signed out, this browser.
+  // Start / Continue / Start again, from what is saved in this browser.
   const allDone = steps.length > 0 && completedCount === steps.length
   const resumeStep = firstUnfinished(steps, completedIds)
   const startStep = resumeStep ?? steps[0] ?? null
@@ -99,7 +97,6 @@ function Overview({ slug }: { slug: string | null }) {
                 step={startStep}
                 mode={mode}
                 onRestart={completedCount > 0 ? reset : undefined}
-                signedIn={!!user}
               />
             </div>
             <ProjectOverview

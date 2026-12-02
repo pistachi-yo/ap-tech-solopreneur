@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { BookmarkButton } from '@/components/patterns/BookmarkButton'
 
 describe('BookmarkButton', () => {
-  it('bookmarks directly, with no sign-in needed', async () => {
+  it('bookmarks directly', async () => {
     const onToggle = vi.fn(async () => {})
     render(<BookmarkButton patternId={2} bookmarked={false} onToggle={onToggle} />)
     await userEvent.click(screen.getByRole('button', { name: 'Bookmark this project' }))

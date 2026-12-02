@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { StepAction } from '@/components/reader/StepAction'
 
 describe('StepAction', () => {
-  it('marks complete directly, with no sign-in needed', async () => {
+  it('marks complete directly', async () => {
     const onToggle = vi.fn(async () => {})
     render(<StepAction stepId={150} stepNumber={15} completed={false} onToggle={onToggle} />)
     await userEvent.click(screen.getByRole('button', { name: 'Mark complete' }))

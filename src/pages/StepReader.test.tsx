@@ -5,15 +5,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import StepReader from '@/pages/StepReader'
 import { setTables } from '@/test/supabaseMock'
 
-const auth = vi.hoisted(() => ({ user: null as null | { id: string } }))
 const toggle = vi.hoisted(() => vi.fn())
 const progress = vi.hoisted(() => ({ completed: [] as number[] }))
 
 vi.mock('@/lib/supabaseClient', async () => ({
   supabase: (await import('@/test/supabaseMock')).supabaseMock,
-}))
-vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: auth.user, signOut: async () => {} }),
 }))
 vi.mock('@/hooks/useStepProgress', () => ({
   useStepProgress: () => ({ completedIds: new Set<number>(progress.completed), toggle, error: null }),
@@ -45,7 +41,6 @@ function renderAt(path: string) {
       <Routes>
         <Route path="/projects/:slug/instructions/:step" element={<><StepReader /><Where /></>} />
         <Route path="/projects/:slug/instructions" element={<Where />} />
-        <Route path="/sign-in" element={<Where />} />
       </Routes>
     </MemoryRouter>,
   )
@@ -53,7 +48,6 @@ function renderAt(path: string) {
 
 describe('StepReader', () => {
   beforeEach(() => {
-    auth.user = { id: 'u1' }
     toggle.mockReset()
     progress.completed = []
     setTables({
@@ -200,8 +194,7 @@ describe('StepReader', () => {
     expect(screen.queryByRole('button', { name: /Back to step/ })).not.toBeInTheDocument()
   })
 
-  it('lets a signed-out reader mark a step complete without leaving the page', async () => {
-    auth.user = null
+  it('lets a reader mark a step complete without leaving the page', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/15')
     await userEvent.click(await screen.findByRole('button', { name: 'Mark complete' }))
     expect(toggle).toHaveBeenCalledWith(150)
