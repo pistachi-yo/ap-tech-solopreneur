@@ -14,8 +14,6 @@ export interface ReaderPanelProps {
   onExperiencedChange: (experienced: boolean) => void
   textSize: TextSize
   onTextSizeChange: (size: TextSize) => void
-  stayAwake: boolean
-  onStayAwakeChange: (stayAwake: boolean) => void
   // Called after a step is chosen, so a sheet around the panel can close.
   onNavigate: () => void
   // The rail has no sheet title above it, so it carries its own.
@@ -38,8 +36,6 @@ export function ReaderPanel({
   onExperiencedChange,
   textSize,
   onTextSizeChange,
-  stayAwake,
-  onStayAwakeChange,
   onNavigate,
   showTitle = false,
 }: ReaderPanelProps) {
@@ -73,18 +69,6 @@ export function ReaderPanel({
               // Each option is drawn at roughly the size it sets.
               content: <span style={{ fontSize: TEXT_SIZES[size].size }}>AA</span>,
             }))}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <p className="text-body-sm font-semibold text-chestnut-label">Screen</p>
-          <Segmented
-            label="Screen"
-            value={stayAwake ? 'awake' : 'normal'}
-            onChange={(value) => onStayAwakeChange(value === 'awake')}
-            options={[
-              { value: 'awake', content: 'Stay awake' },
-              { value: 'normal', content: 'Normal' },
-            ]}
           />
         </div>
       </div>

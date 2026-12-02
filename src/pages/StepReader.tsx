@@ -14,10 +14,8 @@ import { Button } from '@/components/ui/button'
 import { useExperiencedMode } from '@/hooks/useExperiencedMode'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { usePatternSteps } from '@/hooks/usePatternSteps'
-import { useStayAwake } from '@/hooks/useStayAwake'
 import { useStepProgress } from '@/hooks/useStepProgress'
 import { useTextSize } from '@/hooks/useTextSize'
-import { useWakeLock } from '@/hooks/useWakeLock'
 import {
   FINISHED_SEGMENT,
   finishedPath,
@@ -43,7 +41,6 @@ export default function StepReader() {
   const navigate = useNavigate()
   const [experienced, setExperienced] = useExperiencedMode()
   const [textSize, setTextSize] = useTextSize()
-  const [stayAwake, setStayAwake] = useStayAwake()
   const { pattern, steps, sections, stepLinks, notes, loading, error, notFound, reload } =
     usePatternSteps(slug ?? null)
   const stepIds = useMemo(() => steps.map((step) => step.id), [steps])
@@ -51,8 +48,6 @@ export default function StepReader() {
   // From 1024px up the options and steps sit in a rail; below, in a sheet.
   const wide = useMediaQuery('(min-width: 1024px)')
   const [sheetOpen, setSheetOpen] = useState(false)
-
-  useWakeLock(stayAwake)
 
   const isFinished = stepParam === FINISHED_SEGMENT
   const stepNumber = parseStepParam(stepParam)
@@ -182,8 +177,6 @@ export default function StepReader() {
     onExperiencedChange: setExperienced,
     textSize,
     onTextSizeChange: setTextSize,
-    stayAwake,
-    onStayAwakeChange: setStayAwake,
     onNavigate: () => setSheetOpen(false),
   }
 

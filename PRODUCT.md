@@ -29,7 +29,7 @@ What sets Unpicked apart from free video tutorials and pattern PDFs:
 
 - Projects have an overview: "What you'll need" checklist, skills, and stages with "n of m done". A Start or Continue button opens the step reader.
 - The step reader shows one step per URL (`/projects/:slug/instructions/:step`) with the photo, the instruction, collapsible notes, a progress bar, and previous/next snippets. Marking a step complete never moves the reader to another step.
-- The screen stays awake while reading (wake lock), and readers can enlarge step photos.
+- Readers can enlarge step photos.
 - Signed-out visitors can read everything. Marking complete and bookmarking need sign-in.
 
 ## Capabilities and Constraints
