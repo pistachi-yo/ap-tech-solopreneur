@@ -23,6 +23,17 @@ interface StepsListProps {
 // not a numbered step. It owns its title ("All steps") and the reader's
 // position ("15 of 22"). Every title stays on one row and truncates. The
 // current step is a tinted row with bold text (and aria-current), never a tag.
+// The red dot of the logo, as the first part of the current row. Every row keeps
+// the empty 8px slot, so numbers and titles stay aligned. The row also has the
+// tint, the bold title and aria-current, so the dot is never the only cue.
+function CurrentDot({ show }: { show: boolean }) {
+  return (
+    <span aria-hidden="true" className="flex size-2 shrink-0">
+      {show && <i className="size-2 rounded-full bg-chestnut-primary" />}
+    </span>
+  )
+}
+
 export function StepsList({
   slug,
   steps,
@@ -86,18 +97,13 @@ export function StepsList({
                         aria-current={current ? 'step' : undefined}
                         onClick={onNavigate}
                         className={cn(
-                          'flex min-h-[52px] items-center gap-3.5 px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
+                          'flex min-h-[52px] items-center gap-3.5 pr-3 pl-4 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
                           current &&
                             'min-h-14 border-y border-hairline bg-chestnut-tertiary text-[19px] font-semibold',
                         )}
                       >
-                        <span
-                          className={cn(
-                            'w-7 shrink-0 text-right font-sans font-medium tabular-nums',
-                            complete && 'text-done',
-                            current && 'text-chestnut-primary',
-                          )}
-                        >
+                        <CurrentDot show={current} />
+                        <span className="w-7 shrink-0 text-right font-sans font-medium tabular-nums">
                           {step.step_number}
                         </span>
                         <span className="min-w-0 flex-1 truncate">
@@ -108,14 +114,6 @@ export function StepsList({
                             <Check className="size-[18px] shrink-0 text-done" aria-hidden="true" />
                             <span className="sr-only">(completed)</span>
                           </>
-                        )}
-                        {current && !complete && (
-                          <span
-                            aria-hidden="true"
-                            className="shrink-0 text-body-sm font-semibold text-chestnut-primary"
-                          >
-                            Now
-                          </span>
                         )}
                       </Link>
                     </li>
@@ -131,10 +129,11 @@ export function StepsList({
           aria-current={finishedCurrent ? 'step' : undefined}
           onClick={onNavigate}
           className={cn(
-            'mt-1 flex min-h-[52px] items-center gap-3.5 px-3 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
+            'mt-1 flex min-h-[52px] items-center gap-3.5 pr-3 pl-4 text-body outline-none hover:bg-chestnut-tertiary focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-chestnut-900',
             finishedCurrent && 'bg-chestnut-tertiary font-semibold',
           )}
         >
+          <CurrentDot show={finishedCurrent} />
           <span className="flex w-7 shrink-0 justify-end text-chestnut-primary" aria-hidden="true">
             <PartyPopper className="size-[22px]" />
           </span>
