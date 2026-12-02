@@ -48,7 +48,7 @@ describe('useStepProgress signed out', () => {
   })
 
   it('still works for this visit when the browser will not store it', async () => {
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    vi.spyOn(Object.getPrototypeOf(window.localStorage), 'setItem').mockImplementation(() => {
       throw new Error('full')
     })
     const { result } = renderHook(() => useStepProgress([5, 6]))
