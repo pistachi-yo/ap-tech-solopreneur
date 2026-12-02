@@ -253,31 +253,22 @@ export default function StepReader() {
       }
       heading={
         // The number and title are one line of text, so a long title wraps back
-        // under the number. The red dot of the logo hangs in the gutter beside
-        // the first line, centred on the lowercase letters.
-        <div className="relative">
+        // under the number.
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
+        >
           <span
             aria-hidden="true"
-            className="absolute top-0 -left-4 flex h-[38px] items-center @3xl:-left-6 @3xl:h-[42px]"
+            className="mr-4 text-numeral [font-feature-settings:'lnum']"
           >
-            <i className="block size-2 translate-y-[5px] rounded-full bg-chestnut-primary @3xl:size-2.5 @3xl:translate-y-[5.5px]" />
+            {step.step_number}
           </span>
-          <h2
-            ref={headingRef}
-            tabIndex={-1}
-            className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
-          >
-            <span
-              aria-hidden="true"
-              className="mr-4 text-numeral [font-feature-settings:'lnum']"
-            >
-              {step.step_number}
-            </span>
-            <span className="sr-only">Step {step.step_number}:</span>{' '}
-            {title}
-            {completed && <span className="sr-only"> (completed)</span>}
-          </h2>
-        </div>
+          <span className="sr-only">Step {step.step_number}:</span>{' '}
+          {title}
+          {completed && <span className="sr-only"> (completed)</span>}
+        </h2>
       }
       watchOut={
         <StepNotes
