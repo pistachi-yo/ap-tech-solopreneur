@@ -1,6 +1,6 @@
-// Progress for readers who are not signed in, kept in this browser. It joins
-// the account when they sign in (see guestMerge.ts). Every storage access is
-// guarded: storage can be unavailable, and bad data is treated as empty.
+// Progress, bookmarks and checklist ticks, kept in this browser. Every storage
+// access is guarded: storage can be unavailable, and bad data is treated as
+// empty.
 export const GUEST_KEY = 'unpicked:guest-progress:v1'
 
 export interface GuestProgress {
