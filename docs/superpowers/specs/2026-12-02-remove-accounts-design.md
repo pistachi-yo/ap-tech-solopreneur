@@ -3,7 +3,7 @@
 Status: awaiting approval. Nothing has been built.
 
 ## Intent and why
-Cut scope for the MVP. The sign-in and registration flow had many dead ends on both the screen and the backend (no password reset, no resend, no confirmation landing, raw error text, and Supabase's built-in email sender only delivers to project team members at 2 a hour). Fixing them is more work than the feature is worth for an MVP whose job is "people can follow a project". The owner chose to remove accounts, not fix or hide them.
+Cut scope for the MVP. The sign-in and registration flow had many dead ends on both the screen and the backend (no password reset, no resend, no confirmation landing, raw error text, and Supabase's built-in email sender only delivers to project team members at 2 emails an hour). Fixing them is more work than the feature is worth for an MVP whose job is "people can follow a project". The owner chose to remove accounts, not fix or hide them.
 
 ## Goals
 - No sign-in, sign-up, sign-out or account UI anywhere.
