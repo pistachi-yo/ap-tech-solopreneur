@@ -83,7 +83,7 @@ export function PatternCard({
           ) : (
             // The card draws the focus ring, so the button does not.
             <Button asChild className="focus-visible:outline-0">
-              <Link
+              <Link viewTransition
                 to={`/projects/${pattern.slug}/instructions`}
                 className="after:absolute after:inset-0 after:content-['']"
               >

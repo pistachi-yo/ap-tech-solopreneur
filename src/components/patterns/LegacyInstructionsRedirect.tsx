@@ -67,7 +67,7 @@ export function LegacyInstructionsRedirect({ id }: { id: number }) {
               It may have been moved or the link may be wrong.
             </p>
             <Button asChild>
-              <Link to="/projects">Browse projects</Link>
+              <Link viewTransition to="/projects">Browse projects</Link>
             </Button>
           </div>
         )}

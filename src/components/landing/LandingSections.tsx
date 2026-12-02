@@ -69,7 +69,7 @@ export function ClosingBand() {
       <div className="mx-auto flex max-w-page flex-col gap-5">
         <h2 className={sectionHeading}>Ready when you are.</h2>
         <Button asChild size="lg" className="w-full sm:w-auto sm:self-start">
-          <Link to="/projects">Start sewing</Link>
+          <Link viewTransition to="/projects">Start sewing</Link>
         </Button>
       </div>
     </section>

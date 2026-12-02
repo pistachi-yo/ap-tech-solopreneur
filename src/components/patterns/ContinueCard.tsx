@@ -131,7 +131,7 @@ export function ContinueCard({
               </h2>
             </div>
             <Button asChild size="lg" className="mt-5 w-full">
-              <Link ref={startRef} to={stepPath(slug, step.step_number)}>
+              <Link viewTransition ref={startRef} to={stepPath(slug, step.step_number)}>
                 {ACTION[mode]}
               </Link>
             </Button>

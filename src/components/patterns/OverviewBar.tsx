@@ -30,7 +30,7 @@ export function OverviewBar({
         )}
       >
         <Button asChild variant="ghost" className="pr-2.5 pl-1">
-          <Link to={to} aria-label={`Back to ${label.toLowerCase()}`}>
+          <Link viewTransition to={to} aria-label={`Back to ${label.toLowerCase()}`}>
             <ChevronLeft className="size-6" aria-hidden="true" />
             {label}
           </Link>

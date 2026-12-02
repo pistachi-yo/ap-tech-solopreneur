@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ZoomIn } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
+import { markStepDirection } from '@/lib/stepTransition'
 import { Header } from '@/components/landing/Header'
 import { ReaderBar } from '@/components/reader/ReaderBar'
 import { FinishedScreen } from '@/components/reader/FinishedScreen'
@@ -69,9 +70,14 @@ export default function StepReader() {
   const headingRef = useRef<HTMLHeadingElement>(null)
   const goTo = useCallback(
     (target: PatternStep | null) => {
-      if (target && slug) navigate(stepPath(slug, target.step_number))
+      if (!target || !slug) return
+      // Forward slides in from the right, back from the left. From the Finished
+      // screen the only way is back.
+      const forward = !isFinished && target.step_number > (stepNumber ?? 0)
+      markStepDirection(forward ? 'next' : 'prev')
+      navigate(stepPath(slug, target.step_number), { viewTransition: true })
     },
-    [navigate, slug],
+    [navigate, slug, isFinished, stepNumber],
   )
 
   // Screen readers hear the change: focus moves to the new step's heading.
@@ -96,7 +102,10 @@ export default function StepReader() {
   const onLastStep = located !== null && nextStep === null
   const goNext = useCallback(() => {
     if (nextStep) goTo(nextStep)
-    else if (slug) navigate(finishedPath(slug))
+    else if (slug) {
+      markStepDirection('next')
+      navigate(finishedPath(slug), { viewTransition: true })
+    }
   }, [goTo, navigate, nextStep, slug])
   const canGoNext = !isFinished && located !== null
   useEffect(() => {
@@ -146,7 +155,7 @@ export default function StepReader() {
                 It may have been moved or the link may be wrong.
               </p>
               <Button asChild>
-                <Link to={notFound || pattern === null || comingSoon ? '/projects' : overview}>
+                <Link viewTransition to={notFound || pattern === null || comingSoon ? '/projects' : overview}>
                   {notFound || pattern === null || comingSoon
                     ? 'Browse projects'
                     : 'Back to overview'}

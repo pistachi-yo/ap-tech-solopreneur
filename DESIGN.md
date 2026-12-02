@@ -242,6 +242,21 @@ Four styles. A screen has at most one solid chestnut button.
 ### Finished splash (signature)
 A full chestnut screen with no header: a stitched check illustration (saffron running-stitch ring, cream disc, chestnut check that draws itself, dotted thread and needle, scattered flecks), "You made it", one line of generic copy and one saffron "View other projects" button. Copy and picture are the same for every project. Motion runs once and is off for reduced motion.
 
+## Motion
+
+Quiet and quick. Motion shows what changed and where the reader is; it never decorates. The reader is doing a task, so it stays out of the way.
+
+- **Timing.** Feedback 100–150 ms, a state change 150–300 ms, a page change under 300 ms. Things leave faster than they arrive. Arrivals ease out on `cubic-bezier(0.16, 1, 0.3, 1)`; there is no bounce or elastic.
+- **Between pages.** A cross-fade (old 120 ms, new 180 ms) through the browser's view transition, switched on by `viewTransition` on every in-app link and navigation. Browsers without view transitions change page at once.
+- **Between steps.** The step slides 16px in the direction of travel while it fades (old 120 ms, new 220 ms): forward comes in from the right, back from the left. The reader bar and the footer stay put. Jumping from the steps list only fades.
+- **Mark complete and Undo.** The new button starts out looking like the one it replaces and settles into its own look in about 200 ms, and the check draws itself. Arriving at a step that is already complete shows none of it.
+- **Progress bar.** The width eases over 300 ms.
+- **Accordions.** The native disclosure glides open (240 ms) and shut (180 ms), and its chevron turns in 200 ms. Browsers without support open and close at once.
+- **Reduced motion.** Nothing moves sideways or in height. Pages and steps fade in about 100 ms, accordions and the chevron switch at once, and the colour and stroke changes on Mark complete and Undo stay, because they carry the state.
+
+### Named Rules
+**The Quiet Motion Rule.** Move only opacity, colour, a short translate and strokes. No animation runs unprompted: each one answers something the reader did.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -259,3 +274,4 @@ A full chestnut screen with no header: a stitched check illustration (saffron ru
 - **Don't** use saffron for actions, links or warnings.
 - **Don't** vary the description's text size within a step, or pair a step number with a differently weighted title.
 - **Don't** let Next complete a step, or let any control move the learner on without their choosing.
+- **Don't** add motion that runs on its own, bounces, or moves anything but opacity, colour, a short translate, strokes and the accordion's height.

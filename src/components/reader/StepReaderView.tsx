@@ -85,7 +85,12 @@ export function StepReaderView({
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         {bar}
-        <main key={contentKey} className="relative flex min-h-0 flex-1 flex-col">
+        <main
+          key={contentKey}
+          // Named so the step changes on its own in a view transition, while
+          // the bar and footer stay put.
+          className="relative flex min-h-0 flex-1 flex-col [view-transition-name:step-content]"
+        >
           <div
             ref={ref}
             onScroll={update}

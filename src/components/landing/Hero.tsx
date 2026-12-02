@@ -25,7 +25,7 @@ export function Hero() {
             size="lg"
             className="mt-1 w-full sm:w-auto sm:self-start"
           >
-            <Link to="/projects">Start sewing</Link>
+            <Link viewTransition to="/projects">Start sewing</Link>
           </Button>
         </div>
 
