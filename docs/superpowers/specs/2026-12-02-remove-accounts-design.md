@@ -1,6 +1,6 @@
 # Remove accounts from the MVP: short design
 
-Status: awaiting approval. Nothing has been built.
+Status: approved by the owner on 2026-12-02. Nothing has been built.
 
 ## Intent and why
 Cut scope for the MVP. The sign-in and registration flow had many dead ends on both the screen and the backend (no password reset, no resend, no confirmation landing, raw error text, and Supabase's built-in email sender only delivers to project team members at 2 emails an hour). Fixing them is more work than the feature is worth for an MVP whose job is "people can follow a project". The owner chose to remove accounts, not fix or hide them.
@@ -40,7 +40,7 @@ Simplify: `useBookmarks`, `useChecklistProgress`, `useStepProgress` and `Pattern
 Copy (my calls, for the owner to check):
 - Hero: remove the line "Start without signing in." and put nothing in its place.
 - "Nothing to sign up for." band: remove the third row ("Sign in when you like."), leaving two rows; keep the heading, which is still true.
-- Project overview: keep "Your progress is saved on this device." and drop the rest of the note and its Sign in link. Reason: it is existing copy, and it warns readers about the browser-only trade-off.
+- Project overview: the note becomes "Your progress is saved in this browser." and the rest of it and its Sign in link are dropped. "Browser" is accurate (saved progress is per browser, not per device), and it warns readers about the browser-only trade-off. Any other copy or comment saying "on this device" changes to "in this browser" too.
 
 Docs: PRODUCT.md lines on "with or without an account" and on merging into an account; DESIGN.md Header section (remove Sign in, the Account button and panel, and "sign in" from the top-level pages list), the Landing band and hero note, and the overview note.
 
