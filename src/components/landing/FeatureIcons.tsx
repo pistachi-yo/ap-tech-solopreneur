@@ -22,11 +22,11 @@ export function StepIcon({ className }: { className?: string }) {
       focusable="false"
       className={className}
     >
-      <rect className="fi-d" pathLength={1} style={at(0, 0.7)} stroke="#2b2f36" x="40" y="6" width="60" height="88" rx="6" />
+      <rect className="fi-d" pathLength={1} style={at(0, 0.7)} stroke="#2b2f36" fill="#fff" x="40" y="6" width="60" height="88" rx="6" />
       <path className="fi-d" pathLength={1} style={at(0.5, 0.4)} stroke="#2b2f36" d="M51 24 l5 -3.5 V40" />
       <line className="fi-d" pathLength={1} style={at(0.8, 0.3)} stroke="#953623" x1="64" y1="24" x2="82" y2="24" />
-      <rect className="fi-d" pathLength={1} style={at(0.9, 0.4)} stroke="#4b5260" x="51" y="48" width="38" height="20" rx="3" />
-      <g className="fi-f" style={at(1.2, 0.3)}><rect x="60" y="54" width="20" height="8" rx="1" stroke="#aab1bc" /></g>
+      <rect className="fi-d" pathLength={1} style={at(0.9, 0.4)} stroke="#4b5260" fill="#ffece8" x="51" y="48" width="38" height="20" rx="3" />
+      <g className="fi-f" style={at(1.2, 0.3)}><rect x="60" y="54" width="20" height="8" rx="1" stroke="#aab1bc" fill="#fff" /></g>
       <line className="fi-d" pathLength={1} style={at(1.3, 0.4)} stroke="#4b5260" x1="51" y1="77" x2="89" y2="77" />
       <line className="fi-d" pathLength={1} style={at(1.5, 0.4)} stroke="#4b5260" x1="51" y1="85" x2="76" y2="85" />
     </svg>
@@ -52,7 +52,7 @@ export function TermIcon({ className }: { className?: string }) {
       <line x1="62" y1="35" x2="92" y2="35" stroke="#953623" strokeWidth="1.8" strokeDasharray="0.1 5" />
       <circle className="fi-ring" style={at(0.4)} cx="77" cy="29" r="14" stroke="#953623" />
       <g className="fi-r" style={at(0.8, 0.45)}>
-      <path d="M36 54 H69 L77 46 L85 54 H104 A8 8 0 0 1 112 62 V84 A8 8 0 0 1 104 92 H36 A8 8 0 0 1 28 84 V62 A8 8 0 0 1 36 54 Z" stroke="#2b2f36" />
+      <path d="M36 54 H69 L77 46 L85 54 H104 A8 8 0 0 1 112 62 V84 A8 8 0 0 1 104 92 H36 A8 8 0 0 1 28 84 V62 A8 8 0 0 1 36 54 Z" stroke="#2b2f36" fill="#fff" />
       <line x1="40" y1="68" x2="72" y2="68" stroke="#2b2f36" strokeWidth="2" />
       <line x1="40" y1="80" x2="100" y2="80" stroke="#4b5260" />
       </g>
