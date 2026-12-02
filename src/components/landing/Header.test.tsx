@@ -12,10 +12,18 @@ function setup() {
 }
 
 describe('Header', () => {
-  it('has the logo home and a Projects link', () => {
+  it('has only the logo, which links home', () => {
     setup()
-    expect(screen.getByRole('link', { name: 'Unpicked home' })).toHaveAttribute('href', '/')
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects')
+    const links = screen.getAllByRole('link')
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveAccessibleName('Unpicked home')
+    expect(links[0]).toHaveAttribute('href', '/')
+  })
+
+  it('has no Projects link and no navigation', () => {
+    setup()
+    expect(screen.queryByRole('link', { name: 'Projects' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })
 
   it('has no Sign in link', () => {

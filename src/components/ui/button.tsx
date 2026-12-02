@@ -8,9 +8,7 @@ import { cn } from '@/lib/utils'
 // index.css. One solid (primary) button per screen.
 //  - default (primary): chestnut fill, white text.
 //  - secondary: 2px chestnut outline, ink text, no fill.
-//  - ghost: no border or fill, chestnut text. Without an icon it is the main
-//    navigation item; the page you are on carries aria-current="page" and is
-//    underlined.
+//  - ghost: no border or fill, chestnut text.
 // Hover and pressed are tints, never a change of size. Focus is a 3px ink
 // outline. Disabled drops to 45% opacity.
 const buttonVariants = cva(
@@ -23,7 +21,7 @@ const buttonVariants = cva(
         secondary:
           'rounded-xl border-2 border-chestnut-primary bg-transparent font-semibold tracking-[0.01em] text-chestnut-900 hover:bg-chestnut-tertiary active:bg-tint-pressed focus-visible:outline-offset-2',
         ghost:
-          'rounded-control font-medium text-chestnut-primary hover:bg-chestnut-tertiary active:bg-tint-pressed focus-visible:outline-offset-1 aria-[current=page]:font-semibold aria-[current=page]:text-chestnut-900 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[6px]',
+          'rounded-control font-medium text-chestnut-primary hover:bg-chestnut-tertiary active:bg-tint-pressed focus-visible:outline-offset-1',
       },
       size: {
         // 44px: the minimum touch target.
