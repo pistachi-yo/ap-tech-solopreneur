@@ -98,69 +98,65 @@ export function ContinueCard({
     'font-heading font-normal tracking-[-0.005em] text-balance text-chestnut-900'
 
   return (
-    <section
-      aria-label="Continue"
-      className={
-        mode === 'again'
-          ? // Full width on phones; from 640px it sits inside the column, with the
-          // same edges as the photo and progress bar above it.
-          '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center sm:mx-0 sm:rounded-xl sm:border-2'
-          : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 sm:mx-0 sm:rounded-xl sm:border ${signedIn ? 'pb-6' : 'pb-2'}`
-      }
-    >
-      {mode === 'again' ? (
-        <>
-          <h2
-            className={`${heading} text-step break-words`}
-          >
-            Congratulations, you finished this project.
-          </h2>
-          {onRestart && <StartOver onRestart={handleRestart} />}
-        </>
-      ) : (
-        <>
-          {mode === 'continue' && (
-            <p className="mb-2 text-body-sm text-chestnut-label">Continue where you left off</p>
-          )}
-          {/* The number and title share a baseline, as in the reader. */}
-          <div className="flex items-baseline gap-3">
-            <span
-              aria-hidden="true"
-              className="shrink-0 font-heading text-step font-normal text-numeral [font-feature-settings:'lnum']"
+    <div>
+      <section
+        aria-label="Continue"
+        className={
+          mode === 'again'
+            ? // Full width on phones; from 640px it sits inside the column, with the
+            // same edges as the photo and progress bar above it.
+            '-mx-6 border-y-2 border-done bg-done-tint px-6 pt-7 pb-4 text-center sm:mx-0 sm:rounded-xl sm:border-2'
+            : `-mx-6 border-y border-hairline bg-chestnut-tertiary px-6 pt-6 sm:mx-0 sm:rounded-xl sm:border pb-6`
+        }
+      >
+        {mode === 'again' ? (
+          <>
+            <h2
+              className={`${heading} text-step break-words`}
             >
-              {step.step_number}
-            </span>
-            <h2 className={`${heading} text-step`}>
-              <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
-              {step.title ? ' ' : null}
-              {step.title}
+              Congratulations, you finished this project.
             </h2>
-          </div>
-          <Button asChild size="lg" className="mt-5 w-full">
-            <Link ref={startRef} to={stepPath(slug, step.step_number)}>
-              {ACTION[mode]}
-            </Link>
-          </Button>
-          {!signedIn && (
-            <>
-              <p className="mt-3 text-center text-body">Your progress is saved on this device. Sign in to keep it on every device.</p>
-              <div className="flex justify-center">
-                <Link
-                  to="/sign-in"
-                  state={{ from: location.pathname }}
-                  className="link inline-flex min-h-11 items-center text-body"
-                >
-                  Sign in
-                </Link>
-              </div>
-            </>
-          )}
-          {onRestart && <StartOver onRestart={handleRestart} />}
-        </>
+            {onRestart && <StartOver onRestart={handleRestart} />}
+          </>
+        ) : (
+          <>
+            {/* The number and title share a baseline, as in the reader. */}
+            <div className="flex items-baseline gap-3">
+              <span
+                aria-hidden="true"
+                className="shrink-0 font-heading text-step font-normal text-numeral [font-feature-settings:'lnum']"
+              >
+                {step.step_number}
+              </span>
+              <h2 className={`${heading} text-step`}>
+                <span className="sr-only">Step {step.step_number}{step.title ? ':' : ''}</span>
+                {step.title ? ' ' : null}
+                {step.title}
+              </h2>
+            </div>
+            <Button asChild size="lg" className="mt-5 w-full">
+              <Link ref={startRef} to={stepPath(slug, step.step_number)}>
+                {ACTION[mode]}
+              </Link>
+            </Button>
+            {onRestart && <StartOver onRestart={handleRestart} />}
+          </>
+        )}
+        <p role="status" className="sr-only">
+          {announcement}
+        </p>
+      </section>
+      {/* Under the band, on the page, so nothing sits between Continue and Start
+          over. A text link, not a button: signed-out progress stays in this browser. */}
+      {!signedIn && mode !== 'again' && (
+        <p className="mt-4 text-body-sm text-chestnut-label">
+          Your progress is saved on this device.{' '}
+          <Link to="/sign-in" state={{ from: location.pathname }} className="link">
+            Sign in
+          </Link>{' '}
+          to keep it on every device.
+        </p>
       )}
-      <p role="status" className="sr-only">
-        {announcement}
-      </p>
-    </section>
+    </div>
   )
 }
