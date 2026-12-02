@@ -1,5 +1,5 @@
 // The top of the home page, on paper: the headline, a short intro and one
-// action, with the photo beside it from 1024px (below it on phones). The button is full width on phones. The copy is about
+// action, with the sewing illustration beside it from 1024px (below it on phones). The button is full width on phones. The copy is about
 // how Unpicked teaches, not about any one project.
 
 import { Link } from 'react-router'
@@ -29,17 +29,14 @@ export function Hero() {
           </Button>
         </div>
 
-        <picture className="block lg:col-span-6 lg:col-start-7">
-          <source srcSet="/landing/hero.webp" type="image/webp" />
-          <img
-            src="/landing/hero.png"
-            alt="Hands sewing a pink patterned fabric"
-            width={604}
-            height={453}
-            fetchPriority="high"
-            className="aspect-[4/3] w-full rounded-2xl object-cover"
-          />
-        </picture>
+        <img
+          src="/landing/hero-sewing.svg"
+          alt="Two pieces of fabric being sewn together along one edge with a line of stitches"
+          width={800}
+          height={600}
+          fetchPriority="high"
+          className="aspect-[4/3] w-full rounded-2xl border border-hairline object-cover lg:col-span-6 lg:col-start-7"
+        />
       </div>
     </section>
   )
