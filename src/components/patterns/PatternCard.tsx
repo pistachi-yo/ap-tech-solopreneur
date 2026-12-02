@@ -1,43 +1,50 @@
 import { Link } from 'react-router'
 import { BookmarkButton } from '@/components/patterns/BookmarkButton'
 import { ComingSoonBand } from '@/components/patterns/ComingSoonBand'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import type { PatternListing } from '@/hooks/usePatterns'
 import { cn } from '@/lib/utils'
-import type { Pattern } from '@/types/database'
 
 interface PatternCardProps {
-  pattern: Pattern
+  pattern: PatternListing
   bookmarked: boolean
   onToggleBookmark: (patternId: number) => Promise<void>
 }
 
+function plural(count: number, word: string) {
+  return `${count} ${word}${count === 1 ? '' : 's'}`
+}
+
+// A project in the list, flat like the overview and reader: a hairline edge,
+// no shadow, no lift. The photo sits in the reader's 3:2 frame on Blush with
+// the whole picture shown, then the name, a byline, and a short description.
 export function PatternCard({
   pattern,
   bookmarked,
   onToggleBookmark,
 }: PatternCardProps) {
+  const { stepCount, stageCount } = pattern
+  // "5 stages, 29 steps total", or "8 steps" without stages. Projects that
+  // are not available yet show their level only.
+  const counts =
+    pattern.coming_soon || stepCount === 0
+      ? null
+      : stageCount > 0
+        ? `${plural(stageCount, 'stage')}, ${plural(stepCount, 'step')} total`
+        : plural(stepCount, 'step')
+
   return (
-    <Card
+    <div
       className={cn(
-        pattern.coming_soon
-          ? 'bg-brand-border/15'
-          : [
-              // The whole card is the link target (see the stretched link
-              // below), so hover and pressed states are driven by that link.
-              'relative transition-[transform,box-shadow,border-color,background-color] duration-150 motion-reduce:transition-none',
-              'has-[a:hover]:border-chestnut-primary',
-              'has-[a:hover:not(:active)]:-translate-y-0.5 has-[a:hover:not(:active)]:shadow-[0_8px_18px_-8px_rgba(149,54,35,0.45)] motion-reduce:has-[a:hover:not(:active)]:translate-y-0',
-              'has-[a:active]:border-chestnut-primary has-[a:active]:bg-chestnut-tertiary',
-              'has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-chestnut-primary has-[a:focus-visible]:ring-offset-2',
-            ],
+        'relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-paper',
+        !pattern.coming_soon && [
+          // The whole card is the link target (see the stretched link below),
+          // so hover, pressed and focus are driven by that link.
+          'transition-colors duration-150 motion-reduce:transition-none',
+          'has-[a:hover]:bg-chestnut-tertiary',
+          'has-[a:active]:bg-[#f6d9d2]',
+          'has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-chestnut-900',
+        ],
       )}
     >
       {pattern.image_url && (
@@ -46,27 +53,29 @@ export function PatternCard({
           alt={pattern.pattern_name}
           loading="lazy"
           className={cn(
-            'aspect-video w-full object-cover',
+            'aspect-[3/2] w-full border-b border-hairline bg-chestnut-tertiary object-contain',
             pattern.coming_soon && 'grayscale',
           )}
         />
       )}
       {pattern.coming_soon && <ComingSoonBand />}
       <div
-        className={cn('flex flex-1 flex-col', pattern.coming_soon && 'opacity-60')}
+        className={cn(
+          'flex flex-1 flex-col gap-3 p-5',
+          pattern.coming_soon && 'opacity-60',
+        )}
       >
-        <CardHeader className="pt-6">
-          <Badge variant={pattern.skill_level === 'Advanced' ? 'advanced' : 'beginner'}>
-            {pattern.skill_level}
-          </Badge>
-          <CardTitle>{pattern.pattern_name}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-body text-chestnut-900">
-            {pattern.pattern_description}
-          </p>
-        </CardContent>
-        <CardFooter>
+        <h2 className="font-heading text-[22px] leading-7 font-normal text-chestnut-900">
+          {pattern.pattern_name}
+        </h2>
+        <div className="text-body-sm text-chestnut-label">
+          <p className="font-medium">{pattern.skill_level}</p>
+          {counts && <p>{counts}</p>}
+        </div>
+        <p className="line-clamp-4 text-body text-chestnut-900">
+          {pattern.pattern_description}
+        </p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           {pattern.coming_soon ? (
             <p className="text-body-sm font-medium text-chestnut-label">
               Instructions aren’t available yet.
@@ -78,7 +87,7 @@ export function PatternCard({
                 to={`/projects/${pattern.slug}/instructions`}
                 className="after:absolute after:inset-0 after:content-['']"
               >
-                Start making
+                Start project
               </Link>
             </Button>
           )}
@@ -89,8 +98,8 @@ export function PatternCard({
               onToggle={onToggleBookmark}
             />
           </div>
-        </CardFooter>
+        </div>
       </div>
-    </Card>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Header } from '@/components/landing/Header'
+import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { PatternCard } from '@/components/patterns/PatternCard'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -30,25 +30,21 @@ export default function Patterns() {
       : patterns.filter((pattern) => pattern.skill_level === skillLevel)
 
   return (
-    <div className="min-h-svh bg-chestnut-tertiary">
-      <Header />
-      <section className="bg-chestnut-primary">
-        <div className="mx-auto max-w-page px-3 py-10 sm:px-6">
-          <h1 className="font-heading text-h1 font-normal tracking-[-1.5px] text-chestnut-tertiary">
-            Find your next project here
-            <span className="text-chestnut-900">.</span>
-          </h1>
-        </div>
-      </section>
+    <div className="min-h-svh bg-paper">
+      <OverviewBar to="/" label="Home" className="max-w-page px-5" />
+      <main className="mx-auto flex max-w-page flex-col gap-6 px-6 pt-2 pb-10">
+        <h1 className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 md:text-[34px] md:leading-[42px]">
+          Find your next project here.
+        </h1>
 
-      <main className="mx-auto max-w-page px-3 py-8 sm:px-6">
-        <div className="mb-8 flex items-center gap-6">
+        <div className="flex items-center gap-6">
           <Label htmlFor="skill-level" className="w-24 shrink-0 text-body">
             Skill level
           </Label>
           <div className="w-full max-w-52">
             <Select
               id="skill-level"
+              className="h-12 border-chestnut-control bg-paper pl-4 text-body"
               value={skillLevel}
               onChange={(event) => setSkillLevel(event.target.value)}
             >
@@ -63,7 +59,7 @@ export default function Patterns() {
         </div>
 
         {bookmarkError && (
-          <p role="alert" className="mb-4 text-body-sm text-chestnut-primary">
+          <p role="alert" className="text-body-sm text-chestnut-primary">
             {bookmarkError}
           </p>
         )}
@@ -76,7 +72,7 @@ export default function Patterns() {
             {[0, 1, 2].map((key) => (
               <div
                 key={key}
-                className="h-96 animate-pulse rounded-lg bg-brand-border/30"
+                className="h-96 animate-pulse rounded-2xl bg-chestnut-tertiary"
               />
             ))}
           </div>

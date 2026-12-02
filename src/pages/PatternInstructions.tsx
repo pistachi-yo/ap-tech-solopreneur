@@ -152,7 +152,7 @@ function Overview({ slug }: { slug: string | null }) {
 
           {ready && pattern && comingSoon && (
             <div className="overflow-hidden rounded-xl border border-hairline bg-paper">
-              <ComingSoonBand className="py-4" />
+              <ComingSoonBand className="px-6 py-3" />
               <div className="flex flex-col items-start gap-4 p-6">
                 <h1 className="font-heading text-h1 font-normal tracking-[-1.5px] text-chestnut-900">
                   {pattern.pattern_name}
