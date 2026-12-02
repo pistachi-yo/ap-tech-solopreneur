@@ -15,7 +15,7 @@ const FACTS = [
     body: 'Tap any term to learn more without losing your place.',
   },
   {
-    title: 'Free.',
+    title: 'Start right away.',
     body: 'No sign ups required.',
   },
 ]

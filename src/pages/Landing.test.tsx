@@ -40,7 +40,7 @@ describe('Landing', () => {
     expect(screen.queryByText(/Start without signing in/)).not.toBeInTheDocument()
   })
 
-  it('the band has three features: explained simply, look it up, free with no sign ups', () => {
+  it('the band has three features: explained simply, look it up, start with no sign ups', () => {
     setup()
     expect(screen.getByText('Explained simply.')).toBeInTheDocument()
     expect(screen.getByText('Plain steps for absolute beginners.')).toBeInTheDocument()
@@ -48,7 +48,7 @@ describe('Landing', () => {
     expect(
       screen.getByText('Tap any term to learn more without losing your place.'),
     ).toBeInTheDocument()
-    expect(screen.getByText('Free.')).toBeInTheDocument()
+    expect(screen.getByText('Start right away.')).toBeInTheDocument()
     expect(screen.getByText('No sign ups required.')).toBeInTheDocument()
     expect(screen.queryByText('Sign in when you like.')).not.toBeInTheDocument()
   })
