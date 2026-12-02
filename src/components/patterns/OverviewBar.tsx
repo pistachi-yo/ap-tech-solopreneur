@@ -9,6 +9,8 @@ interface OverviewBarProps {
   to?: string
   label?: string
   className?: string
+  // Overrides the bar's Paper ground, for a page that sits on another tint.
+  barClassName?: string
 }
 
 // The back bar: one way back, in the same place and style as the reader's
@@ -17,9 +19,10 @@ export function OverviewBar({
   to = '/projects',
   label = 'Projects',
   className,
+  barClassName,
 }: OverviewBarProps) {
   return (
-    <header className="bg-paper">
+    <header className={cn('bg-paper', barClassName)}>
       <div
         className={cn(
           'mx-auto flex h-12 w-full max-w-[720px] items-center px-1',

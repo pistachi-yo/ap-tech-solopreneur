@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { OverviewBar } from '@/components/patterns/OverviewBar'
+import { Header } from '@/components/landing/Header'
 import { PatternCard } from '@/components/patterns/PatternCard'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -42,8 +42,8 @@ export default function Patterns() {
 
   return (
     <div className="min-h-svh bg-paper">
-      <OverviewBar to="/" label="Home" className="max-w-page px-5" />
-      <main className="mx-auto flex max-w-page flex-col gap-6 px-6 pt-2 pb-10">
+      <Header />
+      <main className="mx-auto flex max-w-page flex-col gap-6 px-6 pt-6 pb-10 lg:pt-10">
         <h1 className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 md:text-[34px] md:leading-[42px]">
           Find your next project here.
         </h1>

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import { Header } from '@/components/landing/Header'
-import { BackButton } from '@/components/patterns/BackButton'
+import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { Button } from '@/components/ui/button'
 import { useResource } from '@/hooks/useResource'
 
@@ -46,12 +45,13 @@ export default function Resource() {
 
   return (
     <div className="min-h-svh bg-chestnut-tertiary">
-      <Header />
-      <main className="mx-auto max-w-3xl px-3 py-8 sm:px-6">
-        <BackButton to={back} className="mb-6">
-          {back === '/projects' ? 'Back to projects' : 'Back to the project'}
-        </BackButton>
-
+      <OverviewBar
+        to={back}
+        label={back === '/projects' ? 'Projects' : 'Project'}
+        className="max-w-3xl px-2 sm:px-5"
+        barClassName="bg-chestnut-tertiary"
+      />
+      <main className="mx-auto max-w-3xl px-3 pt-2 pb-8 sm:px-6">
         {loading && <BodySkeleton />}
 
         {!loading && error && (
