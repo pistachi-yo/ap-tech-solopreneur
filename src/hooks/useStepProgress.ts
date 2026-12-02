@@ -73,13 +73,12 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
     async (stepId: number) => {
       if (!userId) {
         const on = !(stepId in guestSteps)
-        updateGuest((guest) => {
-          const steps = { ...guest.steps }
-          if (on) steps[stepId] = new Date().toISOString()
-          else delete steps[stepId]
-          return { ...guest, steps }
-        })
-        setGuestSteps(readGuest().steps)
+        // State first, so it works even when the browser will not store it.
+        const steps = { ...guestSteps }
+        if (on) steps[stepId] = new Date().toISOString()
+        else delete steps[stepId]
+        setGuestSteps(steps)
+        updateGuest((guest) => ({ ...guest, steps }))
         return
       }
       if (pending.current.has(stepId)) return
@@ -128,13 +127,11 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
     setError(null)
     if (!userId) {
       const own = new Set(stepKey.split(',').map(Number))
-      updateGuest((guest) => ({
-        ...guest,
-        steps: Object.fromEntries(
-          Object.entries(guest.steps).filter(([id]) => !own.has(Number(id))),
-        ),
-      }))
-      setGuestSteps(readGuest().steps)
+      const steps = Object.fromEntries(
+        Object.entries(guestSteps).filter(([id]) => !own.has(Number(id))),
+      )
+      setGuestSteps(steps)
+      updateGuest((guest) => ({ ...guest, steps }))
       return true
     }
     try {
@@ -151,7 +148,7 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
       setError('Could not clear your progress. Please try again.')
       return false
     }
-  }, [userId, stepKey])
+  }, [userId, stepKey, guestSteps])
 
   return { completedIds, toggle, reset, error }
 }

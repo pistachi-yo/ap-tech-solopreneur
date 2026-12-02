@@ -42,7 +42,7 @@ describe('guestStore', () => {
   it('keeps only numeric ids and string times', () => {
     window.localStorage.setItem(
       GUEST_KEY,
-      JSON.stringify({ steps: { 1: 'ok', 2: 7, x: 'bad' }, bookmarks: [1, '2', null], checklist: [3] }),
+      JSON.stringify({ steps: { 1: 'ok', 2: 7, x: 'bad', '': 'blank' }, bookmarks: [1, '2', null], checklist: [3] }),
     )
     expect(readGuest()).toEqual({ steps: { 1: 'ok' }, bookmarks: [1], checklist: [3] })
   })

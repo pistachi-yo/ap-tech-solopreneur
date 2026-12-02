@@ -25,6 +25,7 @@ vi.mock('@/lib/supabaseClient', () => ({
 }))
 
 beforeEach(() => {
+  vi.restoreAllMocks()
   window.localStorage.clear()
   auth.user = null
   merge.gate = null
@@ -44,6 +45,15 @@ describe('useStepProgress signed out', () => {
     await act(() => second.result.current.toggle(5))
     expect(second.result.current.completedIds.has(5)).toBe(false)
     expect(readGuest().steps[5]).toBeUndefined()
+  })
+
+  it('still works for this visit when the browser will not store it', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('full')
+    })
+    const { result } = renderHook(() => useStepProgress([5, 6]))
+    await act(() => result.current.toggle(5))
+    expect(result.current.completedIds.has(5)).toBe(true)
   })
 
   it('only reports steps of this project', () => {

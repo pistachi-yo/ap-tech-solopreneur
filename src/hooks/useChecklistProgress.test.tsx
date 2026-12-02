@@ -25,6 +25,7 @@ vi.mock('@/lib/supabaseClient', () => ({
 }))
 
 beforeEach(() => {
+  vi.restoreAllMocks()
   window.localStorage.clear()
   auth.user = null
   merge.gate = null
@@ -43,6 +44,15 @@ describe('useChecklistProgress signed out', () => {
     expect(second.result.current.checkedIds.has(4)).toBe(true)
     await act(() => second.result.current.toggle(4))
     expect(second.result.current.checkedIds.has(4)).toBe(false)
+  })
+
+  it('still works for this visit when the browser will not store it', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('full')
+    })
+    const { result } = renderHook(() => useChecklistProgress([4, 5]))
+    await act(() => result.current.toggle(4))
+    expect(result.current.checkedIds.has(4)).toBe(true)
   })
 
   it('only reports items of this project', () => {

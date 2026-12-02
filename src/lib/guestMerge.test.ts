@@ -94,6 +94,14 @@ describe('startMerge', () => {
     expect(isGuestEmpty(readGuest())).toBe(false)
   })
 
+  it('reuses a merge already running for the same user', async () => {
+    seed()
+    const first = startMerge('u1')
+    const second = startMerge('u1')
+    await Promise.all([first, second])
+    expect(db.upserts.filter((u) => u.table === 'bookmarks')).toHaveLength(1)
+  })
+
   it('whenMerged resolves only after an in-flight merge settles', async () => {
     seed()
     let settled = false

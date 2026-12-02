@@ -14,7 +14,7 @@ interface ContinueCardProps {
   // Given once at least one step is done: clears all progress, resolving to
   // whether it saved. Without it there is no Start over button.
   onRestart?: () => Promise<boolean>
-  // False shows the "Sign in to save your progress" line under the button.
+  // False shows the "saved on this device" line and Sign in link under the button.
   signedIn?: boolean
 }
 

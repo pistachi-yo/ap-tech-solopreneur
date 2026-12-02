@@ -59,13 +59,12 @@ export function useBookmarks(): UseBookmarksResult {
     async (patternId: number) => {
       if (!userId) {
         const on = !guestIds.has(patternId)
-        updateGuest((guest) => ({
-          ...guest,
-          bookmarks: on
-            ? [...guest.bookmarks.filter((id) => id !== patternId), patternId]
-            : guest.bookmarks.filter((id) => id !== patternId),
-        }))
-        setGuestIds(new Set(readGuest().bookmarks))
+        // State first, so it works even when the browser will not store it.
+        const next = new Set(guestIds)
+        if (on) next.add(patternId)
+        else next.delete(patternId)
+        setGuestIds(next)
+        updateGuest((guest) => ({ ...guest, bookmarks: [...next] }))
         return
       }
       if (pending.current.has(patternId)) return

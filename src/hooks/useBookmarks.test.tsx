@@ -23,6 +23,7 @@ vi.mock('@/lib/supabaseClient', () => ({
 }))
 
 beforeEach(() => {
+  vi.restoreAllMocks()
   window.localStorage.clear()
   auth.user = null
   merge.gate = null
@@ -42,6 +43,15 @@ describe('useBookmarks signed out', () => {
     await act(() => second.result.current.toggle(2))
     expect(second.result.current.bookmarkedIds.has(2)).toBe(false)
     expect(readGuest().bookmarks).toEqual([])
+  })
+
+  it('still works for this visit when the browser will not store it', async () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('full')
+    })
+    const { result } = renderHook(() => useBookmarks())
+    await act(() => result.current.toggle(2))
+    expect(result.current.bookmarkedIds.has(2)).toBe(true)
   })
 })
 

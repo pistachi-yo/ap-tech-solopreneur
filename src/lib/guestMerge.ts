@@ -2,6 +2,7 @@ import { clearGuest, isGuestEmpty, readGuest } from '@/lib/guestStore'
 import { supabase } from '@/lib/supabaseClient'
 
 let inflight: Promise<void> = Promise.resolve()
+let runningFor: string | null = null
 
 // Resolves once the latest merge has settled, so a signed-in hook loads the
 // account after the guest progress has joined it.
@@ -11,11 +12,14 @@ export function whenMerged(): Promise<void> {
 
 // The ids that still exist. A step, project or checklist item deleted since it
 // was saved is stale: it is never written, so it can never block the merge.
-async function existing(table: string, ids: number[]): Promise<number[]> {
+async function existing(
+  table: 'pattern_instructions' | 'patterns' | 'pattern_checklist_items',
+  ids: number[],
+): Promise<number[]> {
   if (ids.length === 0) return []
   const { data, error } = await supabase.from(table).select('id').in('id', ids)
   if (error) throw error
-  return (data ?? []).map((row: { id: number }) => row.id)
+  return (data ?? []).map((row) => row.id)
 }
 
 async function merge(userId: string): Promise<void> {
@@ -59,7 +63,15 @@ async function merge(userId: string): Promise<void> {
 
 // Never rejects: a failed merge keeps the guest data and is tried again on the
 // next load, and signing in is not held up by it.
+// Auth events repeat (initial session, token refresh), so a merge already
+// running for this user is reused rather than started again.
 export function startMerge(userId: string): Promise<void> {
-  inflight = merge(userId).catch(() => {})
+  if (runningFor === userId) return inflight
+  runningFor = userId
+  inflight = merge(userId)
+    .catch(() => {})
+    .finally(() => {
+      runningFor = null
+    })
   return inflight
 }

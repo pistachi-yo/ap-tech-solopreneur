@@ -31,7 +31,7 @@ export function readGuest(): GuestProgress {
     if (typeof steps === 'object' && steps !== null && !Array.isArray(steps)) {
       for (const [key, time] of Object.entries(steps)) {
         const id = Number(key)
-        if (Number.isFinite(id) && typeof time === 'string') cleanSteps[id] = time
+        if (key !== '' && Number.isFinite(id) && typeof time === 'string') cleanSteps[id] = time
       }
     }
     return { steps: cleanSteps, bookmarks: ids(bookmarks), checklist: ids(checklist) }

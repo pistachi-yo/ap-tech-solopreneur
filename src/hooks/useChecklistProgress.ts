@@ -73,13 +73,12 @@ export function useChecklistProgress(
     async (itemId: number) => {
       if (!userId) {
         const on = !guestIds.has(itemId)
-        updateGuest((guest) => ({
-          ...guest,
-          checklist: on
-            ? [...guest.checklist.filter((id) => id !== itemId), itemId]
-            : guest.checklist.filter((id) => id !== itemId),
-        }))
-        setGuestIds(new Set(readGuest().checklist))
+        // State first, so it works even when the browser will not store it.
+        const next = new Set(guestIds)
+        if (on) next.add(itemId)
+        else next.delete(itemId)
+        setGuestIds(next)
+        updateGuest((guest) => ({ ...guest, checklist: [...next] }))
         return
       }
       if (pending.current.has(itemId)) return
