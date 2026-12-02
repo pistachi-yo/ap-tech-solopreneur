@@ -10,6 +10,7 @@ const pattern = {
   slug: 'cat-kicker-toy',
   pattern_name: 'Cat Kicker Toy',
   image_url: 'https://example.com/cat-kicker.jpg',
+  pattern_description: 'Two fabric rectangles sewn into a tube.',
 } as Pattern
 
 function setup(props: Partial<ComponentProps<typeof ProjectHero>> = {}) {
@@ -32,6 +33,19 @@ describe('ProjectHero', () => {
       'src',
       'https://example.com/cat-kicker.jpg',
     )
+  })
+
+  it('puts the short description under the title, with no heading of its own', () => {
+    setup()
+    const title = screen.getByRole('heading', { level: 1, name: 'Cat Kicker Toy' })
+    const description = screen.getByText('Two fabric rectangles sewn into a tube.')
+    expect(title.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: /about/i })).not.toBeInTheDocument()
+  })
+
+  it('leaves out the description when the project has none', () => {
+    setup({ pattern: { ...pattern, pattern_description: null } })
+    expect(screen.queryByText('Two fabric rectangles sewn into a tube.')).not.toBeInTheDocument()
   })
 
   it('shows the percentage beside the bar and the count under the name', () => {
