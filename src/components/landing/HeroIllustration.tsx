@@ -91,16 +91,6 @@ export function HeroIllustration({ className }: { className?: string }) {
           />
         </g>
       </g>
-      <text
-        x="110"
-        y="566"
-        fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
-        fontSize="18"
-        fontWeight="400"
-        fill="#4b5260"
-      >
-        Wrong side
-      </text>
     </svg>
   )
 }
