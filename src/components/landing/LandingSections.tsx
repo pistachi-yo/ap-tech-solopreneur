@@ -38,16 +38,16 @@ function Fact({ text, Icon }: (typeof FACTS)[number]) {
 }
 
 const sectionHeading =
-  'font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 lg:text-[34px] lg:leading-[42px]'
+  'font-heading text-heading font-normal text-balance text-chestnut-900 lg:text-heading-lg'
 
 export function NoSignUp() {
   return (
     <section className="border-y border-hairline bg-chestnut-tertiary px-6 py-12 lg:py-20">
-      <div className="mx-auto flex max-w-page flex-col gap-5 lg:grid lg:grid-cols-12 lg:gap-x-6">
-        <h2 className={`${sectionHeading} lg:col-span-4`}>
+      <div className="mx-auto flex max-w-page flex-col gap-5 lg:max-w-3xl lg:gap-6">
+        <h2 className={sectionHeading}>
           Start with no experience.
         </h2>
-        <ul className="lg:col-span-7">
+        <ul role="list">
           {FACTS.map((fact) => (
             <Fact key={fact.text} {...fact} />
           ))}
@@ -60,12 +60,12 @@ export function NoSignUp() {
 export function Mission() {
   return (
     <section id="mission" className="px-6 py-12 lg:pt-24 lg:pb-18">
-      <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4">
-        <p className="font-heading text-[26px] leading-9 font-normal text-balance text-chestnut-900 lg:col-span-8 lg:text-[30px] lg:leading-10">
+      <div className="mx-auto flex max-w-page flex-col gap-4 lg:max-w-3xl">
+        <p className="font-heading text-statement font-normal text-balance text-chestnut-900 lg:text-statement-lg">
           We want every beginner to finish a project, understand what they did,
           and feel ready to start another.
         </p>
-        <p className="max-w-[640px] text-body text-chestnut-900 lg:col-span-8">
+        <p className="max-w-[640px] text-body text-chestnut-900">
           So we explain the why behind every step, keep the instructions front
           and centre, and never move you on until you choose. If you already
           sew, Experienced mode hides the beginner notes and shows just the
@@ -79,7 +79,7 @@ export function Mission() {
 export function ClosingBand() {
   return (
     <section className="border-y border-hairline bg-chestnut-tertiary px-6 py-12 lg:py-14">
-      <div className="mx-auto flex max-w-page flex-col gap-5">
+      <div className="mx-auto flex max-w-page flex-col gap-5 lg:max-w-3xl">
         <h2 className={sectionHeading}>Ready when you are.</h2>
         <Button asChild size="lg" className="w-full sm:w-auto sm:self-start">
           <Link viewTransition to="/projects">Start sewing</Link>

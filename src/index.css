@@ -79,6 +79,23 @@
   --text-title-lg: 34px;
   --text-title-lg--line-height: 42px;
   --text-title-lg--letter-spacing: -0.005em;
+  /* Home page headings: the hero headline, section headings and the mission statement. */
+  --text-hero: 40px;
+  --text-hero--line-height: 46px;
+  --text-hero--letter-spacing: -0.015em;
+  --text-hero-lg: 56px;
+  --text-hero-lg--line-height: 62px;
+  --text-hero-lg--letter-spacing: -0.015em;
+  --text-heading: 30px;
+  --text-heading--line-height: 38px;
+  --text-heading--letter-spacing: -0.005em;
+  --text-heading-lg: 34px;
+  --text-heading-lg--line-height: 42px;
+  --text-heading-lg--letter-spacing: -0.005em;
+  --text-statement: 26px;
+  --text-statement--line-height: 36px;
+  --text-statement-lg: 30px;
+  --text-statement-lg--line-height: 40px;
 }
 
 /* The Finished screen: stitches pop in once and the check draws itself. Both
@@ -469,6 +486,59 @@ html[data-step-dir='prev'] {
 @keyframes fi-feed {
   to {
     transform: translateX(-56px);
+  }
+}
+
+/*
+ * Home page hero. The sewing illustration plays once, when it is first mostly
+ * on screen (the svg gets data-play): stitches appear one by one while the
+ * needle travels down the seam, then the thread tail fades in. Under reduced
+ * motion it is the finished seam: stitches and tail, no needle.
+ */
+.hs-needle {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hs-stitch,
+  .hs-tail {
+    opacity: 0;
+  }
+  [data-play] .hs-stitch {
+    animation: hs-in 0.15s ease-out var(--d, 0s) both;
+  }
+  [data-play] .hs-needle {
+    animation:
+      hs-go 2.52s steps(14, end) both,
+      hs-out 0.3s ease-out 2.7s both;
+  }
+  [data-play] .hs-tail {
+    animation: hs-in 0.4s ease-out 2.8s both;
+  }
+}
+@keyframes hs-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hs-go {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(350px);
+    opacity: 1;
+  }
+}
+@keyframes hs-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 

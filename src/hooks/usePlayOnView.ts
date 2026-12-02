@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-/** Starts a row's icon once, when most of the row is on screen. */
-export function usePlayOnView<T extends HTMLElement>() {
+/** Starts an illustration once, when most of its element is on screen. */
+export function usePlayOnView<T extends Element>() {
   const ref = useRef<T>(null)
   useEffect(() => {
     const el = ref.current

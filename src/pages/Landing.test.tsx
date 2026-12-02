@@ -51,6 +51,13 @@ describe('Landing', () => {
     expect(screen.queryByText('Sign in when you like.')).not.toBeInTheDocument()
   })
 
+  it('describes the hero illustration and starts it once it is on screen', () => {
+    setup()
+    const hero = screen.getByRole('img', { name: /Two pieces of fabric being sewn together/ })
+    // Without IntersectionObserver (jsdom) the hook plays it straight away.
+    expect(hero).toHaveAttribute('data-play')
+  })
+
   it('gives each feature a decorative icon that screen readers skip', () => {
     setup()
     const icons = document.querySelectorAll('li svg')
