@@ -279,6 +279,7 @@ export default function StepReader() {
           notes={notes.get(step.id) ?? []}
           links={stepLinks.get(step.id) ?? []}
           experienced={experienced}
+          textSize={textSize}
           returnTo={here}
         />
       }
@@ -289,6 +290,7 @@ export default function StepReader() {
           notes={notes.get(step.id) ?? []}
           links={stepLinks.get(step.id) ?? []}
           experienced={experienced}
+          textSize={textSize}
           returnTo={here}
         />
       }

@@ -20,6 +20,7 @@ function renderNotes(props: Partial<ComponentProps<typeof StepNotes>> = {}) {
         notes={notes}
         links={[]}
         experienced={false}
+        textSize="md"
         returnTo="/projects/cat-kicker-toy/instructions/15"
         {...props}
       />
@@ -63,6 +64,13 @@ describe('StepNotes', () => {
     const sheet = screen.getByRole('dialog', { name: 'Tips' })
     expect(within(sheet).getByText('Tip body')).toBeInTheDocument()
     expect(within(sheet).getByText('Second tip')).toBeInTheDocument()
+  })
+
+  it('sets the notes in the reader’s text size', async () => {
+    renderNotes({ textSize: 'lg' })
+    await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+    const body = screen.getByText('Why body').closest('ul')!
+    expect(body).toHaveStyle({ fontSize: '24px', lineHeight: '36px' })
   })
 
   it('shows Watch out on its own when it is the group', () => {

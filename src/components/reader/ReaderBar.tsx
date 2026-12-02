@@ -56,21 +56,23 @@ export function ReaderBar({
             Back
           </Link>
         </Button>
-        <h1 className="max-w-[12rem] truncate text-body font-semibold text-chestnut-900 sm:max-w-sm">
+        <h1 className="max-w-[12rem] truncate font-heading text-[22px] leading-7 font-normal tracking-[-0.005em] text-chestnut-900 sm:max-w-sm">
           {projectName}
         </h1>
         {sheet ? (
-          <button
+          <Button
             ref={buttonRef}
             type="button"
+            variant="ghost"
+            size="icon"
             aria-label="Menu"
             aria-haspopup="dialog"
             aria-expanded={sheetOpen}
             onClick={() => onSheetOpenChange(true)}
-            className="inline-flex size-11 items-center justify-center justify-self-end rounded-control text-chestnut-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
+            className="justify-self-end"
           >
             <Menu className="size-[22px]" aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
           <span />
         )}

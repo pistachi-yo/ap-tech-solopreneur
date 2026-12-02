@@ -3,6 +3,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { Link } from 'react-router'
 import type { StepLink } from '@/hooks/usePatternSteps'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { TEXT_SIZES, type TextSize } from '@/hooks/useTextSize'
 import { cn } from '@/lib/utils'
 import type { StepNote } from '@/types/database'
 
@@ -17,6 +18,8 @@ interface StepNotesProps {
   notes: StepNote[]
   links: StepLink[]
   experienced: boolean
+  // The reader's Text size setting: the notes follow it, like the instructions.
+  textSize: TextSize
   // Where reference pages send the reader back to (the reader URL).
   returnTo: string
 }
@@ -38,7 +41,14 @@ const GAP = 8
 // chip, closed by Escape, the close button, a click elsewhere or scrolling.
 // Hidden in Experienced mode. The parent gives this component `key` per step so
 // nothing carries to the next step.
-export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNotesProps) {
+export function StepNotes({
+  kinds,
+  notes,
+  links,
+  experienced,
+  textSize,
+  returnTo,
+}: StepNotesProps) {
   const baseId = useId()
   const [openKind, setOpenKind] = useState<Kind | null>(null)
   // The sheet keeps showing the last kind while it slides away.
@@ -228,7 +238,13 @@ export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNo
                 <X className="size-6" aria-hidden="true" />
               </button>
             </div>
-            <ul className="flex min-h-0 flex-col gap-4 overflow-y-auto px-6 pb-8 text-body sm:px-8">
+            <ul
+              style={{
+                fontSize: TEXT_SIZES[textSize].size,
+                lineHeight: `${TEXT_SIZES[textSize].leading}px`,
+              }}
+              className="flex min-h-0 flex-col gap-4 overflow-y-auto px-6 pb-8 sm:px-8"
+            >
               {shown.items.map((note) => {
                 const noteLinks = linksFor(note)
                 return (
@@ -242,7 +258,7 @@ export function StepNotes({ kinds, notes, links, experienced, returnTo }: StepNo
                               to={`/resources/${link.slug}`}
                               state={{ from: returnTo }}
                               // The ::after makes the tap target 44px tall.
-                              className="link relative inline-block text-body after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+                              className="link relative inline-block after:absolute after:-inset-x-2 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
                             >
                               {link.label ?? link.title}
                             </Link>
