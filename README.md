@@ -24,9 +24,8 @@ VITE_SUPABASE_PUBLISHABLE_KEY=...
 | `/projects` | List of sewing patterns with bookmark toggles |
 | `/projects/:id/instructions` | Step-by-step instructions with per-step "Mark complete" |
 | `/resources/:slug` | Reference page (markdown from the `resources` table) linked from steps, checklist items and skills |
-| `/sign-in` | Email and password sign-in / sign-up |
 
-Test data (Cat Kicker Toy, Scrunchie, and their steps with Unsplash placeholder photos) lives in the Supabase `patterns` and `pattern_instructions` tables. Bookmarks and completed steps are stored in `bookmarks` and `instruction_progress` for the signed-in user. `vercel.json` rewrites all paths to `index.html` so direct links work.
+Test data (Cat Kicker Toy, Scrunchie, and their steps with Unsplash placeholder photos) lives in the Supabase `patterns` and `pattern_instructions` tables. There are no accounts: bookmarks, completed steps and checklist ticks are saved in the reader's browser. `vercel.json` rewrites all paths to `index.html` so direct links work.
 
 ---
 

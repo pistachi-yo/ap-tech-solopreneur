@@ -4,9 +4,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { LegacyInstructionsRedirect } from '@/components/patterns/LegacyInstructionsRedirect'
 import { setTables } from '@/test/supabaseMock'
 
-vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: null, signOut: async () => {} }),
-}))
 vi.mock('@/lib/supabaseClient', async () => ({
   supabase: (await import('@/test/supabaseMock')).supabaseMock,
 }))

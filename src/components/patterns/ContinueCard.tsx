@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { stepPath } from '@/lib/stepNav'
 import type { PatternStep } from '@/types/database'
 import { Button } from '@/components/ui/button'
@@ -14,8 +14,6 @@ interface ContinueCardProps {
   // Given once at least one step is done: clears all progress, resolving to
   // whether it saved. Without it there is no Start over button.
   onRestart?: () => Promise<boolean>
-  // False shows the "saved on this device" line and Sign in link under the button.
-  signedIn?: boolean
 }
 
 const ACTION: Record<Exclude<ContinueMode, 'again'>, string> = {
@@ -66,10 +64,8 @@ export function ContinueCard({
   step,
   mode,
   onRestart,
-  signedIn = true,
 }: ContinueCardProps) {
   const startRef = useRef<HTMLAnchorElement>(null)
-  const location = useLocation()
   const [announcement, setAnnouncement] = useState('')
 
   if (!step) {
@@ -147,16 +143,10 @@ export function ContinueCard({
         </p>
       </section>
       {/* Under the band, on the page, so nothing sits between Continue and Start
-          over. A text link, not a button: signed-out progress stays in this browser. */}
-      {!signedIn && (
-        <p className="mt-4 text-body-sm text-chestnut-label">
-          Your progress is saved on this device.{' '}
-          <Link to="/sign-in" state={{ from: location.pathname }} className="link">
-            Sign in
-          </Link>{' '}
-          to keep it on every device.
-        </p>
-      )}
+          over. */}
+      <p className="mt-4 text-body-sm text-chestnut-label">
+        Your progress is saved in this browser.
+      </p>
     </div>
   )
 }

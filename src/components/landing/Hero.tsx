@@ -1,6 +1,5 @@
-// The top of the home page, on paper: the headline, a short intro, one action
-// and a line saying no account is needed, with the photo beside it from 1024px
-// (below it on phones). The button is full width on phones. The copy is about
+// The top of the home page, on paper: the headline, a short intro and one
+// action, with the photo beside it from 1024px (below it on phones). The button is full width on phones. The copy is about
 // how Unpicked teaches, not about any one project.
 
 import { Link } from 'react-router'
@@ -28,10 +27,6 @@ export function Hero() {
           >
             <Link to="/projects">Start sewing</Link>
           </Button>
-
-          <p className="-mt-3 text-body-sm text-chestnut-label">
-            Start without signing in.
-          </p>
         </div>
 
         <picture className="block lg:col-span-6 lg:col-start-7">

@@ -5,11 +5,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProjectOverview } from '@/components/patterns/ProjectOverview'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
-let signedIn = false
-vi.mock('@/lib/auth', () => ({
-  useAuth: () => ({ user: signedIn ? { id: 'u1' } : null, signOut: async () => {} }),
-}))
-
 function stubWide(wide: boolean) {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: wide,
@@ -71,7 +66,6 @@ const withTips: ChecklistEntry[] = [
 
 afterEach(() => {
   vi.unstubAllGlobals()
-  signedIn = false
 })
 
 describe('ProjectOverview', () => {
@@ -81,21 +75,14 @@ describe('ProjectOverview', () => {
     expect(screen.queryByRole('navigation', { name: 'Go to a stage' })).not.toBeInTheDocument()
   })
 
-  it('counts the items that are ready when signed in', () => {
-    signedIn = true
-    setup()
-    expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
-  })
-
-  it('counts the items ready when signed out, with no note about ticks', () => {
+  it('counts the items that are ready, with no note about ticks', () => {
     stubWide(true)
     setup()
     expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
     expect(screen.queryByText(/Tap to tick things off/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/saved on this device/)).not.toBeInTheDocument()
   })
 
-  it('lets a signed-out reader tick items without leaving the page', async () => {
+  it('lets a reader tick items without leaving the page', async () => {
     stubWide(true)
     const onToggle = vi.fn(async () => {})
     setup({ onToggle })
