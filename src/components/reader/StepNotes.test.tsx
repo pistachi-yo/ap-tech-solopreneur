@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ComponentProps } from 'react'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { StepNotes } from '@/components/reader/StepNotes'
 import type { StepNote } from '@/types/database'
 
@@ -111,5 +111,49 @@ describe('StepNotes', () => {
       links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: 1 }],
     })
     expect(container).toBeEmptyDOMElement()
+  })
+
+  describe('from 1024px up', () => {
+    afterEach(() => vi.unstubAllGlobals())
+
+    function stubWide() {
+      vi.stubGlobal('matchMedia', (query: string) => ({
+        matches: query.includes('min-width: 1024px'),
+        media: query,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }))
+    }
+
+    it('opens a popover beside the chip, not a sheet', async () => {
+      stubWide()
+      renderNotes()
+      await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+      const popover = screen.getByRole('dialog', { name: 'Why' })
+      expect(popover).toHaveClass('anchored')
+      expect(popover).not.toHaveClass('drawer')
+      expect(popover.style.left).not.toBe('')
+    })
+
+    it('closes with Escape and returns focus to the chip', async () => {
+      stubWide()
+      renderNotes()
+      await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+      await userEvent.keyboard('{Escape}')
+      expect(screen.queryByRole('dialog', { name: 'Why' })).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Why' })).toHaveFocus()
+    })
+
+    it('closes on a click elsewhere and when the chip is clicked again', async () => {
+      stubWide()
+      renderNotes()
+      const chip = screen.getByRole('button', { name: 'Why' })
+      await userEvent.click(chip)
+      await userEvent.click(document.body)
+      expect(screen.queryByRole('dialog', { name: 'Why' })).not.toBeInTheDocument()
+      await userEvent.click(chip)
+      await userEvent.click(chip)
+      expect(chip).toHaveAttribute('aria-expanded', 'false')
+    })
   })
 })

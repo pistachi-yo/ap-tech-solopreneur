@@ -162,6 +162,38 @@
 }
 
 /*
+ * The notes popover (desktop). It settles in from 8px below with a short fade
+ * and leaves quicker. Reduced motion keeps the fade only.
+ */
+@utility anchored {
+  translate: 0 8px;
+  opacity: 0;
+  transition:
+    translate 120ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 120ms linear,
+    overlay 120ms allow-discrete,
+    display 120ms allow-discrete;
+  &[open] {
+    translate: 0 0;
+    opacity: 1;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    @starting-style {
+      translate: 0 8px;
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    translate: 0 0;
+    &[open] {
+      @starting-style {
+        translate: 0 0;
+      }
+    }
+  }
+}
+
+/*
  * Text links (one style everywhere). Chestnut and underlined; on hover it
  * darkens to ink and the underline thickens; pressed adds a light tint.
  * The side padding and matching negative margin give the tint room without
