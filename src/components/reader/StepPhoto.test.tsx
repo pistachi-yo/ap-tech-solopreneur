@@ -65,11 +65,11 @@ describe('StepPhoto', () => {
     expect(enlarge).toHaveFocus()
   })
 
-  it('has an icon-only Close button and no visible "Close" text', async () => {
+  it('has a Close button with a visible "Close" label, like the reading options menu', async () => {
     render(<Harness src="https://example.com/x.jpg" />)
     await userEvent.click(screen.getByRole('button', { name: 'Enlarge photo' }))
     const close = screen.getByRole('button', { name: 'Close' })
-    expect(close).toHaveTextContent('')
+    expect(close).toHaveTextContent('Close')
   })
 
   it('closes when the area outside the photo is clicked, and returns focus', async () => {
