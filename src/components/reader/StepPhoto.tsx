@@ -104,7 +104,7 @@ export function StepPhoto({
         onClick={(event) => {
           if (event.target === event.currentTarget) onOpenChange(false)
         }}
-        className="m-auto h-svh max-h-svh w-screen max-w-[1440px] bg-black p-0 text-white backdrop:bg-black/80"
+        className="m-auto h-svh max-h-svh w-screen max-w-[1440px] bg-chestnut-tertiary p-0 text-chestnut-900 backdrop:bg-chestnut-tertiary"
       >
         {/* Full screen, up to 1440px wide. Clicking the empty space around the
             photo closes it as well. */}
@@ -121,15 +121,16 @@ export function StepPhoto({
             style={{ touchAction: 'pinch-zoom' }}
             className="min-h-0 max-w-full flex-1 object-contain"
           />
-          {credit && <p className="shrink-0 text-body text-white">{credit}</p>}
+          {credit && <p className="shrink-0 text-body text-chestnut-900">{credit}</p>}
         </div>
         <button
           type="button"
           aria-label="Close"
           onClick={() => onOpenChange(false)}
-          className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-white text-chestnut-900 shadow outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute top-2 right-2 inline-flex min-h-11 items-center gap-1.5 rounded-control px-3 text-body font-semibold text-chestnut-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
         >
-          <X className="size-5" aria-hidden="true" />
+          <X className="size-[18px]" aria-hidden="true" />
+          Close
         </button>
       </dialog>
     </>
