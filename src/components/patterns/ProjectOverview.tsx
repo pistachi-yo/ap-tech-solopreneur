@@ -78,8 +78,13 @@ export function ProjectOverview({
   const checkedCount = checklist.filter((item) => checkedIds.has(item.id)).length
   const showSkills = !experienced && skills.length > 0
 
+  // Nothing to show: no empty block, so no extra gap on the page either.
+  if (checklist.length === 0 && !showSkills) return null
+
+  // The sections stack with no gap of their own: each is ruled off by its
+  // hairline and keeps its own 20px of space below its content.
   return (
-    <>
+    <div className="flex flex-col">
       {checklist.length > 0 && (
         <Disclosure
           title="What you’ll need"
@@ -143,6 +148,6 @@ export function ProjectOverview({
           </ul>
         </Disclosure>
       )}
-    </>
+    </div>
   )
 }
