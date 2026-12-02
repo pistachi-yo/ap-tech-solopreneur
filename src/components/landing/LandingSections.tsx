@@ -23,7 +23,7 @@ const FACTS = [
   { text: 'Start right away, with no sign ups required.', Icon: StartIcon },
 ]
 
-// One feature: a small icon that draws itself the first time the row is seen.
+// One feature: a small illustration that plays once, the first time the row is seen.
 function Fact({ text, Icon }: (typeof FACTS)[number]) {
   const ref = usePlayOnView<HTMLLIElement>()
   return (
@@ -31,7 +31,7 @@ function Fact({ text, Icon }: (typeof FACTS)[number]) {
       ref={ref}
       className="flex items-center gap-5 border-t border-hairline py-4 text-body text-chestnut-900 first:border-t-0 first:pt-0 lg:py-6 lg:first:pt-0"
     >
-      <Icon className="size-14 shrink-0 lg:size-16" />
+      <Icon className="aspect-[7/5] w-28 shrink-0 lg:w-36" />
       {text}
     </li>
   )
