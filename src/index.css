@@ -373,6 +373,62 @@ html[data-step-dir='prev'] {
   }
 }
 
+/*
+ * Home page feature icons. Each draws itself once, when its row first scrolls
+ * into view (the row gets data-play). Strokes, opacity and a 4px rise only.
+ * Under reduced motion the icons are simply the finished drawing.
+ */
+.fi-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fi-d {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.05;
+  }
+  .fi-r {
+    opacity: 0;
+  }
+  [data-play] .fi-d {
+    animation: fi-draw var(--t, 0.5s) cubic-bezier(0.16, 1, 0.3, 1)
+      var(--d, 0s) forwards;
+  }
+  [data-play] .fi-r {
+    animation: fi-rise var(--t, 0.4s) cubic-bezier(0.16, 1, 0.3, 1)
+      var(--d, 0s) forwards;
+  }
+  [data-play] .fi-ring {
+    animation: fi-ping 0.6s ease-out var(--d, 0s) both;
+  }
+}
+@keyframes fi-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fi-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fi-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

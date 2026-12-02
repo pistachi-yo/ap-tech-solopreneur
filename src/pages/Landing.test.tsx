@@ -51,6 +51,13 @@ describe('Landing', () => {
     expect(screen.queryByText('Sign in when you like.')).not.toBeInTheDocument()
   })
 
+  it('gives each feature a decorative icon that screen readers skip', () => {
+    setup()
+    const icons = document.querySelectorAll('li svg')
+    expect(icons).toHaveLength(3)
+    icons.forEach((icon) => expect(icon).toHaveAttribute('aria-hidden', 'true'))
+  })
+
   it('has the mission section the page can jump to', () => {
     setup()
     expect(document.getElementById('mission')).toHaveTextContent(

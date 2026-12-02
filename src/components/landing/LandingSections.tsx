@@ -4,12 +4,38 @@
 
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import {
+  StartIcon,
+  StepIcon,
+  TermIcon,
+} from '@/components/landing/FeatureIcons'
+import { usePlayOnView } from '@/hooks/usePlayOnView'
 
 const FACTS = [
-  'Every step is explained simply, for absolute beginners.',
-  'Tap any term to learn more without losing your place.',
-  'Start right away, with no sign ups required.',
+  {
+    text: 'Every step is explained simply, for absolute beginners.',
+    Icon: StepIcon,
+  },
+  {
+    text: 'Tap any term to learn more without losing your place.',
+    Icon: TermIcon,
+  },
+  { text: 'Start right away, with no sign ups required.', Icon: StartIcon },
 ]
+
+// One feature: a small icon that draws itself the first time the row is seen.
+function Fact({ text, Icon }: (typeof FACTS)[number]) {
+  const ref = usePlayOnView<HTMLLIElement>()
+  return (
+    <li
+      ref={ref}
+      className="flex items-center gap-5 border-t border-hairline py-4 text-body text-chestnut-900 first:border-t-0 first:pt-0 lg:py-6 lg:first:pt-0"
+    >
+      <Icon className="size-14 shrink-0 lg:size-16" />
+      {text}
+    </li>
+  )
+}
 
 const sectionHeading =
   'font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 lg:text-[34px] lg:leading-[42px]'
@@ -23,12 +49,7 @@ export function NoSignUp() {
         </h2>
         <ul className="lg:col-span-7">
           {FACTS.map((fact) => (
-            <li
-              key={fact}
-              className="border-t border-hairline py-4 text-body text-chestnut-900 first:border-t-0 first:pt-0 lg:py-6 lg:first:pt-0"
-            >
-              {fact}
-            </li>
+            <Fact key={fact.text} {...fact} />
           ))}
         </ul>
       </div>
