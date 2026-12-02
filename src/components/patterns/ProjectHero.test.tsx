@@ -48,11 +48,31 @@ describe('ProjectHero', () => {
     expect(screen.queryByText('Two fabric rectangles sewn into a tube.')).not.toBeInTheDocument()
   })
 
-  it('shows the percentage beside the bar and the count under the name', () => {
-    setup({ doneLabel: '14 of 22 steps done' })
+  it('shows the percentage beside the bar, with no "steps done" count', () => {
+    setup()
     expect(screen.getByRole('progressbar', { name: 'Steps completed' })).toHaveAttribute('aria-valuenow', '52')
     expect(screen.getByText('52%')).toBeInTheDocument()
-    expect(screen.getByText('14 of 22 steps done')).toBeInTheDocument()
+    expect(screen.queryByText(/steps done/)).not.toBeInTheDocument()
+  })
+
+  it('has a byline with the key steps and all the steps', () => {
+    setup({ stageCount: 5, stepCount: 29 })
+    expect(screen.getByText('5 key steps, 29 steps in total')).toBeInTheDocument()
+  })
+
+  it('says just the step count when the project has no stages', () => {
+    setup({ stageCount: 0, stepCount: 8 })
+    expect(screen.getByText('8 steps')).toBeInTheDocument()
+  })
+
+  it('uses the singular for one stage and one step', () => {
+    setup({ stageCount: 1, stepCount: 1 })
+    expect(screen.getByText('1 key step, 1 step in total')).toBeInTheDocument()
+  })
+
+  it('leaves out the byline when there are no steps', () => {
+    setup({ stageCount: 0, stepCount: 0 })
+    expect(screen.queryByText(/steps?\b/)).not.toBeInTheDocument()
   })
 
   it('leaves out the progress bar when there is no progress to show', () => {

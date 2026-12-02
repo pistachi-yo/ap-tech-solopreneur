@@ -51,6 +51,10 @@ function Overview({ slug }: { slug: string | null }) {
   const comingSoon = pattern?.coming_soon === true
   const instructionsView = ready && pattern !== null && !comingSoon
   const showProgress = instructionsView && steps.length > 0
+  // The stages a project's steps fall into, for the byline under its name.
+  const stageCount = new Set(
+    steps.flatMap((step) => (step.section_id === null ? [] : [step.section_id])),
+  ).size
 
   // Start / Continue / Start again, from the account or, signed out, this browser.
   const allDone = steps.length > 0 && completedCount === steps.length
@@ -80,7 +84,8 @@ function Overview({ slug }: { slug: string | null }) {
             <ProjectHero
               pattern={pattern}
               percent={showProgress ? percent : null}
-              doneLabel={showProgress ? `${completedCount} of ${steps.length} steps done` : null}
+              stepCount={steps.length}
+              stageCount={stageCount}
             />
             {/* The instructions type and the way in belong together: the setting
                 decides what the steps show, so they sit 24px apart, not 32. */}
