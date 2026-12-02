@@ -170,7 +170,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 - **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
 - **Body** (400, 18px/28px, the base size): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
 - **Label** (600, 16px/24px, Label Brown): group labels above controls or rows (Select instructions type, Tools, Materials, a section in the steps list), counts and percentages ("14 of 22 steps done", "3 of 8 ready"). One step below body, so a label never reads as content.
-- **Helper** (400, 16px/24px, Label Brown): the line that explains a control or a list (what each level shows, "Tap to tick things off").
+- **Helper** (400, 16px/24px, Label Brown): the line that explains a control or a list (what each level shows).
 - **Action** (600, 18px, 0.01em): Mark complete and the Finished button.
 
 ### Named Rules

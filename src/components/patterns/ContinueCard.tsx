@@ -148,7 +148,7 @@ export function ContinueCard({
       </section>
       {/* Under the band, on the page, so nothing sits between Continue and Start
           over. A text link, not a button: signed-out progress stays in this browser. */}
-      {!signedIn && mode !== 'again' && (
+      {!signedIn && (
         <p className="mt-4 text-body-sm text-chestnut-label">
           Your progress is saved on this device.{' '}
           <Link to="/sign-in" state={{ from: location.pathname }} className="link">

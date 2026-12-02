@@ -2,7 +2,6 @@ import { ChevronDown, ChevronRight } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ChecklistItemRow } from '@/components/patterns/ChecklistItem'
-import { useAuth } from '@/lib/auth'
 import type { ChecklistEntry, SkillEntry } from '@/hooks/usePatternSteps'
 
 interface ProjectOverviewProps {
@@ -71,7 +70,6 @@ export function ProjectOverview({
   experienced,
 }: ProjectOverviewProps) {
   const location = useLocation()
-  const { user } = useAuth()
   // Both sections start open on every screen, and open again each time the
   // page is visited: nothing is remembered.
   const [needsOpen, setNeedsOpen] = useState(true)
@@ -89,11 +87,6 @@ export function ProjectOverview({
           open={needsOpen}
           onToggle={setNeedsOpen}
         >
-          {!user && (
-            <p className="mb-3 text-body-sm text-chestnut-label">
-              Tap to tick things off. Your ticks are saved on this device.
-            </p>
-          )}
           <div className="flex flex-col gap-6">
             {CATEGORIES.map((category) => {
               const items = checklist.filter((item) => item.kind === category.kind)

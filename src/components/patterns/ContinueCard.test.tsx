@@ -56,6 +56,12 @@ describe('ContinueCard', () => {
     expect(band).not.toHaveTextContent(/saved on this device/)
   })
 
+  it('shows the same note under the green finished band for a signed-out reader', () => {
+    setup({ mode: 'again', signedIn: false, onRestart: async () => true })
+    expect(screen.getByText(/Your progress is saved on this device\./)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in')
+  })
+
   it('does not ask a signed-in reader to sign in', () => {
     setup({ mode: 'start' })
     expect(screen.queryByText(/saved on this device/)).not.toBeInTheDocument()
