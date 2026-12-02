@@ -51,12 +51,12 @@ export function NoSignUp() {
 export function Mission() {
   return (
     <section id="mission" className="px-6 pt-12 pb-8 lg:pt-24 lg:pb-18">
-      <div className="mx-auto flex max-w-page flex-col gap-4 lg:gap-6">
-        <p className="max-w-[760px] font-heading text-[30px] leading-10 font-normal text-balance text-chestnut-900 lg:text-[40px] lg:leading-[52px]">
+      <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4">
+        <p className="font-heading text-[30px] leading-[38px] font-normal text-balance text-chestnut-900 lg:col-span-8 lg:text-[34px] lg:leading-[42px]">
           We want every beginner to finish a project, understand what they did,
           and feel ready to start another.
         </p>
-        <p className="max-w-[640px] text-body text-chestnut-900">
+        <p className="max-w-[640px] text-body text-chestnut-900 lg:col-span-8">
           So we explain the why behind every step, keep the instructions front
           and centre, and never move you on until you choose. If you already
           sew, Experienced mode hides the beginner notes and shows just the
@@ -69,7 +69,7 @@ export function Mission() {
 
 export function ClosingBand() {
   return (
-    <section className="border-t border-hairline px-6 py-10 lg:py-14">
+    <section className="border-y border-hairline bg-chestnut-tertiary px-6 py-10 lg:py-14">
       <div className="mx-auto flex max-w-page flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <h2 className={sectionHeading}>Ready when you are.</h2>
         <Button asChild size="lg" className="w-full sm:w-auto">

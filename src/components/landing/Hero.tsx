@@ -16,8 +16,9 @@ export function Hero() {
           </h1>
 
           <p className="text-body text-chestnut-900">
-            Pick a project, follow it one step at a time, and finish something
-            real. Each step comes with a photo and the reason behind it.
+            Beginner sewing projects, explained one step at a time. Each step
+            comes with a photo and the reason behind it, so you finish something
+            real.
           </p>
 
           <Button
@@ -29,7 +30,7 @@ export function Hero() {
           </Button>
 
           <p className="text-body-sm text-chestnut-label">
-            No account needed. Your place saves on this device.
+            No account needed.
           </p>
         </div>
 
