@@ -14,7 +14,7 @@ interface ReaderBarProps {
   onSheetOpenChange: (open: boolean) => void
 }
 
-// Pinned at the top of the reader: Overview, the project name as the page
+// Pinned at the top of the reader: Back (to the overview), the project name as the page
 // title, a menu button, and the progress bar underneath. The menu opens a
 // bottom sheet (a native dialog, so Escape, focus trapping and the backdrop
 // come with it).
@@ -51,10 +51,11 @@ export function ReaderBar({
       <div className="mx-auto grid h-12 w-full max-w-[720px] grid-cols-[1fr_auto_1fr] items-center px-1">
         <Link
           to={overviewHref}
+          aria-label="Back to overview"
           className="inline-flex h-11 items-center justify-self-start rounded-control pr-2.5 pl-1 text-body font-medium text-chestnut-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
         >
           <ChevronLeft className="size-6" aria-hidden="true" />
-          Overview
+          Back
         </Link>
         <h1 className="max-w-[12rem] truncate text-body font-semibold text-chestnut-900 sm:max-w-sm">
           {projectName}

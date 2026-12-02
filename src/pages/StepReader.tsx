@@ -279,6 +279,26 @@ export default function StepReader() {
           </h2>
         </div>
       }
+      watchOut={
+        <StepNotes
+          key={`watch-${step.id}`}
+          kinds={['watch_out']}
+          notes={notes.get(step.id) ?? []}
+          links={stepLinks.get(step.id) ?? []}
+          experienced={experienced}
+          returnTo={here}
+        />
+      }
+      extras={
+        <StepNotes
+          key={`more-${step.id}`}
+          kinds={['why', 'tip']}
+          notes={notes.get(step.id) ?? []}
+          links={stepLinks.get(step.id) ?? []}
+          experienced={experienced}
+          returnTo={here}
+        />
+      }
       content={
         <>
           {/* One paragraph per line of the description, all one size. */}
@@ -293,13 +313,6 @@ export default function StepReader() {
               {progressError}
             </p>
           )}
-          <StepNotes
-            key={step.id}
-            notes={notes.get(step.id) ?? []}
-            links={stepLinks.get(step.id) ?? []}
-            experienced={experienced}
-            returnTo={here}
-          />
         </>
       }
       actions={

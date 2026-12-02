@@ -196,7 +196,7 @@ describe('StepReader', () => {
     expect(screen.getByRole('link', { name: 'View other projects' })).toHaveAttribute('href', '/projects')
     expect(screen.queryByRole('banner')).not.toBeInTheDocument()
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Overview' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Back to overview' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Back to step/ })).not.toBeInTheDocument()
   })
 

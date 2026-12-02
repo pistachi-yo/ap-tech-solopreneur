@@ -13,7 +13,11 @@ interface StepReaderViewProps {
   // The "Tap to enlarge" row that stands in for the photo when it is folded.
   photoRow: ReactNode
   heading: ReactNode
+  // The Watch out chip, under the title (null when the step has none).
+  watchOut: ReactNode
   content: ReactNode
+  // Why and Tips chips, under the instructions (null when the step has none).
+  extras: ReactNode
   actions: ReactNode
   // Either may be null (first step has no previous); the slot stays empty.
   prev: ReactNode | null
@@ -43,13 +47,13 @@ function useMoreBelow(contentKey: string | number) {
   return { ref, moreBelow, update }
 }
 
-// Layout only. One centred column, 720px at most, from the top: the bar, the
-// photo (a 3:2 frame that gives way first on short screens), the step number
-// and title (fixed), and the description with its notes. Only the description
-// scrolls, with a fade and a visible scrollbar, so the title is never pushed
-// off screen. Spacing steps are 28px under the photo, 16px under the title and
-// 20px between paragraphs and notes. The footer is pinned: Mark complete with
-// Previous and Next beneath it.
+// Layout only. One centred column, 720px at most. The bar and the footer are
+// pinned; everything between them is one scrolling area (with a fade and a
+// visible scrollbar): the photo leads, then the step number and title, the
+// Watch out chip, the description, and the Why and Tips chips. The photo is
+// never squeezed by text, it just scrolls away. Spacing steps are 32px between
+// the photo, the text and the chips, 16px inside the text, and 20px between
+// paragraphs. The footer holds Mark complete with Previous and Next beneath it.
 export function StepReaderView({
   contentKey,
   bar,
@@ -57,7 +61,9 @@ export function StepReaderView({
   photo,
   photoRow,
   heading,
+  watchOut,
   content,
+  extras,
   actions,
   prev,
   next,
@@ -79,34 +85,34 @@ export function StepReaderView({
       )}
       <div className="flex min-w-0 flex-1 flex-col">
         {bar}
-        <main
-          key={contentKey}
-          className="mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col gap-7 px-6 pt-5"
-        >
-          {photoRow}
-          {photo}
-          <div className="flex min-h-0 flex-[0_0.25_auto] flex-col gap-4">
-            {heading}
-            <div className="relative flex min-h-0 flex-[0_1_auto] flex-col">
-              <div
-                ref={ref}
-                onScroll={update}
-                // A scrolling area must be reachable by keyboard.
-                tabIndex={0}
-                aria-label="Step instructions"
-                style={textStyle}
-                className="reader-scroll flex min-h-0 flex-[0_1_auto] flex-col gap-5 overflow-y-auto outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900"
-              >
-                {content}
+        <main key={contentKey} className="relative flex min-h-0 flex-1 flex-col">
+          <div
+            ref={ref}
+            onScroll={update}
+            // A scrolling area must be reachable by keyboard.
+            tabIndex={0}
+            aria-label="Step instructions"
+            className="reader-scroll min-h-0 flex-1 overflow-y-auto outline-none focus-visible:-outline-offset-3 focus-visible:outline-3 focus-visible:outline-chestnut-900"
+          >
+            <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pt-4 pb-4">
+              {photoRow}
+              {photo}
+              <div className="flex flex-col gap-4">
+                {heading}
+                {watchOut}
+                <div style={textStyle} className="flex flex-col gap-5">
+                  {content}
+                </div>
               </div>
-              {moreBelow && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-paper to-transparent"
-                />
-              )}
+              {extras}
             </div>
           </div>
+          {moreBelow && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-paper to-transparent"
+            />
+          )}
         </main>
         <footer className="shrink-0 border-t border-hairline bg-paper">
           <div className="mx-auto w-full max-w-[720px] px-6 pt-3 pb-5">

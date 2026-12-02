@@ -16,6 +16,7 @@ function renderNotes(props: Partial<ComponentProps<typeof StepNotes>> = {}) {
   return render(
     <MemoryRouter>
       <StepNotes
+        kinds={['why', 'tip']}
         notes={notes}
         links={[]}
         experienced={false}
@@ -27,29 +28,49 @@ function renderNotes(props: Partial<ComponentProps<typeof StepNotes>> = {}) {
 }
 
 describe('StepNotes', () => {
-  it('starts with every note open', () => {
+  it('shows a chip for each kind in its group, closed to start', () => {
     renderNotes()
-    for (const name of ['Why', 'Tip', 'Watch out']) {
-      expect(screen.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'true')
+    for (const name of ['Why', 'Tip']) {
+      expect(screen.getByRole('button', { name })).toHaveAttribute('aria-expanded', 'false')
     }
+    expect(screen.queryByRole('button', { name: 'Watch out' })).not.toBeInTheDocument()
+    expect(screen.queryByText('Why body')).not.toBeInTheDocument()
   })
 
-  it('collapses and shows all with one button', async () => {
+  it('opens a sheet with the notes and closes it with the close button', async () => {
     renderNotes()
-    await userEvent.click(screen.getByRole('button', { name: 'Collapse all' }))
-    expect(screen.getByRole('button', { name: 'Why' })).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByRole('button', { name: 'Show all' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Show all' }))
-    expect(screen.getByRole('button', { name: 'Tip' })).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+    expect(screen.getByRole('button', { name: 'Why' })).toHaveAttribute('aria-expanded', 'true')
+    const sheet = screen.getByRole('dialog', { name: 'Why' })
+    expect(within(sheet).getByText('Why body')).toBeInTheDocument()
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Close' }))
+    expect(screen.queryByText('Why body')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Why' })).toHaveFocus()
   })
 
-  it('has no collapse-all button for a single note', () => {
-    renderNotes({ notes: [notes[0]] })
-    expect(screen.queryByRole('button', { name: /all/i })).not.toBeInTheDocument()
+  it('lists several tips in one sheet and counts them on the chip', async () => {
+    renderNotes({
+      notes: [
+        ...notes,
+        { id: 4, instruction_id: 10, kind: 'tip', body: 'Second tip', position: 1 },
+      ],
+    })
+    const chip = screen.getByRole('button', { name: /^Tips/ })
+    expect(chip).toHaveTextContent('2')
+    await userEvent.click(chip)
+    const sheet = screen.getByRole('dialog', { name: 'Tips' })
+    expect(within(sheet).getByText('Tip body')).toBeInTheDocument()
+    expect(within(sheet).getByText('Second tip')).toBeInTheDocument()
   })
 
-  it('renders nothing with no notes', () => {
-    const { container } = renderNotes({ notes: [] })
+  it('shows Watch out on its own when it is the group', () => {
+    renderNotes({ kinds: ['watch_out'] })
+    expect(screen.getByRole('button', { name: 'Watch out' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Why' })).not.toBeInTheDocument()
+  })
+
+  it('renders nothing with no notes of its kinds', () => {
+    const { container } = renderNotes({ notes: [notes[2]] })
     expect(container).toBeEmptyDOMElement()
   })
 
@@ -58,36 +79,28 @@ describe('StepNotes', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('shows a link inside the note it belongs to', () => {
+  it('shows a link inside the sheet of the note it belongs to', async () => {
     renderNotes({
       links: [
         { slug: 'backstitching', title: 'Backstitching', summary: null, label: 'How to backstitch', noteId: 1 },
         { slug: 'pins', title: 'Pins', summary: null, label: null, noteId: 3 },
       ],
     })
-    const why = screen.getByRole('button', { name: 'Why' }).closest('section')!
-    const watch = screen.getByRole('button', { name: 'Watch out' }).closest('section')!
-    expect(within(why).getByRole('link', { name: 'How to backstitch' })).toHaveAttribute(
+    await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+    const sheet = screen.getByRole('dialog', { name: 'Why' })
+    expect(within(sheet).getByRole('link', { name: 'How to backstitch' })).toHaveAttribute(
       'href',
       '/resources/backstitching',
     )
-    expect(within(why).queryByRole('link', { name: 'Pins' })).not.toBeInTheDocument()
-    expect(within(watch).getByRole('link', { name: 'Pins' })).toBeInTheDocument()
+    expect(within(sheet).queryByRole('link', { name: 'Pins' })).not.toBeInTheDocument()
   })
 
-  it('puts a link with no note inside the first note', () => {
+  it('puts a link with no note inside the step’s first note', async () => {
     renderNotes({
       links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: null }],
     })
-    const why = screen.getByRole('button', { name: 'Why' }).closest('section')!
-    expect(within(why).getByRole('link', { name: 'Backstitching' })).toBeInTheDocument()
-  })
-
-  it('has no separate Learn more section', () => {
-    renderNotes({
-      links: [{ slug: 'backstitching', title: 'Backstitching', summary: null, label: null, noteId: 1 }],
-    })
-    expect(screen.queryByText('Learn more')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Why' }))
+    expect(screen.getByRole('link', { name: 'Backstitching' })).toBeInTheDocument()
   })
 
   it('hides links with the notes in experienced mode', () => {

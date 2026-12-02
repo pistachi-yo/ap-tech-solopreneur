@@ -22,9 +22,9 @@ function Harness({ withSheet = true }: { withSheet?: boolean }) {
 }
 
 describe('ReaderBar', () => {
-  it('shows Overview, the project name as the page title, a menu button and progress', () => {
+  it('shows Back, the project name as the page title, a menu button and progress', () => {
     render(<Harness />)
-    expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Back to overview' })).toHaveAttribute(
       'href',
       '/projects/cat-kicker-toy/instructions',
     )

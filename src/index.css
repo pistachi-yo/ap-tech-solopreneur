@@ -31,6 +31,8 @@
   /* Ground of the finished band: ink on it is 15.04:1, chestnut 6.52:1. */
   --color-done-tint: #eef2e4;
   --color-numeral: #a35f52;
+  /* Border of tappable chips: 3.64:1 on paper (3:1 is the minimum for a control boundary). */
+  --color-chestnut-control: #a37a6f;
 
   /* Fonts */
   --font-heading: "Playfair Display", Georgia, serif;
