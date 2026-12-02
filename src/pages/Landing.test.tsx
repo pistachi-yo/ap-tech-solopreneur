@@ -34,10 +34,10 @@ describe('Landing', () => {
     expect(screen.queryByText(/Learn about our Mission/)).not.toBeInTheDocument()
   })
 
-  it('is not about one project and says no account is needed', () => {
+  it('is not about one project and says you can start without signing in', () => {
     setup()
     expect(screen.queryByText(/Cat Kicker/)).not.toBeInTheDocument()
-    expect(screen.getByText(/No account needed/)).toBeInTheDocument()
+    expect(screen.getByText(/Start without signing in/)).toBeInTheDocument()
   })
 
   it('has the mission section the page can jump to', () => {
