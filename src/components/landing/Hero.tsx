@@ -30,7 +30,7 @@ export function Hero() {
           </Button>
 
           <p className="text-body-sm text-chestnut-label">
-            No account needed.
+            Start without signing in.
           </p>
         </div>
 
