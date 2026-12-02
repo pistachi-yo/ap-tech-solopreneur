@@ -1,6 +1,4 @@
 import { Check } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router'
-import { useAuth } from '@/lib/auth'
 import { Button } from '@/components/ui/button'
 
 interface StepActionProps {
@@ -15,15 +13,8 @@ interface StepActionProps {
 // the same place and the same size. Neither ever moves the reader to another
 // step, and Next never completes a step.
 export function StepAction({ stepId, stepNumber, completed, onToggle }: StepActionProps) {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
-
+  // Works signed out too: progress is saved in this browser.
   function handleClick() {
-    if (!user) {
-      navigate('/sign-in', { state: { from: location.pathname } })
-      return
-    }
     void onToggle(stepId)
   }
 

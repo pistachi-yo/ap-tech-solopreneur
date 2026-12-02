@@ -87,11 +87,12 @@ describe('ProjectOverview', () => {
     expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
   })
 
-  it('counts the items, and says ticks need an account, when signed out', () => {
+  it('counts the items ready when signed out, with no note about ticks', () => {
     stubWide(true)
     setup()
-    expect(screen.getByText('2 items')).toBeInTheDocument()
-    expect(screen.getByText('Tap to tick things off. Sign in to keep your ticks.')).toBeInTheDocument()
+    expect(screen.getByText('1 of 2 ready')).toBeInTheDocument()
+    expect(screen.queryByText(/Tap to tick things off/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/saved on this device/)).not.toBeInTheDocument()
   })
 
   it('lets a signed-out reader tick items without leaving the page', async () => {

@@ -1,7 +1,5 @@
 import { Bookmark } from 'lucide-react'
-import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { useAuth } from '@/lib/auth'
 import { cn } from '@/lib/utils'
 
 interface BookmarkButtonProps {
@@ -15,15 +13,8 @@ export function BookmarkButton({
   bookmarked,
   onToggle,
 }: BookmarkButtonProps) {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
-
+  // Works signed out too: bookmarks are saved in this browser.
   function handleClick() {
-    if (!user) {
-      navigate('/sign-in', { state: { from: location.pathname } })
-      return
-    }
     void onToggle(patternId)
   }
 

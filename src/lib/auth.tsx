@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { User } from '@supabase/supabase-js'
+import { startMerge } from '@/lib/guestMerge'
 import { supabase } from '@/lib/supabaseClient'
 
 interface AuthContextValue {
@@ -30,12 +31,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return
+      // Started before the user is set, so signed-in hooks wait for it.
+      if (data.session?.user) void startMerge(data.session.user.id)
       setUser(data.session?.user ?? null)
       setLoading(false)
     })
 
     const { data: listener } = supabase.auth.onAuthStateChange(
       (_event, session) => {
+        if (session?.user) void startMerge(session.user.id)
         setUser(session?.user ?? null)
         setLoading(false)
       },

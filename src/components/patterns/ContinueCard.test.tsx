@@ -28,14 +28,8 @@ describe('ContinueCard', () => {
     )
   })
 
-  it('says to continue where you left off, above the step, only when there is progress', () => {
+  it('has no "Continue where you left off" line', () => {
     setup()
-    expect(screen.getByText('Continue where you left off')).toBeInTheDocument()
-    expect(screen.queryByText(/of 29/)).not.toBeInTheDocument()
-  })
-
-  it('has no such line before any step is done', () => {
-    setup({ mode: 'start' })
     expect(screen.queryByText('Continue where you left off')).not.toBeInTheDocument()
   })
 
@@ -44,15 +38,33 @@ describe('ContinueCard', () => {
     expect(screen.getByRole('link', { name: 'Start project' })).toBeInTheDocument()
   })
 
-  it('asks a signed-out reader to sign in to save progress', () => {
+  it('tells a signed-out reader where progress is saved, under the band, with an inline Sign in link', () => {
     setup({ mode: 'start', signedIn: false })
-    expect(screen.getByText('Sign in to save your progress.')).toBeInTheDocument()
+    const note = screen.getByText(/Your progress is saved on this device\./)
+    expect(note).toHaveTextContent(
+      'Your progress is saved on this device. Sign in to keep it on every device.',
+    )
+    expect(screen.getByRole('region', { name: 'Continue' })).not.toContainElement(note)
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in')
+  })
+
+  it('puts nothing between Continue and Start over for a signed-out reader', () => {
+    setup({ mode: 'continue', signedIn: false, onRestart: async () => true })
+    const band = screen.getByRole('region', { name: 'Continue' })
+    expect(band).toContainElement(screen.getByRole('link', { name: 'Continue' }))
+    expect(band).toContainElement(screen.getByRole('button', { name: 'Start over' }))
+    expect(band).not.toHaveTextContent(/saved on this device/)
+  })
+
+  it('shows the same note under the green finished band for a signed-out reader', () => {
+    setup({ mode: 'again', signedIn: false, onRestart: async () => true })
+    expect(screen.getByText(/Your progress is saved on this device\./)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in')
   })
 
   it('does not ask a signed-in reader to sign in', () => {
     setup({ mode: 'start' })
-    expect(screen.queryByText('Sign in to save your progress.')).not.toBeInTheDocument()
+    expect(screen.queryByText(/saved on this device/)).not.toBeInTheDocument()
   })
 
   it('when every step is done, congratulates and offers only Start over', () => {

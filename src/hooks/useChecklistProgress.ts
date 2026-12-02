@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAuth } from '@/lib/auth'
+import { whenMerged } from '@/lib/guestMerge'
+import { readGuest, updateGuest } from '@/lib/guestStore'
 import { supabase } from '@/lib/supabaseClient'
 
 interface UseChecklistProgressResult {
@@ -17,17 +19,26 @@ export function useChecklistProgress(
   const userId = user?.id ?? null
   const itemKey = itemIds.join(',')
   const [loadedIds, setLoadedIds] = useState<Set<number>>(NO_ITEMS)
-  // Signed-out readers can tick too. Their ticks live in this visit only.
-  const [guestIds, setGuestIds] = useState<Set<number>>(NO_ITEMS)
+  // Signed-out readers can tick too. Their ticks are kept in this browser
+  // (see guestStore).
+  const [guestIds, setGuestIds] = useState<Set<number>>(() => new Set(readGuest().checklist))
   const [error, setError] = useState<string | null>(null)
   // Item ids with a save in flight: a second tap on the same one is ignored.
   const pending = useRef<Set<number>>(new Set())
+
+  // Signing out leaves the store empty (it joined the account), so read it again.
+  useEffect(() => {
+    if (!userId) setGuestIds(new Set(readGuest().checklist))
+  }, [userId])
 
   useEffect(() => {
     if (!userId || itemKey === '') return
     let active = true
 
     async function load() {
+      // After any guest ticks have joined the account.
+      await whenMerged()
+      if (!active) return
       const { data, error: dbError } = await supabase
         .from('checklist_progress')
         .select('item_id, checked')
@@ -49,17 +60,25 @@ export function useChecklistProgress(
     }
   }, [userId, itemKey])
 
-  const checkedIds = userId ? loadedIds : guestIds
+  // Only this project's items, whichever source is active.
+  const guestChecked = useMemo(
+    () => new Set(itemIds.filter((id) => guestIds.has(id))),
+    // itemKey stands for itemIds.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [itemKey, guestIds],
+  )
+  const checkedIds = userId ? loadedIds : guestChecked
 
   const toggle = useCallback(
     async (itemId: number) => {
       if (!userId) {
-        setGuestIds((current) => {
-          const next = new Set(current)
-          if (next.has(itemId)) next.delete(itemId)
-          else next.add(itemId)
-          return next
-        })
+        const on = !guestIds.has(itemId)
+        // State first, so it works even when the browser will not store it.
+        const next = new Set(guestIds)
+        if (on) next.add(itemId)
+        else next.delete(itemId)
+        setGuestIds(next)
+        updateGuest((guest) => ({ ...guest, checklist: [...next] }))
         return
       }
       if (pending.current.has(itemId)) return
@@ -95,7 +114,7 @@ export function useChecklistProgress(
         pending.current.delete(itemId)
       }
     },
-    [userId, loadedIds],
+    [userId, loadedIds, guestIds],
   )
 
   return { checkedIds, toggle, error }
