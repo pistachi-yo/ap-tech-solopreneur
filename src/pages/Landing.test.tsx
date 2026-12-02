@@ -3,6 +3,10 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import Landing from '@/pages/Landing'
 
+vi.mock('@/lib/supabaseClient', async () => ({
+  supabase: (await import('@/test/supabaseMock')).supabaseMock,
+}))
+
 vi.mock('@/lib/auth', () => ({
   useAuth: () => ({ user: null, signOut: async () => {} }),
 }))

@@ -39,6 +39,15 @@ describe('usePatternSteps', () => {
     ])
   })
 
+  it('shows a project it has already loaded without waiting', async () => {
+    const first = renderHook(() => usePatternSteps('cat-kicker-toy'))
+    await waitFor(() => expect(first.result.current.loading).toBe(false))
+    first.unmount()
+    const second = renderHook(() => usePatternSteps('cat-kicker-toy'))
+    expect(second.result.current.loading).toBe(false)
+    expect(second.result.current.steps).toHaveLength(1)
+  })
+
   it('is notFound for an unknown slug', async () => {
     const { result } = renderHook(() => usePatternSteps('nope'))
     await waitFor(() => expect(result.current.loading).toBe(false))

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { cacheGet, fetchAndCache, prefetch } from '@/lib/queryCache'
 import { supabase } from '@/lib/supabaseClient'
 import type { Pattern } from '@/types/database'
 
@@ -15,47 +16,62 @@ interface UsePatternsResult {
   reload: () => void
 }
 
+const PATTERNS_KEY = 'patterns'
+
+// The projects with their step and stage counts, or null if the list could not
+// be read. If only the counts cannot be read the cards leave out the byline.
+async function fetchPatterns(): Promise<PatternListing[] | null> {
+  const [{ data, error }, { data: steps }] = await Promise.all([
+    supabase.from('patterns').select('*').order('id'),
+    supabase.from('pattern_instructions').select('pattern_id, section_id'),
+  ])
+  if (error) return null
+  const stepCounts = new Map<number, number>()
+  const stages = new Map<number, Set<number>>()
+  for (const step of steps ?? []) {
+    stepCounts.set(step.pattern_id, (stepCounts.get(step.pattern_id) ?? 0) + 1)
+    if (step.section_id !== null) {
+      const set = stages.get(step.pattern_id) ?? new Set<number>()
+      set.add(step.section_id)
+      stages.set(step.pattern_id, set)
+    }
+  }
+  return data.map((pattern) => ({
+    ...pattern,
+    stepCount: stepCounts.get(pattern.id) ?? 0,
+    stageCount: stages.get(pattern.id)?.size ?? 0,
+  }))
+}
+
+// Starts reading the project list so the projects page opens with it ready.
+export function prefetchPatterns() {
+  prefetch(PATTERNS_KEY, fetchPatterns)
+}
+
 export function usePatterns(): UsePatternsResult {
-  const [patterns, setPatterns] = useState<PatternListing[]>([])
-  const [loading, setLoading] = useState(true)
+  // A list seen before is shown at once and refreshed in the background.
+  const [patterns, setPatterns] = useState<PatternListing[]>(
+    () => cacheGet<PatternListing[]>(PATTERNS_KEY) ?? [],
+  )
+  const [loading, setLoading] = useState(
+    () => cacheGet<PatternListing[]>(PATTERNS_KEY) === undefined,
+  )
   const [error, setError] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
 
   useEffect(() => {
     let active = true
 
-    async function load() {
-      const [{ data, error: dbError }, { data: steps }] = await Promise.all([
-        supabase.from('patterns').select('*').order('id'),
-        supabase.from('pattern_instructions').select('pattern_id, section_id'),
-      ])
+    void fetchAndCache(PATTERNS_KEY, fetchPatterns).then((result) => {
       if (!active) return
-      if (dbError) {
+      if (result !== null) {
+        setPatterns(result)
+      } else if (cacheGet(PATTERNS_KEY) === undefined) {
         setError('Could not load projects. Please try again.')
-      } else {
-        // If the counts cannot be read the cards simply leave out the byline.
-        const stepCounts = new Map<number, number>()
-        const stages = new Map<number, Set<number>>()
-        for (const step of steps ?? []) {
-          stepCounts.set(step.pattern_id, (stepCounts.get(step.pattern_id) ?? 0) + 1)
-          if (step.section_id !== null) {
-            const set = stages.get(step.pattern_id) ?? new Set<number>()
-            set.add(step.section_id)
-            stages.set(step.pattern_id, set)
-          }
-        }
-        setPatterns(
-          data.map((pattern) => ({
-            ...pattern,
-            stepCount: stepCounts.get(pattern.id) ?? 0,
-            stageCount: stages.get(pattern.id)?.size ?? 0,
-          })),
-        )
       }
       setLoading(false)
-    }
+    })
 
-    void load()
     return () => {
       active = false
     }

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { OverviewBar } from '@/components/patterns/OverviewBar'
 import { PatternCard } from '@/components/patterns/PatternCard'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { useBookmarks } from '@/hooks/useBookmarks'
+import { prefetchPatternSteps } from '@/hooks/usePatternSteps'
 import { usePatterns } from '@/hooks/usePatterns'
 
 const ALL_LEVELS = 'All'
@@ -14,6 +15,16 @@ export default function Patterns() {
   const { patterns, loading, error, reload } = usePatterns()
   const { bookmarkedIds, toggle, error: bookmarkError } = useBookmarks()
   const [skillLevel, setSkillLevel] = useState(ALL_LEVELS)
+
+  // While the list is being read, start loading the projects that can be
+  // opened, so choosing one shows its steps straight away.
+  useEffect(() => {
+    for (const pattern of patterns) {
+      if (!pattern.coming_soon && pattern.stepCount > 0) {
+        prefetchPatternSteps(pattern.slug)
+      }
+    }
+  }, [patterns])
 
   // Offer only the levels that exist, in a sensible order.
   const levels = Array.from(new Set(patterns.map((pattern) => pattern.skill_level)))
