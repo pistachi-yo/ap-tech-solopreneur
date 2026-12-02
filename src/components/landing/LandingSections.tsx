@@ -70,9 +70,9 @@ export function Mission() {
 export function ClosingBand() {
   return (
     <section className="border-y border-hairline bg-chestnut-tertiary px-6 py-12 lg:py-14">
-      <div className="mx-auto flex max-w-page flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex max-w-page flex-col gap-5">
         <h2 className={sectionHeading}>Ready when you are.</h2>
-        <Button asChild size="lg" className="w-full sm:w-auto">
+        <Button asChild size="lg" className="w-full sm:w-auto sm:self-start">
           <Link to="/projects">Start sewing</Link>
         </Button>
       </div>
