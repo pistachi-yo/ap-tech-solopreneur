@@ -21,9 +21,7 @@ describe('Landing', () => {
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(headings).toEqual([
-      'What Unpicked is',
-      'How a project works',
-      'Our mission',
+      'Nothing to sign up for.',
       'Ready when you are.',
     ])
   })
@@ -36,10 +34,17 @@ describe('Landing', () => {
     expect(screen.queryByText(/Learn about our Mission/)).not.toBeInTheDocument()
   })
 
+  it('is not about one project and says no account is needed', () => {
+    setup()
+    expect(screen.queryByText(/Cat Kicker/)).not.toBeInTheDocument()
+    expect(screen.getByText(/No account needed/)).toBeInTheDocument()
+  })
+
   it('has the mission section the page can jump to', () => {
     setup()
-    expect(document.getElementById('mission')).toContainElement(
-      screen.getByRole('heading', { name: 'Our mission' }),
+    expect(document.getElementById('mission')).toHaveTextContent(
+      'We want every beginner to finish a project',
     )
+    expect(screen.queryByText('Our mission')).not.toBeInTheDocument()
   })
 })

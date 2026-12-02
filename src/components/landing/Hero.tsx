@@ -1,35 +1,36 @@
-// The top of the home page, on paper: the headline and a short intro with one
-// action, and the photo beside it from 1024px (below it on phones). The button
-// is full width on phones.
+// The top of the home page, on paper: the headline, a short intro, one action
+// and a line saying no account is needed, with the photo beside it from 1024px
+// (below it on phones). The button is full width on phones. The copy is about
+// how Unpicked teaches, not about any one project.
 
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 
 export function Hero() {
   return (
-    <section className="px-6 pt-6 pb-10 lg:pt-6 lg:pb-14">
-      <div className="mx-auto grid max-w-page gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="flex flex-col gap-4">
-          <h1 className="font-heading text-[34px] leading-[42px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 lg:text-[44px] lg:leading-[54px] lg:tracking-[-0.01em]">
-            Learn to sew from simple projects
+    <section className="px-6 pt-2 pb-10 lg:pt-10 lg:pb-18">
+      <div className="mx-auto grid max-w-page gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">
+        <div className="flex flex-col gap-5 lg:col-span-5">
+          <h1 className="font-heading text-[40px] leading-[46px] font-normal tracking-[-0.015em] text-balance text-chestnut-900 lg:text-[56px] lg:leading-[62px]">
+            When we say step-by-step, we mean it.
           </h1>
 
           <p className="text-body text-chestnut-900">
-            At Unpicked, you’ll find super simple projects to kick off your
-            sewing skills.
-          </p>
-
-          <p className="text-body text-chestnut-900">
-            When we say step-by-step, <em>we mean it.</em>
+            Pick a project, follow it one step at a time, and finish something
+            real. Each step comes with a photo and the reason behind it.
           </p>
 
           <Button
             asChild
             size="lg"
-            className="mt-2 w-full sm:w-auto sm:self-start"
+            className="mt-1 w-full sm:w-auto sm:self-start"
           >
             <Link to="/projects">Start sewing</Link>
           </Button>
+
+          <p className="text-body-sm text-chestnut-label">
+            No account needed. Your place saves on this device.
+          </p>
         </div>
 
         <img
@@ -37,7 +38,7 @@ export function Hero() {
           alt="Hands sewing a pink patterned fabric"
           width={604}
           height={453}
-          className="aspect-[4/3] w-full rounded-2xl object-cover"
+          className="aspect-[4/3] w-full rounded-2xl object-cover lg:col-span-6 lg:col-start-7"
         />
       </div>
     </section>

@@ -2,9 +2,8 @@ import { Header } from '@/components/landing/Header'
 import { Hero } from '@/components/landing/Hero'
 import {
   ClosingBand,
-  HowItWorks,
   Mission,
-  WhatItIs,
+  NoSignUp,
 } from '@/components/landing/LandingSections'
 
 export default function Landing() {
@@ -13,8 +12,7 @@ export default function Landing() {
       <Header />
       <main>
         <Hero />
-        <WhatItIs />
-        <HowItWorks />
+        <NoSignUp />
         <Mission />
         <ClosingBand />
       </main>
