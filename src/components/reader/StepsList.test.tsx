@@ -57,12 +57,12 @@ describe('StepsList', () => {
     expect(screen.getByRole('heading', { name: /Sew/ })).toHaveTextContent('0 of 2 done')
   })
 
-  it('marks only the current step with aria-current and a visible "Now"', () => {
+  it('marks only the current step with aria-current, and has no "Now" label', () => {
     setup()
     const rows = screen.getAllByRole('link')
     expect(rows.filter((row) => row.getAttribute('aria-current') === 'step')).toHaveLength(1)
     expect(screen.getByRole('link', { name: /Title 3/ })).toHaveAttribute('aria-current', 'step')
-    expect(screen.getByText('Now')).toBeInTheDocument()
+    expect(screen.queryByText('Now')).not.toBeInTheDocument()
   })
 
   it('says which steps are completed to screen readers', () => {
