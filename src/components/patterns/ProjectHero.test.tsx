@@ -55,9 +55,9 @@ describe('ProjectHero', () => {
     expect(screen.queryByText(/steps done/)).not.toBeInTheDocument()
   })
 
-  it('has a byline with the key steps and all the steps', () => {
+  it('has a byline with the stages and all the steps', () => {
     setup({ stageCount: 5, stepCount: 29 })
-    expect(screen.getByText('5 key steps, 29 steps in total')).toBeInTheDocument()
+    expect(screen.getByText('5 stages, 29 steps in total')).toBeInTheDocument()
   })
 
   it('says just the step count when the project has no stages', () => {
@@ -67,7 +67,7 @@ describe('ProjectHero', () => {
 
   it('uses the singular for one stage and one step', () => {
     setup({ stageCount: 1, stepCount: 1 })
-    expect(screen.getByText('1 key step, 1 step in total')).toBeInTheDocument()
+    expect(screen.getByText('1 stage, 1 step in total')).toBeInTheDocument()
   })
 
   it('leaves out the byline when there are no steps', () => {

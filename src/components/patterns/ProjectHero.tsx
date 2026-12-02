@@ -30,13 +30,13 @@ export function ProjectHero({
 }: ProjectHeroProps) {
   const photo = pattern.image_url
   const description = pattern.pattern_description?.trim()
-  // "5 key steps, 29 steps in total", or just "8 steps" for a project without
+  // "5 stages, 29 steps in total", or just "8 steps" for a project without
   // stages.
   const byline =
     stepCount === 0
       ? null
       : stageCount > 0
-        ? `${plural(stageCount, 'key step')}, ${plural(stepCount, 'step')} in total`
+        ? `${plural(stageCount, 'stage')}, ${plural(stepCount, 'step')} in total`
         : plural(stepCount, 'step')
   return (
     <section aria-labelledby="project-title" className="flex flex-col gap-5">
