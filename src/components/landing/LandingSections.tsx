@@ -38,7 +38,7 @@ function Fact({ text, Icon }: (typeof FACTS)[number]) {
 }
 
 const sectionHeading =
-  'font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 lg:text-[34px] lg:leading-[42px]'
+  'font-heading text-heading font-normal text-balance text-chestnut-900 lg:text-heading-lg'
 
 export function NoSignUp() {
   return (
@@ -47,7 +47,7 @@ export function NoSignUp() {
         <h2 className={`${sectionHeading} lg:col-span-4`}>
           Start with no experience.
         </h2>
-        <ul className="lg:col-span-7">
+        <ul role="list" className="lg:col-span-7">
           {FACTS.map((fact) => (
             <Fact key={fact.text} {...fact} />
           ))}
@@ -61,7 +61,7 @@ export function Mission() {
   return (
     <section id="mission" className="px-6 py-12 lg:pt-24 lg:pb-18">
       <div className="mx-auto flex max-w-page flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4">
-        <p className="font-heading text-[26px] leading-9 font-normal text-balance text-chestnut-900 lg:col-span-8 lg:text-[30px] lg:leading-10">
+        <p className="font-heading text-statement font-normal text-balance text-chestnut-900 lg:col-span-8 lg:text-statement-lg">
           We want every beginner to finish a project, understand what they did,
           and feel ready to start another.
         </p>

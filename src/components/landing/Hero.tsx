@@ -10,7 +10,7 @@ export function Hero() {
     <section className="px-6 pt-2 pb-12 lg:pt-10 lg:pb-18">
       <div className="mx-auto grid max-w-page gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6">
         <div className="flex flex-col gap-5 lg:col-span-5">
-          <h1 className="font-heading text-[40px] leading-[46px] font-normal tracking-[-0.015em] text-balance text-chestnut-900 lg:text-[56px] lg:leading-[62px]">
+          <h1 className="font-heading text-hero font-normal text-balance text-chestnut-900 lg:text-hero-lg">
             When we say step-by-step, we mean it.
           </h1>
 

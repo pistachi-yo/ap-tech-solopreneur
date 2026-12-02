@@ -69,6 +69,23 @@
   --text-step--line-height: 30px;
   --text-step-lg: 31.25px;
   --text-step-lg--line-height: 38px;
+  /* Home page headings: the hero headline, section headings and the mission statement. */
+  --text-hero: 40px;
+  --text-hero--line-height: 46px;
+  --text-hero--letter-spacing: -0.015em;
+  --text-hero-lg: 56px;
+  --text-hero-lg--line-height: 62px;
+  --text-hero-lg--letter-spacing: -0.015em;
+  --text-heading: 30px;
+  --text-heading--line-height: 38px;
+  --text-heading--letter-spacing: -0.005em;
+  --text-heading-lg: 34px;
+  --text-heading-lg--line-height: 42px;
+  --text-heading-lg--letter-spacing: -0.005em;
+  --text-statement: 26px;
+  --text-statement--line-height: 36px;
+  --text-statement-lg: 30px;
+  --text-statement-lg--line-height: 40px;
 }
 
 /* The Finished screen: stitches pop in once and the check draws itself. Both
