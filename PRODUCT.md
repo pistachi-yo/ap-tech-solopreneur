@@ -22,7 +22,7 @@ What sets Unpicked apart from free video tutorials and pattern PDFs:
 - **Truly step-by-step.** Every step is broken down and paired with a photo. Landing copy: "When we say step-by-step, *we mean it.*"
 - **Teaches the why.** Steps carry Why, Tip and Watch out notes, so learners understand each action rather than copying it.
 - **Linked skill library.** Reusable resource pages on the machine, tools, fabric and techniques, linked from steps, checklist items and skills.
-- **Tracks your place.** Progress, bookmarks, checklist ticks and "continue at step N", with or without an account. Signed-out progress is saved on this device and joins the account when the reader signs in.
+- **Tracks your place.** Progress, bookmarks, checklist ticks and "continue at step N", with no account. It is saved in the reader's browser, so it stays on that browser and does not follow them to another.
 - **Experienced mode.** Experienced sewists can hide the beginner notes and read only the standard steps.
 
 ## Operating Context
@@ -30,11 +30,11 @@ What sets Unpicked apart from free video tutorials and pattern PDFs:
 - Projects have an overview: "What you'll need" checklist, skills, and stages with "n of m done". A Start or Continue button opens the step reader.
 - The step reader shows one step per URL (`/projects/:slug/instructions/:step`) with the photo, the instruction, collapsible notes, a progress bar, and previous/next snippets. Marking a step complete never moves the reader to another step.
 - Readers can enlarge step photos.
-- Signed-out visitors can read everything, mark steps complete, bookmark and tick the checklist. It is saved in their browser and merged into their account silently when they sign in. Nothing nags them to register.
+- There are no accounts. Visitors can read everything, mark steps complete, bookmark and tick the checklist. It is saved in their browser. Nothing asks them to register.
 
 ## Capabilities and Constraints
 
-- Stack: React, TypeScript, Vite, Tailwind v4, shadcn/ui, Lucide, Supabase (auth and data), deployed on Vercel. Free tiers only.
+- Stack: React, TypeScript, Vite, Tailwind v4, shadcn/ui, Lucide, Supabase (data), deployed on Vercel. Free tiers only.
 - Content (patterns, steps, step notes, checklists, resources) is edited directly in Supabase. There are no authoring tools.
 - Some projects are "coming soon" and never show steps.
 - Terminology: "projects" (pattern records), "steps", "stages", "resources", "Why / Tip / Watch out" notes, Beginner / Experienced mode.
