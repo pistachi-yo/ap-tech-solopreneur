@@ -374,22 +374,31 @@ html[data-step-dir='prev'] {
 }
 
 /*
- * Home page feature icons. Each draws itself once, when its row first scrolls
- * into view (the row gets data-play). Strokes, opacity and a 4px rise only.
- * Under reduced motion the icons are simply the finished drawing.
+ * Home page feature illustrations. Each plays once, when its row first scrolls
+ * into view (the row gets data-play). Strokes, opacity and a short rise draw
+ * the page and the term card; on the sewing machine the needle bobs and the
+ * fabric feeds under it as stitches appear. Under reduced motion each one is
+ * simply the finished drawing.
  */
 .fi-ring {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
 }
+.fi-feed {
+  transform: translateX(-56px);
+}
 @media (prefers-reduced-motion: no-preference) {
   .fi-d {
     stroke-dasharray: 1 1.1;
     stroke-dashoffset: 1.05;
   }
-  .fi-r {
+  .fi-r,
+  .fi-f {
     opacity: 0;
+  }
+  .fi-feed {
+    transform: none;
   }
   [data-play] .fi-d {
     animation: fi-draw var(--t, 0.5s) cubic-bezier(0.16, 1, 0.3, 1)
@@ -399,8 +408,17 @@ html[data-step-dir='prev'] {
     animation: fi-rise var(--t, 0.4s) cubic-bezier(0.16, 1, 0.3, 1)
       var(--d, 0s) forwards;
   }
+  [data-play] .fi-f {
+    animation: fi-fade var(--t, 0.3s) ease-out var(--d, 0s) forwards;
+  }
   [data-play] .fi-ring {
     animation: fi-ping 0.6s ease-out var(--d, 0s) both;
+  }
+  [data-play] .fi-bob {
+    animation: fi-bob 0.3s ease-in-out var(--d, 0s) 8;
+  }
+  [data-play] .fi-feed {
+    animation: fi-feed 2.4s linear var(--d, 0s) forwards;
   }
 }
 @keyframes fi-draw {
@@ -408,10 +426,15 @@ html[data-step-dir='prev'] {
     stroke-dashoffset: 0;
   }
 }
+@keyframes fi-fade {
+  to {
+    opacity: 1;
+  }
+}
 @keyframes fi-rise {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -425,7 +448,17 @@ html[data-step-dir='prev'] {
   }
   to {
     opacity: 0;
-    transform: scale(1.6);
+    transform: scale(1.5);
+  }
+}
+@keyframes fi-bob {
+  50% {
+    transform: translateY(12px);
+  }
+}
+@keyframes fi-feed {
+  to {
+    transform: translateX(-56px);
   }
 }
 

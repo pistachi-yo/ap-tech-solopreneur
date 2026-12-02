@@ -252,7 +252,7 @@ Quiet and quick. Motion shows what changed and where the reader is; it never dec
 - **Mark complete and Undo.** The new button starts out looking like the one it replaces and settles into its own look in about 200 ms, and the check draws itself. Arriving at a step that is already complete shows none of it.
 - **Progress bar.** The width eases over 300 ms.
 - **Accordions.** The native disclosure glides open (240 ms) and shut (180 ms), and its chevron turns in 200 ms. Browsers without support open and close at once.
-- **Home page icons.** The three feature icons draw themselves once, the first time their row scrolls into view: strokes, opacity and a 4px rise only. With reduced motion they are the finished drawing.
+- **Home page illustrations.** The three feature illustrations share one 140 × 100 canvas and play once, the first time their row scrolls into view: strokes, opacity and a short rise, and on the sewing machine the needle bobs while the fabric feeds under it. With reduced motion they are the finished drawing.
 - **Reduced motion.** Nothing moves sideways or in height. Pages and steps fade in about 100 ms, accordions and the chevron switch at once, and the colour and stroke changes on Mark complete and Undo stay, because they carry the state.
 
 ### Named Rules
