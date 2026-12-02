@@ -18,7 +18,8 @@ interface SegmentedProps<T extends string> {
 }
 
 // A radio group drawn as one track of equal segments. The chosen segment has a
-// 2px chestnut border (5.97:1 on the track), so it never relies on tint alone.
+// 2px chestnut border (5.97:1 on the track) and a heavier weight (600 against
+// 500), so it never relies on tint alone.
 // Keyboard: only the chosen segment is a tab stop; the arrow keys choose the
 // neighbour (and wrap), like any radio group.
 export function Segmented<T extends string>({
@@ -71,10 +72,10 @@ export function Segmented<T extends string>({
             aria-label={option.label}
             onClick={() => onChange(option.value)}
             className={cn(
-              'flex min-h-11 flex-1 items-center justify-center rounded-lg border-2 px-2 text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900',
+              'flex min-h-11 flex-1 items-center justify-center rounded-lg border-2 px-2 text-body text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900',
               selected
-                ? 'border-chestnut-primary bg-paper'
-                : 'border-transparent hover:bg-white/60',
+                ? 'border-chestnut-primary bg-paper font-semibold'
+                : 'border-transparent font-medium hover:bg-white/60',
               option.className,
             )}
           >
