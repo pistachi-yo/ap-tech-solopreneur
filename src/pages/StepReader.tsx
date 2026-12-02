@@ -225,8 +225,9 @@ export default function StepReader() {
           credit={step.image_credit}
           open={viewerOpen}
           onOpenChange={onViewerChange}
-          // Experienced mode starts with the photo folded into the row.
-          inline={!experienced}
+          // Experienced mode starts with the photo folded into the row, except on
+          // desktop, where the photo always shows.
+          inline={!experienced || wide}
         />
       }
       photoRow={
@@ -235,10 +236,10 @@ export default function StepReader() {
             type="button"
             onClick={() => onViewerChange(true)}
             className={
-              // Always shown in Experienced mode; otherwise only on a short
+              // Always shown in Experienced mode below 1024px; otherwise only on a short
               // phone or tablet, where the photo itself folds away. Desktop keeps
               // the photo open.
-              (experienced ? 'flex' : 'hidden [@media(max-height:640px)_and_(max-width:1023px)]:flex') +
+              (experienced ? 'flex min-[1024px]:hidden' : 'hidden [@media(max-height:640px)_and_(max-width:1023px)]:flex') +
               ' h-14 shrink-0 items-center gap-3 rounded-xl border border-hairline bg-chestnut-tertiary pr-3 pl-2 text-left text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
             }
           >

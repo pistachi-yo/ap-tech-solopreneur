@@ -182,7 +182,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 
 A single centred reading column, 720px at most, from the top: the bar, the photo (a 3:2 frame, never taller than 40% of the screen, the first part to shrink and never under 120px), the numeral and title (fixed), then the description and its notes (the only part that scrolls, with a bottom fade and a visible scrollbar). Space steps down the column: 28px under the photo, 16px under the title, 20px between paragraphs and notes. The footer is pinned: Mark complete on top, Previous and Next beneath it as two text halves split by a hairline. Gutters are 24px; stacks are 20px; list rows are 52px.
 
-On short phones and tablets (under 640px tall and 1024px wide) the photo folds into a 56px "Tap to enlarge" row at the top. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
+On short phones and tablets (under 640px tall and 1024px wide) the photo folds into a 56px "Tap to enlarge" row at the top. Experienced mode folds it on phones and tablets too. Desktop always shows the photo. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
 
 Empty slots stay empty: no Previous on the first step, no divider beside an empty half. Every control is at least 44px.
 
