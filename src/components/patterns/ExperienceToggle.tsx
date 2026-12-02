@@ -21,10 +21,12 @@ export function ExperienceToggle({ experienced, onExperiencedChange }: Experienc
           { value: 'experienced', content: 'Experienced' },
         ]}
       />
-      <p className="text-body-sm text-chestnut-label">
+      {/* Two lines tall in both states, so the band below does not move when the
+          setting changes. */}
+      <p className="min-h-12 text-body-sm text-chestnut-label">
         {experienced
-          ? 'Instructions only for more experienced sewists.'
-          : 'Includes detailed instructions and extra tips to help understand each step.'}
+          ? 'Steps only, without the notes.'
+          : 'Steps with tips and the why.'}
       </p>
     </section>
   )

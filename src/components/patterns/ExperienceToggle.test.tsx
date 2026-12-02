@@ -17,12 +17,12 @@ describe('ExperienceToggle', () => {
 
   it('says what each level shows', () => {
     setup()
-    expect(screen.getByText('Includes detailed instructions and extra tips to help understand each step.')).toBeInTheDocument()
+    expect(screen.getByText('Steps with tips and the why.')).toBeInTheDocument()
   })
 
   it('says in experienced mode that the notes are hidden', () => {
     setup(true)
-    expect(screen.getByText('Instructions only for more experienced sewists.')).toBeInTheDocument()
+    expect(screen.getByText('Steps only, without the notes.')).toBeInTheDocument()
   })
 
   it('is one tab stop, and the arrow keys choose the neighbour', async () => {
