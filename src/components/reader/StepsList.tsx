@@ -93,9 +93,9 @@ export function StepsList({
                       >
                         <span
                           className={cn(
-                            'w-7 shrink-0 text-right font-heading text-[20px] tabular-nums',
+                            'w-7 shrink-0 text-right font-sans font-medium tabular-nums',
                             complete && 'text-done',
-                            current && 'text-[22px] text-chestnut-primary',
+                            current && 'text-chestnut-primary',
                           )}
                         >
                           {step.step_number}
