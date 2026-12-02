@@ -6,18 +6,9 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 
 const FACTS = [
-  {
-    title: 'Explained simply.',
-    body: 'Plain steps for absolute beginners.',
-  },
-  {
-    title: 'Look it up.',
-    body: 'Tap any term to learn more without losing your place.',
-  },
-  {
-    title: 'Start right away.',
-    body: 'No sign ups required.',
-  },
+  'Every step is explained simply, for absolute beginners.',
+  'Tap any term to learn more without losing your place.',
+  'Start right away, with no sign ups required.',
 ]
 
 const sectionHeading =
@@ -33,13 +24,10 @@ export function NoSignUp() {
         <ul className="lg:col-span-7">
           {FACTS.map((fact) => (
             <li
-              key={fact.title}
-              className="flex flex-col gap-0.5 border-t border-hairline py-4 first:border-t-0 first:pt-0 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-x-6 lg:py-6 lg:first:pt-0"
+              key={fact}
+              className="border-t border-hairline py-4 text-body text-chestnut-900 first:border-t-0 first:pt-0 lg:py-6 lg:first:pt-0"
             >
-              <p className="text-body font-semibold text-chestnut-900">
-                {fact.title}
-              </p>
-              <p className="text-body text-chestnut-900">{fact.body}</p>
+              {fact}
             </li>
           ))}
         </ul>
