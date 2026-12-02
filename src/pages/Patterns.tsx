@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Header } from '@/components/landing/Header'
 import { PatternCard } from '@/components/patterns/PatternCard'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Select } from '@/components/ui/select'
 import { useBookmarks } from '@/hooks/useBookmarks'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { prefetchPatternSteps } from '@/hooks/usePatternSteps'
 import { usePatterns } from '@/hooks/usePatterns'
 
@@ -16,15 +17,7 @@ export default function Patterns() {
   const { bookmarkedIds, toggle, error: bookmarkError } = useBookmarks()
   const [skillLevel, setSkillLevel] = useState(ALL_LEVELS)
 
-  // While the list is being read, start loading the projects that can be
-  // opened, so choosing one shows its steps straight away.
-  useEffect(() => {
-    for (const pattern of patterns) {
-      if (!pattern.coming_soon && pattern.stepCount > 0) {
-        prefetchPatternSteps(pattern.slug)
-      }
-    }
-  }, [patterns])
+  useDocumentTitle('Projects · Unpicked')
 
   // Offer only the levels that exist, in a sensible order.
   const levels = Array.from(new Set(patterns.map((pattern) => pattern.skill_level)))
@@ -40,34 +33,51 @@ export default function Patterns() {
       ? patterns
       : patterns.filter((pattern) => pattern.skill_level === skillLevel)
 
+  // Read out by screen readers: what is loading, and how many projects the
+  // list is showing after the skill level is changed.
+  const count = visiblePatterns.length
+  const status = loading
+    ? 'Loading projects'
+    : error || patterns.length === 0
+      ? ''
+      : `${count} project${count === 1 ? '' : 's'}${skillLevel === ALL_LEVELS ? '' : ` for ${skillLevel}`}`
+
   return (
     <div className="min-h-svh bg-paper">
       <Header />
       <main className="mx-auto flex max-w-page flex-col gap-6 px-6 pt-6 pb-10 lg:pt-10">
-        <h1 className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 md:text-[34px] md:leading-[42px]">
+        <h1 className="font-heading text-title font-normal text-balance text-chestnut-900 md:text-title-lg">
           Find your next project here.
         </h1>
 
-        <div className="flex items-center gap-6">
-          <Label htmlFor="skill-level" className="w-24 shrink-0 text-body">
-            Skill level
-          </Label>
-          <div className="w-full max-w-52">
-            <Select
-              id="skill-level"
-              className="h-12 border-chestnut-control bg-paper pl-4 text-body"
-              value={skillLevel}
-              onChange={(event) => setSkillLevel(event.target.value)}
-            >
-              <option value={ALL_LEVELS}>{ALL_LEVELS}</option>
-              {levels.map((level) => (
-                <option key={level} value={level}>
-                  {level}
-                </option>
-              ))}
-            </Select>
+        <p role="status" className="sr-only">
+          {status}
+        </p>
+
+        {/* Only worth showing when there is a level to choose. On a very
+            narrow screen the label sits above the select. */}
+        {levels.length > 1 && (
+          <div className="flex flex-col items-start gap-2 min-[360px]:flex-row min-[360px]:items-center min-[360px]:gap-6">
+            <Label htmlFor="skill-level" className="shrink-0 text-body min-[360px]:w-24">
+              Skill level
+            </Label>
+            <div className="w-full max-w-52">
+              <Select
+                id="skill-level"
+                className="h-12 border-chestnut-control bg-paper pl-4 text-body"
+                value={skillLevel}
+                onChange={(event) => setSkillLevel(event.target.value)}
+              >
+                <option value={ALL_LEVELS}>{ALL_LEVELS}</option>
+                {levels.map((level) => (
+                  <option key={level} value={level}>
+                    {level}
+                  </option>
+                ))}
+              </Select>
+            </div>
           </div>
-        </div>
+        )}
 
         {bookmarkError && (
           <p role="alert" className="text-body-sm text-chestnut-primary">
@@ -111,16 +121,19 @@ export default function Patterns() {
         )}
 
         {!loading && !error && visiblePatterns.length > 0 && (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          // role="list" keeps the list announced where the reset hides the bullets.
+          <ul role="list" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visiblePatterns.map((pattern) => (
-              <PatternCard
-                key={pattern.id}
-                pattern={pattern}
-                bookmarked={bookmarkedIds.has(pattern.id)}
-                onToggleBookmark={toggle}
-              />
+              <li key={pattern.id} className="grid">
+                <PatternCard
+                  pattern={pattern}
+                  bookmarked={bookmarkedIds.has(pattern.id)}
+                  onToggleBookmark={toggle}
+                  onIntent={prefetchPatternSteps}
+                />
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </main>
     </div>

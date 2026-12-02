@@ -9,6 +9,9 @@ interface PatternCardProps {
   pattern: PatternListing
   bookmarked: boolean
   onToggleBookmark: (patternId: number) => Promise<void>
+  // The reader is going for this project (pointer over it, or keyboard on it):
+  // the page can start loading its steps.
+  onIntent: (slug: string) => void
 }
 
 function plural(count: number, word: string) {
@@ -22,12 +25,14 @@ export function PatternCard({
   pattern,
   bookmarked,
   onToggleBookmark,
+  onIntent,
 }: PatternCardProps) {
   const { stepCount, stageCount } = pattern
   // "5 stages, 29 steps total", or "8 steps" without stages. Projects that
   // are not available yet show their level only.
+  const hasSteps = !pattern.coming_soon && stepCount > 0
   const counts =
-    pattern.coming_soon || stepCount === 0
+    !hasSteps
       ? null
       : stageCount > 0
         ? `${plural(stageCount, 'stage')}, ${plural(stepCount, 'step')} total`
@@ -35,6 +40,8 @@ export function PatternCard({
 
   return (
     <div
+      onPointerEnter={hasSteps ? () => onIntent(pattern.slug) : undefined}
+      onFocus={hasSteps ? () => onIntent(pattern.slug) : undefined}
       className={cn(
         'relative flex flex-col overflow-hidden rounded-2xl border border-hairline bg-paper',
         !pattern.coming_soon && [
@@ -42,7 +49,7 @@ export function PatternCard({
           // so hover, pressed and focus are driven by that link.
           'transition-colors duration-150 motion-reduce:transition-none',
           'has-[a:hover]:bg-chestnut-tertiary',
-          'has-[a:active]:bg-[#f6d9d2]',
+          'has-[a:active]:bg-tint-pressed',
           'has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-chestnut-900',
         ],
       )}
@@ -50,7 +57,9 @@ export function PatternCard({
       {pattern.image_url && (
         <img
           src={pattern.image_url}
-          alt={pattern.pattern_name}
+          // The heading below names the project, so the photo adds nothing to
+          // read out.
+          alt=""
           loading="lazy"
           className={cn(
             'aspect-[3/2] w-full border-b border-hairline bg-chestnut-tertiary object-contain',
@@ -59,13 +68,8 @@ export function PatternCard({
         />
       )}
       {pattern.coming_soon && <ComingSoonBand />}
-      <div
-        className={cn(
-          'flex flex-1 flex-col gap-3 p-5',
-          pattern.coming_soon && 'opacity-60',
-        )}
-      >
-        <h2 className="font-heading text-[22px] leading-7 font-normal text-chestnut-900">
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <h2 className="font-heading text-section font-normal text-chestnut-900">
           {pattern.pattern_name}
         </h2>
         <div className="text-body-sm text-chestnut-label">
@@ -83,17 +87,20 @@ export function PatternCard({
           ) : (
             // The card draws the focus ring, so the button does not.
             <Button asChild className="focus-visible:outline-0">
-              <Link viewTransition
+              <Link
+                viewTransition
                 to={`/projects/${pattern.slug}/instructions`}
                 className="after:absolute after:inset-0 after:content-['']"
               >
                 Start project
+                <span className="sr-only">: {pattern.pattern_name}</span>
               </Link>
             </Button>
           )}
           <div className="relative z-10">
             <BookmarkButton
               patternId={pattern.id}
+              projectName={pattern.pattern_name}
               bookmarked={bookmarked}
               onToggle={onToggleBookmark}
             />
