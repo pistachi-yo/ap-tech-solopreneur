@@ -82,17 +82,21 @@ function Overview({ slug }: { slug: string | null }) {
               percent={showProgress ? percent : null}
               doneLabel={showProgress ? `${completedCount} of ${steps.length} steps done` : null}
             />
-            <ExperienceToggle
-              experienced={experienced}
-              onExperiencedChange={setExperienced}
-            />
-            <ContinueCard
-              slug={slug}
-              step={startStep}
-              mode={mode}
-              onRestart={completedCount > 0 ? reset : undefined}
-              signedIn={!!user}
-            />
+            {/* The instructions type and the way in belong together: the setting
+                decides what the steps show, so they sit 24px apart, not 32. */}
+            <div className="flex flex-col gap-6">
+              <ExperienceToggle
+                experienced={experienced}
+                onExperiencedChange={setExperienced}
+              />
+              <ContinueCard
+                slug={slug}
+                step={startStep}
+                mode={mode}
+                onRestart={completedCount > 0 ? reset : undefined}
+                signedIn={!!user}
+              />
+            </div>
             <ProjectOverview
               checklist={checklist}
               skills={skills}

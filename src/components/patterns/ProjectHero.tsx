@@ -12,7 +12,9 @@ interface ProjectHeroProps {
 // The top of the overview, on paper like the reader: the photo of the finished
 // project in the reader's own frame (3:2, never taller than 40% of the screen,
 // the whole picture shown), then the project name with its short description
-// under it, and how far along you are.
+// under it, and how far along you are. Spacing groups what belongs together:
+// 12px inside the title and description, 8px inside the count and its bar, and
+// 20px between those three groups and the photo.
 export function ProjectHero({
   pattern,
   percent,
@@ -21,7 +23,7 @@ export function ProjectHero({
   const photo = pattern.image_url
   const description = pattern.pattern_description?.trim()
   return (
-    <section aria-labelledby="project-title" className="flex flex-col gap-4">
+    <section aria-labelledby="project-title" className="flex flex-col gap-5">
       {photo && (
         <div className="aspect-[3/2] max-h-[40svh] min-h-30 w-full overflow-hidden rounded-xl bg-chestnut-tertiary">
           <img
@@ -40,10 +42,14 @@ export function ProjectHero({
         </h1>
         {description && <p className="text-body text-chestnut-900">{description}</p>}
       </div>
-      {doneLabel && (
-        <p className="text-body-sm font-semibold text-chestnut-label">{doneLabel}</p>
+      {(doneLabel || percent !== null) && (
+        <div className="flex flex-col gap-2">
+          {doneLabel && (
+            <p className="text-body-sm font-semibold text-chestnut-label">{doneLabel}</p>
+          )}
+          {percent !== null && <Progress percent={percent} label="compact" tone="onLight" />}
+        </div>
       )}
-      {percent !== null && <Progress percent={percent} label="compact" tone="onLight" />}
     </section>
   )
 }
