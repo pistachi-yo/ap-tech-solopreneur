@@ -165,8 +165,8 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 ### Hierarchy
 - **Display** (400, 40px, 50px, -1.5px): page titles on browsing pages.
 - **Splash** (400, 52px, 58px): "You made it" on the Finished screen only.
-- **Step title** (400, 30px/38px; 34px/42px from 768px, -0.005em, lining numerals): the current step's title, the number and title are one line of text, so a long title wraps back under the number and balances. The logo's red dot hangs in the gutter beside the first line.
-- **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") and of a sheet ("Reading options").
+- **Step title** (400, 30px/38px; 34px/42px from 768px, -0.005em, lining numerals): the current step's title, the number and title are one line of text, so a long title wraps back under the number and balances.
+- **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") of a sheet ("Reading options") and of the steps list ("All steps").
 - **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
 - **Body** (400, 18px/28px, the base size): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
 - **Label** (600, 16px/24px, Label Brown): group labels above controls or rows (Select instructions type, Tools, Materials, a section in the steps list), counts and percentages ("14 of 22 steps done", "3 of 8 ready"). One step below body, so a label never reads as content.
@@ -182,7 +182,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 
 A single centred reading column, 720px at most, from the top: the bar, the photo (a 3:2 frame, never taller than 40% of the screen, the first part to shrink and never under 120px), the numeral and title (fixed), then the description and its notes (the only part that scrolls, with a bottom fade and a visible scrollbar). Space steps down the column: 28px under the photo, 16px under the title, 20px between paragraphs and notes. The footer is pinned: Mark complete on top, Previous and Next beneath it as two text halves split by a hairline. Gutters are 24px; stacks are 20px; list rows are 52px.
 
-On short screens (under 640px tall) the photo folds into a 56px "Tap to enlarge" row at the top. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
+On short phones and tablets (under 640px tall and 1024px wide) the photo folds into a 56px "Tap to enlarge" row at the top. Experienced mode folds it on phones and tablets too. Desktop always shows the photo. From 1024px up the reading options and steps list move to a fixed 320px rail on the right, and the menu button disappears. Below that they live in a bottom sheet capped at the column width.
 
 Empty slots stay empty: no Previous on the first step, no divider beside an empty half. Every control is at least 44px.
 
@@ -195,7 +195,7 @@ Flat by default. Depth comes from paper against blush, hairline rules and a sing
 
 ## Shapes
 
-Gently rounded and consistent: 8px for small controls and rows, 10px inside segmented controls, 12px for the large buttons and the photo frame, 16px for sheets and cards. Selection is a 2px chestnut border, never tint alone. The progress bar is a fully rounded 8px pill. The logo's red dot (Chestnut, 8px, 10px on wide screens) is the one small motif: it hangs in the gutter beside the first line of the step title and marks the current row in All steps. It is decorative (`aria-hidden`) and never the only cue. The other decorative form is the running-stitch circle and needle on the Finished screen.
+Gently rounded and consistent: 8px for small controls and rows, 10px inside segmented controls, 12px for the large buttons and the photo frame, 16px for sheets and cards. Selection is a 2px chestnut border, never tint alone. The progress bar is a fully rounded 8px pill. The one decorative form is the running-stitch circle and needle on the Finished screen.
 
 ## Components
 
@@ -216,7 +216,7 @@ Four styles. A screen has at most one solid chestnut button.
 - **Style:** a rounded Segmented Track; the chosen option is a Paper segment with a 2px chestnut border (5.97:1 on the track). Used for Experience level and Text size (three "AA" options drawn at 16/20/24px).
 
 ### Steps list
-- **Style:** rows of a dot slot, a Plus Jakarta Sans numeral (500, tabular, Chestnut Ink in every state), title and a trailing mark. Done rows have a green check; the current row is tinted Blush with hairline edges, the same size and weight of text as other rows, and the logo's red dot in the slot at the start of the row (every row keeps the empty 8px slot so numbers and titles stay aligned). The dot is never the only cue: the tint, hairlines and `aria-current` say the same. The list ends in a Finished row with a party-popper icon, not a number. A thin scrollbar and half-cut rows signal scrolling.
+- **Style:** rows of a Plus Jakarta Sans numeral (500, tabular, Chestnut Ink in every state), title and a trailing mark. Done rows have a green check; the current row is tinted Blush with hairline edges and the same size and weight of text as other rows, with `aria-current` on it. The list ends in a Finished row with a party-popper icon, not a number. A thin scrollbar and half-cut rows signal scrolling.
 
 ### Notes (Why, Tip, Watch out)
 - **Style:** chips, not rows. Watch out sits under the step title; Why and Tips sit under the instructions, below the last paragraph. A chip is 44px tall, 12px radius, Paper fill, a 1px Control Border (`#a37a6f`, 3.64:1 on paper), a Label Brown icon, 16px/600 label and a count when there is more than one note of that kind. No chevron. Each opens the notes of its kind, with reference links inside the note they belong to. Below 1024px that is a bottom sheet (16px top radius, grabber, backdrop). From 1024px up it is a 440px popover that opens beside its chip (below it when it fits, otherwise above), with a soft shadow and no backdrop; Escape, Close, a click elsewhere or scrolling closes it. Both have a Playfair 22px title, a 44px close button and notes in the reader's Text size (16, 20 or 24px), like the instructions. The open chip takes a 2px chestnut border. All three chips look the same; the icon says which is which.

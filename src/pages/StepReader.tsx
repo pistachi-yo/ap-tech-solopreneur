@@ -225,8 +225,9 @@ export default function StepReader() {
           credit={step.image_credit}
           open={viewerOpen}
           onOpenChange={onViewerChange}
-          // Experienced mode starts with the photo folded into the row.
-          inline={!experienced}
+          // Experienced mode starts with the photo folded into the row, except on
+          // desktop, where the photo always shows.
+          inline={!experienced || wide}
         />
       }
       photoRow={
@@ -235,9 +236,10 @@ export default function StepReader() {
             type="button"
             onClick={() => onViewerChange(true)}
             className={
-              // Always shown in Experienced mode; otherwise only on a short
-              // screen, where the photo itself folds away.
-              (experienced ? 'flex' : 'hidden [@media(max-height:640px)]:flex') +
+              // Always shown in Experienced mode below 1024px; otherwise only on a short
+              // phone or tablet, where the photo itself folds away. Desktop keeps
+              // the photo open.
+              (experienced ? 'flex min-[1024px]:hidden' : 'hidden [@media(max-height:640px)_and_(max-width:1023px)]:flex') +
               ' h-14 shrink-0 items-center gap-3 rounded-xl border border-hairline bg-chestnut-tertiary pr-3 pl-2 text-left text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
             }
           >
@@ -253,31 +255,22 @@ export default function StepReader() {
       }
       heading={
         // The number and title are one line of text, so a long title wraps back
-        // under the number. The red dot of the logo hangs in the gutter beside
-        // the first line, centred on the lowercase letters.
-        <div className="relative">
+        // under the number.
+        <h2
+          ref={headingRef}
+          tabIndex={-1}
+          className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
+        >
           <span
             aria-hidden="true"
-            className="absolute top-0 -left-4 flex h-[38px] items-center @3xl:-left-6 @3xl:h-[42px]"
+            className="mr-4 text-numeral [font-feature-settings:'lnum']"
           >
-            <i className="block size-2 translate-y-[5px] rounded-full bg-chestnut-primary @3xl:size-2.5 @3xl:translate-y-[5.5px]" />
+            {step.step_number}
           </span>
-          <h2
-            ref={headingRef}
-            tabIndex={-1}
-            className="font-heading text-[30px] leading-[38px] font-normal tracking-[-0.005em] text-balance text-chestnut-900 outline-none @3xl:text-[34px] @3xl:leading-[42px]"
-          >
-            <span
-              aria-hidden="true"
-              className="mr-4 text-numeral [font-feature-settings:'lnum']"
-            >
-              {step.step_number}
-            </span>
-            <span className="sr-only">Step {step.step_number}:</span>{' '}
-            {title}
-            {completed && <span className="sr-only"> (completed)</span>}
-          </h2>
-        </div>
+          <span className="sr-only">Step {step.step_number}:</span>{' '}
+          {title}
+          {completed && <span className="sr-only"> (completed)</span>}
+        </h2>
       }
       watchOut={
         <StepNotes
