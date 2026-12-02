@@ -254,7 +254,7 @@ export function StepNotes({
                       <ul className="mt-1 flex flex-col">
                         {noteLinks.map((link) => (
                           <li key={link.slug}>
-                            <Link
+                            <Link viewTransition
                               to={`/resources/${link.slug}`}
                               state={{ from: returnTo }}
                               // The ::after makes the tap target 44px tall.

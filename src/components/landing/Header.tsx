@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="border-b border-hairline bg-paper">
       <div className="mx-auto flex h-17 max-w-page items-center justify-center px-4 sm:px-6">
-        <Link to="/" aria-label="Unpicked home" className="block h-6 w-24">
+        <Link viewTransition to="/" aria-label="Unpicked home" className="block h-6 w-24">
           <img src="/landing/logo.svg" alt="Unpicked" className="size-full" />
         </Link>
       </div>

@@ -36,7 +36,7 @@ export function Progress({ percent, label, tone = 'onDark', className }: Progres
         <div
           // Decorative accent; the number beside it carries the meaning.
           className={cn(
-            'h-full motion-safe:transition-[width]',
+            'h-full motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]',
             light ? 'bg-chestnut-primary' : 'bg-saffron-primary',
           )}
           style={{ width: `${percent}%` }}

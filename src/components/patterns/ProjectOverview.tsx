@@ -37,7 +37,7 @@ function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) 
     <details
       open={open}
       onToggle={onToggle ? (event) => onToggle(event.currentTarget.open) : undefined}
-      className="group border-t border-hairline"
+      className="group disclosure border-t border-hairline"
     >
       <summary
         className={`flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-2 [&::-webkit-details-marker]:hidden ${FOCUS}`}
@@ -49,7 +49,7 @@ function Disclosure({ title, hint, open, onToggle, children }: DisclosureProps) 
             <span className="text-body-sm font-semibold text-chestnut-label">{hint}</span>
           )}
           <ChevronDown
-            className="size-[18px] shrink-0 text-chestnut-label transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            className="size-[18px] shrink-0 text-chestnut-label transition-transform duration-200 ease-out group-open:rotate-180 motion-reduce:transition-none"
             aria-hidden="true"
           />
         </span>
@@ -129,7 +129,7 @@ export function ProjectOverview({
             {skills.map((skill) => (
               <li key={skill.id}>
                 {skill.resource ? (
-                  <Link
+                  <Link viewTransition
                     to={`/resources/${skill.resource.slug}`}
                     state={{ from: location.pathname }}
                     className={`${chip} hover:underline ${FOCUS}`}

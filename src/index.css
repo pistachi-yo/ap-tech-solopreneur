@@ -225,6 +225,154 @@
 }
 
 
+/*
+ * Motion. Quiet and quick: it shows what changed and where the reader is, and
+ * nothing else. Feedback 100-150 ms, a state change 150-300 ms, a page change
+ * under 300 ms; things leave faster than they arrive. Arrivals ease out with
+ * --ease-arrive, there is no bounce, and only opacity, colour, translate and
+ * stroke move (height only through the accordion's block-size). Every piece
+ * keeps its colour and state feedback under prefers-reduced-motion and drops
+ * the movement.
+ */
+
+/* Page to page: a cross-fade, from <Link viewTransition> and navigate(). */
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-old(root) {
+  animation: 120ms ease-in both vt-fade-out;
+}
+::view-transition-new(root) {
+  animation: 180ms cubic-bezier(0.16, 1, 0.3, 1) both vt-fade-in;
+}
+
+/*
+ * Step to step: the step itself slides a short way in the direction of travel
+ * while it fades; the bar and the footer stay put. stepTransition.ts sets
+ * data-step-dir just before navigating; with no direction (a jump) it only
+ * fades.
+ */
+html[data-step-dir='next'] {
+  --vt-out: -16px;
+  --vt-in: 16px;
+}
+html[data-step-dir='prev'] {
+  --vt-out: 16px;
+  --vt-in: -16px;
+}
+@keyframes vt-step-out {
+  to {
+    opacity: 0;
+    translate: var(--vt-out, 0px) 0;
+  }
+}
+@keyframes vt-step-in {
+  from {
+    opacity: 0;
+    translate: var(--vt-in, 0px) 0;
+  }
+}
+::view-transition-old(step-content) {
+  animation: 120ms ease-in both vt-step-out;
+}
+::view-transition-new(step-content) {
+  animation: 220ms cubic-bezier(0.16, 1, 0.3, 1) both vt-step-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-step-dir] {
+    --vt-out: 0px;
+    --vt-in: 0px;
+  }
+  ::view-transition-old(root),
+  ::view-transition-old(step-content) {
+    animation-duration: 80ms;
+  }
+  ::view-transition-new(root),
+  ::view-transition-new(step-content) {
+    animation-duration: 100ms;
+  }
+}
+
+/*
+ * Mark complete and Undo. The button that appears starts out looking like the
+ * one it replaces and settles into its own look, so the change reads as one
+ * object turning over. Colour and stroke only, so it stays under reduced
+ * motion. The check draws itself the way the Finished screen's does.
+ */
+@keyframes complete-settle {
+  from {
+    background-color: var(--color-chestnut-primary);
+    border-color: var(--color-chestnut-primary);
+    color: #fff;
+  }
+}
+@keyframes undo-settle {
+  from {
+    background-color: var(--color-paper);
+    color: var(--color-done);
+    box-shadow: inset 0 0 0 2px var(--color-done);
+  }
+}
+@keyframes settle-label {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+@utility complete-settle {
+  animation: complete-settle 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility undo-settle {
+  animation: undo-settle 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility settle-label {
+  animation: settle-label 160ms ease-out 100ms both;
+}
+@utility check-draw {
+  & path {
+    stroke-dasharray: 24;
+    animation: check-draw 220ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  }
+}
+
+/*
+ * Accordions: the native <details> glides open and shut. Browsers without
+ * ::details-content or interpolate-size just open and close at once.
+ */
+@utility disclosure {
+  interpolate-size: allow-keywords;
+  &::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 180ms ease-in,
+      content-visibility 180ms allow-discrete;
+  }
+  &[open]::details-content {
+    block-size: auto;
+    transition:
+      block-size 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 240ms allow-discrete;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::details-content,
+    &[open]::details-content {
+      transition: none;
+    }
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

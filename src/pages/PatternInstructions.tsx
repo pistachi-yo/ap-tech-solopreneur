@@ -142,7 +142,7 @@ function Overview({ slug }: { slug: string | null }) {
                 It may have been moved or the link may be wrong.
               </p>
               <Button asChild>
-                <Link to="/projects">Browse projects</Link>
+                <Link viewTransition to="/projects">Browse projects</Link>
               </Button>
             </div>
           )}
@@ -159,7 +159,7 @@ function Overview({ slug }: { slug: string | null }) {
                   back soon, or start with another one.
                 </p>
                 <Button asChild>
-                  <Link to="/projects">Browse projects</Link>
+                  <Link viewTransition to="/projects">Browse projects</Link>
                 </Button>
               </div>
             </div>

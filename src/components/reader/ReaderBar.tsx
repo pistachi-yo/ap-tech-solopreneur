@@ -51,7 +51,7 @@ export function ReaderBar({
     <header className="shrink-0 bg-paper">
       <div className="mx-auto grid h-12 w-full max-w-[720px] grid-cols-[1fr_auto_1fr] items-center px-1">
         <Button asChild variant="ghost" className="justify-self-start pr-2.5 pl-1">
-          <Link to={overviewHref} aria-label="Back to overview">
+          <Link viewTransition to={overviewHref} aria-label="Back to overview">
             <ChevronLeft className="size-6" aria-hidden="true" />
             Back
           </Link>

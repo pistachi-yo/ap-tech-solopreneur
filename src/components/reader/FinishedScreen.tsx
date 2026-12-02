@@ -82,7 +82,7 @@ export function FinishedScreen({ projectName }: { projectName: string }) {
         </div>
       </main>
       <footer className="mx-auto w-full max-w-md px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))]">
-        <Link
+        <Link viewTransition
           to="/projects"
           className="flex h-[52px] w-full items-center justify-center rounded-xl bg-saffron-primary text-[18px] font-semibold tracking-[0.01em] text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
