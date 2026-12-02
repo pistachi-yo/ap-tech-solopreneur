@@ -17,8 +17,8 @@ export function Hero() {
 
           <p className="text-body text-chestnut-900">
             Beginner sewing projects, explained one step at a time. Each step
-            comes with a photo and the reason behind it, so you finish something
-            real.
+            comes with an illustration and the reason behind it, so you finish
+            something real.
           </p>
 
           <Button
