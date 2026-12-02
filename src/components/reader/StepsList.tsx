@@ -82,7 +82,8 @@ export function StepsList({
                   const complete = completedIds.has(step.id)
                   return (
                     <li key={step.id}>
-                      <Link viewTransition
+                      <Link
+                        viewTransition
                         ref={current ? currentRef : undefined}
                         to={stepPath(slug, step.step_number)}
                         aria-current={current ? 'step' : undefined}
@@ -113,7 +114,8 @@ export function StepsList({
             </div>
           )
         })}
-        <Link viewTransition
+        <Link
+          viewTransition
           ref={finishedCurrent ? currentRef : undefined}
           to={finishedPath(slug)}
           aria-current={finishedCurrent ? 'step' : undefined}

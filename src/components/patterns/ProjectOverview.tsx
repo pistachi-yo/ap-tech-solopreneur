@@ -129,7 +129,8 @@ export function ProjectOverview({
             {skills.map((skill) => (
               <li key={skill.id}>
                 {skill.resource ? (
-                  <Link viewTransition
+                  <Link
+                    viewTransition
                     to={`/resources/${skill.resource.slug}`}
                     state={{ from: location.pathname }}
                     className={`${chip} hover:underline ${FOCUS}`}

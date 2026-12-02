@@ -14,7 +14,7 @@ function Select({
     <div className="relative">
       <select
         className={cn(
-          'h-9 w-full appearance-none rounded-lg border border-brand-border/60 bg-transparent py-2 pr-9 pl-3 text-body-sm text-chestnut-900 outline-none focus-visible:ring-2 focus-visible:ring-chestnut-primary disabled:opacity-50',
+          'h-9 w-full appearance-none rounded-control border border-brand-border/60 bg-transparent py-2 pr-9 pl-3 text-body-sm text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900 disabled:opacity-50',
           className,
         )}
         {...props}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { fetchAllRows } from '@/lib/fetchAllRows'
 import { cacheGet, fetchAndCache, prefetch } from '@/lib/queryCache'
 import { supabase } from '@/lib/supabaseClient'
 import type { Pattern } from '@/types/database'
@@ -21,9 +22,16 @@ const PATTERNS_KEY = 'patterns'
 // The projects with their step and stage counts, or null if the list could not
 // be read. If only the counts cannot be read the cards leave out the byline.
 async function fetchPatterns(): Promise<PatternListing[] | null> {
-  const [{ data, error }, { data: steps }] = await Promise.all([
+  const [{ data, error }, steps] = await Promise.all([
     supabase.from('patterns').select('*').order('id'),
-    supabase.from('pattern_instructions').select('pattern_id, section_id'),
+    // Paged, because the database cuts a long table off at 1,000 rows.
+    fetchAllRows<{ pattern_id: number; section_id: number | null }>((from, to) =>
+      supabase
+        .from('pattern_instructions')
+        .select('pattern_id, section_id')
+        .order('id')
+        .range(from, to),
+    ),
   ])
   if (error) return null
   const stepCounts = new Map<number, number>()

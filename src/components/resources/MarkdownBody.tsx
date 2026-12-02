@@ -36,7 +36,8 @@ export function MarkdownBody({ markdown }: MarkdownBodyProps) {
     ),
     a: ({ href, children }) =>
       href && href.startsWith('/') && !href.startsWith('//') ? (
-        <Link viewTransition
+        <Link
+          viewTransition
           to={href}
           state={location.state}
           className="link"

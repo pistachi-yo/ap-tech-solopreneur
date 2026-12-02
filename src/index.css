@@ -69,6 +69,16 @@
   --text-step--line-height: 30px;
   --text-step-lg: 31.25px;
   --text-step-lg--line-height: 38px;
+  /* Titles in Playfair: a section or card title, and a page title (30 on
+     phones, 34 from 768px or 1024px, depending on the page). */
+  --text-section: 22px;
+  --text-section--line-height: 28px;
+  --text-title: 30px;
+  --text-title--line-height: 38px;
+  --text-title--letter-spacing: -0.005em;
+  --text-title-lg: 34px;
+  --text-title-lg--line-height: 42px;
+  --text-title-lg--letter-spacing: -0.005em;
 }
 
 /* The Finished screen: stitches pop in once and the check draws itself. Both
