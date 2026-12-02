@@ -2,6 +2,7 @@ import { ChevronLeft, Menu, X } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Progress } from '@/components/reader/Progress'
+import { Button } from '@/components/ui/button'
 
 interface ReaderBarProps {
   projectName: string
@@ -49,14 +50,12 @@ export function ReaderBar({
   return (
     <header className="shrink-0 bg-paper">
       <div className="mx-auto grid h-12 w-full max-w-[720px] grid-cols-[1fr_auto_1fr] items-center px-1">
-        <Link
-          to={overviewHref}
-          aria-label="Back to overview"
-          className="inline-flex h-11 items-center justify-self-start rounded-control pr-2.5 pl-1 text-body font-medium text-chestnut-primary outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-chestnut-900"
-        >
-          <ChevronLeft className="size-6" aria-hidden="true" />
-          Back
-        </Link>
+        <Button asChild variant="ghost" className="justify-self-start pr-2.5 pl-1">
+          <Link to={overviewHref} aria-label="Back to overview">
+            <ChevronLeft className="size-6" aria-hidden="true" />
+            Back
+          </Link>
+        </Button>
         <h1 className="max-w-[12rem] truncate text-body font-semibold text-chestnut-900 sm:max-w-sm">
           {projectName}
         </h1>
