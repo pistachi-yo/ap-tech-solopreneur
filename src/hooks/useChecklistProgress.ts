@@ -28,12 +28,18 @@ export function useChecklistProgress(
 
   const toggle = useCallback(
     async (itemId: number) => {
-      const next = new Set(savedIds)
-      if (next.has(itemId)) next.delete(itemId)
-      else next.add(itemId)
+      const on = !savedIds.has(itemId)
+      const flip = (ids: Iterable<number>) => {
+        const next = new Set(ids)
+        if (on) next.add(itemId)
+        else next.delete(itemId)
+        return next
+      }
       // State first, so it works even when the browser will not store it.
-      setSavedIds(next)
-      updateGuest((guest) => ({ ...guest, checklist: [...next] }))
+      setSavedIds((current) => flip(current))
+      // Only this change is written, on top of what is stored now, so ticks
+      // another tab saved since this one loaded are kept.
+      updateGuest((guest) => ({ ...guest, checklist: [...flip(guest.checklist)] }))
     },
     [savedIds],
   )

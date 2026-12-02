@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useBookmarks } from '@/hooks/useBookmarks'
-import { readGuest } from '@/lib/guestStore'
+import { readGuest, updateGuest } from '@/lib/guestStore'
 
 beforeEach(() => {
   vi.restoreAllMocks()
@@ -39,5 +39,15 @@ describe('useBookmarks', () => {
     const { result } = renderHook(() => useBookmarks())
     await act(() => result.current.toggle(2))
     expect(result.current.bookmarkedIds.has(2)).toBe(true)
+  })
+
+  it('keeps bookmarks another tab saved after this tab loaded', async () => {
+    const { result } = renderHook(() => useBookmarks())
+    // Another tab bookmarks project 7 while this one is open.
+    updateGuest((guest) => ({ ...guest, bookmarks: [7] }))
+    await act(() => result.current.toggle(2))
+    expect(readGuest().bookmarks.sort()).toEqual([2, 7])
+    await act(() => result.current.toggle(2))
+    expect(readGuest().bookmarks).toEqual([7])
   })
 })

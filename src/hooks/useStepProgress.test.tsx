@@ -58,4 +58,24 @@ describe('useStepProgress', () => {
     expect(result.current.completedIds.size).toBe(0)
     expect(Object.keys(readGuest().steps)).toEqual(['50'])
   })
+
+  it('keeps steps another tab saved after this tab loaded', async () => {
+    const { result } = renderHook(() => useStepProgress([5, 6]))
+    // Another tab completes a step of another project while this one is open.
+    updateGuest((guest) => ({ ...guest, steps: { 50: 'y' } }))
+    await act(() => result.current.toggle(5))
+    expect(Object.keys(readGuest().steps).sort()).toEqual(['5', '50'])
+    await act(() => result.current.toggle(5))
+    expect(Object.keys(readGuest().steps)).toEqual(['50'])
+  })
+
+  it('reset keeps steps another tab saved after this tab loaded', async () => {
+    updateGuest(() => ({ steps: { 5: 'x' }, bookmarks: [], checklist: [] }))
+    const { result } = renderHook(() => useStepProgress([5, 6]))
+    updateGuest((guest) => ({ ...guest, steps: { ...guest.steps, 50: 'y' } }))
+    await act(async () => {
+      await result.current.reset()
+    })
+    expect(Object.keys(readGuest().steps)).toEqual(['50'])
+  })
 })

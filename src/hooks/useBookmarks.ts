@@ -17,12 +17,18 @@ export function useBookmarks(): UseBookmarksResult {
 
   const toggle = useCallback(
     async (patternId: number) => {
-      const next = new Set(bookmarkedIds)
-      if (next.has(patternId)) next.delete(patternId)
-      else next.add(patternId)
+      const on = !bookmarkedIds.has(patternId)
+      const flip = (ids: Iterable<number>) => {
+        const next = new Set(ids)
+        if (on) next.add(patternId)
+        else next.delete(patternId)
+        return next
+      }
       // State first, so it works even when the browser will not store it.
-      setBookmarkedIds(next)
-      updateGuest((guest) => ({ ...guest, bookmarks: [...next] }))
+      setBookmarkedIds((current) => flip(current))
+      // Only this change is written, on top of what is stored now, so
+      // bookmarks another tab saved since this one loaded are kept.
+      updateGuest((guest) => ({ ...guest, bookmarks: [...flip(guest.bookmarks)] }))
     },
     [bookmarkedIds],
   )

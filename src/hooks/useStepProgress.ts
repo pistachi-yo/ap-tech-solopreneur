@@ -28,12 +28,19 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
 
   const toggle = useCallback(
     async (stepId: number) => {
-      const steps = { ...savedSteps }
-      if (stepId in steps) delete steps[stepId]
-      else steps[stepId] = new Date().toISOString()
+      const on = !(stepId in savedSteps)
+      const completedAt = new Date().toISOString()
+      const flip = (steps: Record<number, string>) => {
+        const next = { ...steps }
+        if (on) next[stepId] = completedAt
+        else delete next[stepId]
+        return next
+      }
       // State first, so it works even when the browser will not store it.
-      setSavedSteps(steps)
-      updateGuest((guest) => ({ ...guest, steps }))
+      setSavedSteps((current) => flip(current))
+      // Only this change is written, on top of what is stored now, so steps
+      // another tab saved since this one loaded are kept.
+      updateGuest((guest) => ({ ...guest, steps: flip(guest.steps) }))
     },
     [savedSteps],
   )
@@ -41,13 +48,14 @@ export function useStepProgress(stepIds: number[]): UseStepProgressResult {
   const reset = useCallback(async () => {
     if (stepKey === '') return false
     const own = new Set(stepKey.split(',').map(Number))
-    const steps = Object.fromEntries(
-      Object.entries(savedSteps).filter(([id]) => !own.has(Number(id))),
-    )
-    setSavedSteps(steps)
-    updateGuest((guest) => ({ ...guest, steps }))
+    const withoutOwn = (steps: Record<number, string>) =>
+      Object.fromEntries(
+        Object.entries(steps).filter(([id]) => !own.has(Number(id))),
+      )
+    setSavedSteps((current) => withoutOwn(current))
+    updateGuest((guest) => ({ ...guest, steps: withoutOwn(guest.steps) }))
     return true
-  }, [stepKey, savedSteps])
+  }, [stepKey])
 
   return { completedIds, toggle, reset, error: null }
 }

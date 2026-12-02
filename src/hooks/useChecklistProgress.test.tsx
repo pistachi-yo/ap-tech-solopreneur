@@ -45,4 +45,14 @@ describe('useChecklistProgress', () => {
     const { result } = renderHook(() => useChecklistProgress([4, 5]))
     expect([...result.current.checkedIds]).toEqual([4])
   })
+
+  it('keeps ticks another tab saved after this tab loaded', async () => {
+    const { result } = renderHook(() => useChecklistProgress([4, 5]))
+    // Another tab ticks an item of another project while this one is open.
+    updateGuest((guest) => ({ ...guest, checklist: [40] }))
+    await act(() => result.current.toggle(4))
+    expect(readGuest().checklist.sort((a, b) => a - b)).toEqual([4, 40])
+    await act(() => result.current.toggle(4))
+    expect(readGuest().checklist).toEqual([40])
+  })
 })
