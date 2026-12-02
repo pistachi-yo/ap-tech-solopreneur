@@ -48,7 +48,7 @@ What sets Unpicked apart from free video tutorials and pattern PDFs:
 ## Evidence on Hand
 
 - Two test projects (Cat Kicker Toy with drafted beginner steps, Scrunchie), plus about 23 resource pages, in Supabase. Content draft: `docs/superpowers/specs/2026-11-27-cat-kicker-content-draft.md`.
-- Photography: the landing hero, an animated line illustration of fabric being sewn (`public/landing/hero-sewing.svg`), Cat Kicker step illustrations, and Unsplash placeholder photos for other steps.
+- Photography: the landing hero, an animated line illustration of fabric being sewn (`src/components/landing/HeroIllustration.tsx`), Cat Kicker step illustrations, and Unsplash placeholder photos for other steps.
 - There are no customers, testimonials, reviews, usage numbers, press or pricing. Do not invent any.
 
 ## Product Principles

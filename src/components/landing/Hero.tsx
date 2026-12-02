@@ -4,6 +4,7 @@
 
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { HeroIllustration } from '@/components/landing/HeroIllustration'
 
 export function Hero() {
   return (
@@ -29,14 +30,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <img
-          src="/landing/hero-sewing.svg"
-          alt="Two pieces of fabric being sewn together along one edge with a line of stitches"
-          width={800}
-          height={600}
-          fetchPriority="high"
-          className="aspect-[4/3] w-full rounded-2xl border border-hairline object-cover lg:col-span-6 lg:col-start-7"
-        />
+        <HeroIllustration className="aspect-[4/3] w-full rounded-2xl border border-hairline lg:col-span-6 lg:col-start-7" />
       </div>
     </section>
   )
