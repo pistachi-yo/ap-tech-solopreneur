@@ -58,7 +58,7 @@ export function StepsList({
       className={cn('flex min-h-0 flex-col border-t border-hairline bg-paper text-chestnut-900', className)}
     >
       <div className="flex shrink-0 items-baseline justify-between px-6 pt-3 pb-2">
-        <h2 className="text-body font-semibold">All steps</h2>
+        <h2 className="font-heading text-[22px] font-normal">All steps</h2>
         <p className="text-body text-chestnut-label">
           {position} of {steps.length}
         </p>

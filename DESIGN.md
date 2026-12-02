@@ -166,7 +166,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 - **Display** (400, 40px, 50px, -1.5px): page titles on browsing pages.
 - **Splash** (400, 52px, 58px): "You made it" on the Finished screen only.
 - **Step title** (400, 30px/38px; 34px/42px from 768px, -0.005em, lining numerals): the current step's title, the number and title are one line of text, so a long title wraps back under the number and balances.
-- **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") and of a sheet ("Reading options").
+- **Section title** (Playfair 400, 22px/28px): the title of a section on the overview ("What you’ll need", "Skills you’ll learn") of a sheet ("Reading options") and of the steps list ("All steps").
 - **Reader** (400, 20px/31px; options 16/25 and 24/36): the whole step description, every paragraph one size.
 - **Body** (400, 18px/28px, the base size): notes, list rows, neighbour titles. Keep lines under 65–75 characters.
 - **Label** (600, 16px/24px, Label Brown): group labels above controls or rows (Select instructions type, Tools, Materials, a section in the steps list), counts and percentages ("14 of 22 steps done", "3 of 8 ready"). One step below body, so a label never reads as content.
