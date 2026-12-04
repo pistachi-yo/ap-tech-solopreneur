@@ -121,7 +121,7 @@ export default function StepReader() {
 
   const overview = slug ? overviewPath(slug) : '/projects'
 
-  if (ready && isFinished && pattern) return <FinishedScreen projectName={pattern.pattern_name} />
+  if (ready && isFinished && pattern) return <FinishedScreen projectName={pattern.pattern_name} overviewPath={overview} />
 
   if (!ready || !located || !step || !pattern || !slug) {
     return (

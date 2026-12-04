@@ -1,58 +1,41 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 
-// Stitch flecks around the check: x, y, rotation. Saffron and cream alternate.
-const FLECKS: [number, number, number][] = [
-  [36, 44, 28], [78, 14, -20], [232, 24, 50], [246, 92, -35],
-  [20, 120, 10], [52, 186, -50], [228, 176, 25], [150, 6, 80],
-]
-
-// Generic on purpose: a running-stitch circle, a check and a needle trailing
-// thread, with nothing that belongs to one project.
-function Illustration() {
+// A running stitch under the heading. The stroke keeps its width and dash size
+// at any screen width; only the curve stretches.
+function Stitch() {
   return (
-    <svg aria-hidden="true" width="260" height="220" viewBox="0 0 260 220" fill="none">
-      <circle
-        className="stitch"
-        cx="130" cy="108" r="74"
-        stroke="#f2b84b" strokeWidth="5" strokeLinecap="round" strokeDasharray="14 11"
-      />
-      <circle cx="130" cy="108" r="56" fill="#ffece8" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 460 22"
+      preserveAspectRatio="none"
+      fill="none"
+      className="mt-5 h-[22px] w-full max-w-[460px] md:mt-7"
+    >
       <path
-        className="stitch-check"
-        style={{ '--len': 110 } as React.CSSProperties}
-        d="M102 110 l20 20 l38-44"
-        stroke="#953623" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"
+        d="M3 11 C85 2 170 20 250 11 S410 4 457 11"
+        stroke="#f2b84b"
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeDasharray="16 12"
+        vectorEffect="non-scaling-stroke"
       />
-      <path
-        className="stitch"
-        style={{ animationDelay: '0.3s' }}
-        d="M214 22 C246 70 214 150 150 186 C112 207 66 196 40 216"
-        stroke="#ffece8" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 8"
-      />
-      <g className="stitch" style={{ animationDelay: '0.2s' }}>
-        <line x1="214" y1="22" x2="196" y2="52" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="215" cy="20" r="3" stroke="#fff" strokeWidth="2" />
-      </g>
-      {FLECKS.map(([x, y, rotate], index) => (
-        <g key={index} transform={`rotate(${rotate} ${x} ${y})`}>
-          <line
-            className="stitch"
-            style={{ animationDelay: `${0.15 + index * 0.08}s` }}
-            x1={x - 9} y1={y} x2={x + 9} y2={y}
-            stroke={index % 2 === 0 ? '#f2b84b' : '#ffece8'}
-            strokeWidth="5" strokeLinecap="round"
-          />
-        </g>
-      ))}
     </svg>
   )
 }
 
 // The last screen of every project: a splash with no header, one message and
-// one action. The text and the picture are the same for every project.
+// one action. The text is the same for every project. Left-aligned, with the
+// heading stacked large: at the bottom on a phone or tablet, centred in the
+// screen on a desktop.
 // White on chestnut is 7.42:1 (AAA); chestnut-900 on saffron is 9.56:1.
-export function FinishedScreen({ projectName }: { projectName: string }) {
+export function FinishedScreen({
+  projectName,
+  overviewPath,
+}: {
+  projectName: string
+  overviewPath: string
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -65,29 +48,33 @@ export function FinishedScreen({ projectName }: { projectName: string }) {
   }, [projectName])
 
   return (
-    <div className="flex min-h-svh flex-col bg-chestnut-primary text-white">
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 px-8 pt-12 text-center">
-        <Illustration />
+    <div className="flex min-h-svh flex-col bg-chestnut-primary text-white lg:justify-center">
+      <main className="flex flex-1 flex-col justify-end px-8 pb-9 md:px-16 md:pb-14 lg:flex-none lg:px-24 lg:pb-0">
         <div role="status">
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="font-heading text-[52px] leading-[58px] font-normal text-balance outline-none"
+            className="font-heading text-splash font-normal outline-none"
           >
-            <span className="sr-only">Finished: </span>You made it
+            <span className="sr-only">Finished: </span>You
+            <br />
+            made
+            <br />
+            it
           </h1>
-          <p className="mx-auto mt-4 max-w-[300px] text-reader text-white">
-            Every step is done. Time to enjoy what you made.
+          <Stitch />
+          <p className="mt-6 max-w-[300px] text-reader text-white md:mt-7 md:max-w-[460px] md:text-splash-copy">
+            Congratulations, you’ve completed the project. Time to enjoy what you made.
           </p>
         </div>
       </main>
-      <footer className="mx-auto w-full max-w-md px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <footer className="px-6 pt-3 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:px-16 md:pb-16 lg:px-24 lg:pt-10 lg:pb-0">
         <Link
           viewTransition
-          to="/projects"
-          className="flex h-[52px] w-full items-center justify-center rounded-xl bg-saffron-primary text-[18px] font-semibold tracking-[0.01em] text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+          to={overviewPath}
+          className="flex h-[52px] w-full items-center justify-center rounded-xl bg-saffron-primary text-[18px] font-semibold tracking-[0.01em] text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white md:h-14 md:w-[340px]"
         >
-          View other projects
+          Back to project overview
         </Link>
       </footer>
     </div>

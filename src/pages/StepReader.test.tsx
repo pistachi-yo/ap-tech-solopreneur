@@ -187,7 +187,7 @@ describe('StepReader', () => {
   it('shows Finished as a splash: no header, no back link, one action', async () => {
     renderAt('/projects/cat-kicker-toy/instructions/finished')
     expect(await screen.findByRole('heading', { level: 1, name: /You made it/ })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View other projects' })).toHaveAttribute('href', '/projects')
+    expect(screen.getByRole('link', { name: 'Back to project overview' })).toHaveAttribute('href', '/projects/cat-kicker-toy/instructions')
     expect(screen.queryByRole('banner')).not.toBeInTheDocument()
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Back to overview' })).not.toBeInTheDocument()

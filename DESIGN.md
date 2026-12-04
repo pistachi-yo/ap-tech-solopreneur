@@ -23,9 +23,10 @@ typography:
     letterSpacing: "-1.5px"
   splash:
     fontFamily: "Playfair Display, Georgia, serif"
-    fontSize: "52px"
+    fontSize: "96px"
     fontWeight: 400
-    lineHeight: "58px"
+    lineHeight: "94px"
+    letterSpacing: "-0.02em"
   step-title:
     fontFamily: "Playfair Display, Georgia, serif"
     fontSize: "30px"
@@ -165,7 +166,7 @@ A warm, restrained palette: one chestnut, one pale blush, one saffron, a paper g
 ### Hierarchy
 - **Display** (400, 40px, 50px, -1.5px): page titles on browsing pages.
 - **Hero** (400, 40px/46px; 56px/62px from 1024px, -0.015em): the Home page headline only. Token `text-hero` and `text-hero-lg`.
-- **Splash** (400, 52px, 58px): "You made it" on the Finished screen only.
+- **Splash** (400, 96px/94px, -0.02em): "You made it" on the Finished screen only, stacked on three lines. Token `text-splash`. The line under it is 20px/30px (the Reader size) on a phone and 24px/36px from 768px (`text-splash-copy`).
 - **Heading** (400, 30px/38px; 34px/42px from 1024px, -0.005em): section headings on the Home page. Token `text-heading` and `text-heading-lg`; it matches the step title's size.
 - **Statement** (400, 26px/36px; 30px/40px from 1024px): the Home page mission, smaller than the headings so they outrank it. Token `text-statement` and `text-statement-lg`.
 - **Step title** (`text-title` 400, 30px/38px; `text-title-lg` 34px/42px from 768px, -0.005em, lining numerals): the current step's title, the number and title are one line of text, so a long title wraps back under the number and balances.
@@ -243,7 +244,7 @@ Four styles. A screen has at most one solid chestnut button.
 - **Style:** on Paper, in the reader's 720px column. A "‹ Projects" bar, then the photo in the reader's frame (3:2, never taller than 40% of the screen, the whole picture shown on Blush), the project name with its short description under it (18px body, Chestnut Ink, no heading of its own, nothing shown when a project has none), and the reader's progress bar with its percentage and no "steps done" count. A byline sits under the name in 16px Label Brown: "5 stages, 29 steps total", or just "8 steps" for a project without stages. Under that, the "Select instructions type" control with one line saying what each level shows ("Steps with tips and the why." / "Steps only, without the notes."), always two lines tall so nothing below moves when the setting changes. Spacing follows grouping: 12px between the name and its description, 4px between the name and its byline, 20px between the photo and those, 32px between the hero, the control-and-band group and the sections, and 24px between the control and the band. The way in comes next, a blush band with hairline edges (like the current row in the steps list): step numeral and title on one baseline in the 25px step size, so the project name stays the larger heading, then one chestnut button, "Continue" or "Start project", and a ghost "Start over" button that clears all progress at once, with no confirmation. A 16px Label Brown note sits under the band, on the page, not in it: "Your progress is saved in this browser." with no link. When every step is done the band turns green (#eef2e4 ground, 2px Done Green top and bottom edges) and reads "Congratulations, you finished this project." centred above the ghost Start over button. "What you'll need" and "Skills you'll learn" are hairline sections with a Playfair title and, at the right beside the chevron, a status count. Both start open every time the page is visited; opening or closing one is not remembered. Tools and Materials are stacked, each with its rows in two columns from 768px so neither leaves an empty block; checklist rows have no rules between them and may show a 16px recommendation under the name (only for the needle, fabric, thread and stuffing); ticked items turn done-green; skill pills are 36px tall. Button text is as short as it can be and never repeats the heading.
 
 ### Finished splash (signature)
-A full chestnut screen with no header: a stitched check illustration (saffron running-stitch ring, cream disc, chestnut check that draws itself, dotted thread and needle, scattered flecks), "You made it", one line of generic copy and one saffron "View other projects" button. Copy and picture are the same for every project. Motion runs once and is off for reduced motion.
+A full chestnut screen with no header and no illustration, left-aligned: "You made it" stacked large on three lines, a saffron running stitch under it, "Congratulations, you’ve completed the project. Time to enjoy what you made." and one saffron "Back to project overview" button that links to the project's own overview. On a phone and tablet the block sits at the bottom of the screen (the button full width on a phone, 340px from 768px); from 1024px it is centred in the screen with the button under the text. The text is the same for every project. Nothing moves.
 
 ## Motion
 

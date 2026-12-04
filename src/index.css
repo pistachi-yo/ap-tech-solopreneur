@@ -96,6 +96,12 @@
   --text-statement--line-height: 36px;
   --text-statement-lg: 30px;
   --text-statement-lg--line-height: 40px;
+  /* The Finished screen: "You made it" and the line under it. */
+  --text-splash: 96px;
+  --text-splash--line-height: 94px;
+  --text-splash--letter-spacing: -0.02em;
+  --text-splash-copy: 24px;
+  --text-splash-copy--line-height: 36px;
 }
 
 /* The Finished screen: stitches pop in once and the check draws itself. Both
