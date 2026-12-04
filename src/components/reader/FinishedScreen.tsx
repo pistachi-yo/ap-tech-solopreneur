@@ -56,11 +56,9 @@ export function FinishedScreen({
             tabIndex={-1}
             className="font-heading text-splash font-normal outline-none"
           >
-            <span className="sr-only">Finished: </span>You
-            <br />
-            made
-            <br />
-            it
+            <span className="sr-only">Finished: </span>
+            <span className="block">You</span> <span className="block">made</span>{' '}
+            <span className="block">it</span>
           </h1>
           <Stitch />
           <p className="mt-6 max-w-[300px] text-reader text-white md:mt-7 md:max-w-[460px] md:text-splash-copy">
