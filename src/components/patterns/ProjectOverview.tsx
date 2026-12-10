@@ -119,6 +119,7 @@ export function ProjectOverview({
       )}
 
       {showSkills && (
+        <div className="mode-in">
         <Disclosure
           title="Skills you’ll learn"
           hint={skills.length === 1 ? '1 skill' : `${skills.length} skills`}
@@ -148,6 +149,7 @@ export function ProjectOverview({
             ))}
           </ul>
         </Disclosure>
+        </div>
       )}
     </div>
   )

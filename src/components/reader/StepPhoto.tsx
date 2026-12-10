@@ -72,7 +72,7 @@ export function StepPhoto({
           // keeps its room. It is the first thing to shrink on a short screen
           // (never under 120px) and then, on a short phone or tablet (under 1024px
           // wide), folds into the "Tap to enlarge" row. Desktop never folds it.
-          className="relative block aspect-[3/2] max-h-[40svh] min-h-30 w-full flex-initial cursor-zoom-in overflow-hidden rounded-xl bg-chestnut-tertiary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900 [@media(max-height:640px)_and_(max-width:1023px)]:hidden"
+          className="mode-in-narrow relative block aspect-[3/2] max-h-[40svh] min-h-30 w-full flex-initial cursor-zoom-in overflow-hidden rounded-xl bg-chestnut-tertiary outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900 [@media(max-height:640px)_and_(max-width:1023px)]:hidden"
         >
           <img
             src={src ?? undefined}

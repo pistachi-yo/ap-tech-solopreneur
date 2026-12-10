@@ -249,7 +249,7 @@ export default function StepReader() {
               // phone or tablet, where the photo itself folds away. Desktop keeps
               // the photo open.
               (experienced ? 'flex min-[1024px]:hidden' : 'hidden [@media(max-height:640px)_and_(max-width:1023px)]:flex') +
-              ' h-14 shrink-0 items-center gap-3 rounded-xl border border-hairline bg-chestnut-tertiary pr-3 pl-2 text-left text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
+              ' mode-in h-14 shrink-0 items-center gap-3 rounded-xl border border-hairline bg-chestnut-tertiary pr-3 pl-2 text-left text-body font-semibold text-chestnut-900 outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-chestnut-900'
             }
           >
             <img

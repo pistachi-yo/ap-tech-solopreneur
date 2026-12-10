@@ -168,7 +168,7 @@ export function StepNotes({
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="mode-in flex flex-wrap gap-2">
         {groups.map(({ kind, items }) => {
           const { Icon, label } = KINDS[kind]
           const open = openKind === kind
