@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { TEXT_SIZES, type TextSize } from '@/hooks/useTextSize'
+import { cn } from '@/lib/utils'
 
 interface StepReaderViewProps {
   // Changes with the step so the description starts at the top again.
@@ -13,10 +14,10 @@ interface StepReaderViewProps {
   // The "Tap to enlarge" row that stands in for the photo when it is folded.
   photoRow: ReactNode
   heading: ReactNode
-  // The Watch out chip, under the title (null when the step has none).
+  // The Watch out panel, under the title (null when the step has none).
   watchOut: ReactNode
   content: ReactNode
-  // Why and Tips chips, under the instructions (null when the step has none).
+  // Why and Tips, written out under the instructions (null when the step has none).
   extras: ReactNode
   actions: ReactNode
   // Either may be null (first step has no previous); the slot stays empty.
@@ -25,14 +26,33 @@ interface StepReaderViewProps {
   textSize: TextSize
 }
 
-// True while there is more of the description below the visible part.
-function useMoreBelow(contentKey: string | number) {
+// Scroll cues for the reading area. `moreBelow` is true while there is more
+// below the visible part (it drives the bottom fade). `scrollable` is true when
+// the step overflows at all (it shows the scroll track). The thumb of the track
+// is placed straight on the element on every scroll, so scrolling does not
+// re-render the step.
+function useScrollCues(contentKey: string | number) {
   const ref = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const thumbRef = useRef<HTMLDivElement>(null)
   const [moreBelow, setMoreBelow] = useState(false)
+  const [scrollable, setScrollable] = useState(false)
   const update = useCallback(() => {
     const element = ref.current
     if (!element) return
-    setMoreBelow(element.scrollTop + element.clientHeight < element.scrollHeight - 2)
+    const { scrollTop, clientHeight, scrollHeight } = element
+    setMoreBelow(scrollTop + clientHeight < scrollHeight - 2)
+    setScrollable(scrollHeight > clientHeight + 2)
+    const track = trackRef.current
+    const thumb = thumbRef.current
+    if (track && thumb && scrollHeight > 0) {
+      const room = track.clientHeight
+      const height = Math.max(24, Math.min(room, (clientHeight / scrollHeight) * room))
+      const travel = Math.max(0, scrollHeight - clientHeight)
+      const top = travel > 0 ? (scrollTop / travel) * (room - height) : 0
+      thumb.style.height = `${height}px`
+      thumb.style.transform = `translateY(${Math.max(0, top)}px)`
+    }
   }, [])
   useEffect(() => {
     const element = ref.current
@@ -44,15 +64,16 @@ function useMoreBelow(contentKey: string | number) {
     for (const child of Array.from(element.children)) observer.observe(child)
     return () => observer.disconnect()
   }, [contentKey, update])
-  return { ref, moreBelow, update }
+  return { ref, trackRef, thumbRef, moreBelow, scrollable, update }
 }
 
 // Layout only. One centred column, 720px at most. The bar and the footer are
-// pinned; everything between them is one scrolling area (with a fade and a
-// visible scrollbar): the photo leads, then the step number and title, the
-// Watch out chip, the description, and the Why and Tips chips. The photo is
-// never squeezed by text, it just scrolls away. Spacing steps are 32px between
-// the photo, the text and the chips, 16px inside the text, and 20px between
+// pinned; everything between them is one scrolling area (with a bottom fade, a
+// thin track on touch screens and a visible scrollbar elsewhere): the photo
+// leads, then the step number and title, the Watch out panel, the description,
+// and the Why and Tips notes. The photo is never squeezed by text, it just
+// scrolls away. Spacing steps are 32px between the photo, the text and the
+// notes, 16px inside the text, and 20px between
 // paragraphs. The footer holds Mark complete with Previous and Next beneath it.
 export function StepReaderView({
   contentKey,
@@ -69,7 +90,7 @@ export function StepReaderView({
   next,
   textSize,
 }: StepReaderViewProps) {
-  const { ref, moreBelow, update } = useMoreBelow(contentKey)
+  const { ref, trackRef, thumbRef, moreBelow, scrollable, update } = useScrollCues(contentKey)
   const { size, leading } = TEXT_SIZES[textSize]
   const textStyle: CSSProperties = { fontSize: size, lineHeight: `${leading}px` }
 
@@ -99,7 +120,7 @@ export function StepReaderView({
             aria-label="Step instructions"
             className="reader-scroll min-h-0 flex-1 overflow-y-auto outline-none focus-visible:-outline-offset-3 focus-visible:outline-3 focus-visible:outline-chestnut-900"
           >
-            <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pt-4 pb-4">
+            <div className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-6 pt-4 pb-6">
               {photoRow}
               {photo}
               <div className="flex flex-col gap-4">
@@ -112,12 +133,27 @@ export function StepReaderView({
               {extras}
             </div>
           </div>
-          {moreBelow && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-paper to-transparent"
-            />
-          )}
+          {/* Two quiet cues that there is more below: a fade that cuts off the
+              next note, and, on touch screens (which hide their own
+              scrollbar), a thin track with a thumb. The fade only changes
+              opacity; at the end it is gone and the track stays. */}
+          <div
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-paper to-transparent motion-safe:transition-opacity motion-safe:duration-150',
+              moreBelow ? 'opacity-100' : 'opacity-0',
+            )}
+          />
+          <div
+            ref={trackRef}
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute top-2 right-1.5 bottom-2 hidden w-1 rounded-full bg-hairline pointer-coarse:block',
+              scrollable ? 'opacity-100' : 'opacity-0',
+            )}
+          >
+            <div ref={thumbRef} className="w-full rounded-full bg-chestnut-control" />
+          </div>
         </main>
         <footer className="shrink-0 border-t border-hairline bg-paper">
           <div className="mx-auto w-full max-w-[720px] px-6 pt-3 pb-5">
