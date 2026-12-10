@@ -28,7 +28,7 @@ What sets Unpicked apart from free video tutorials and pattern PDFs:
 ## Operating Context
 
 - Projects have an overview: "What you'll need" checklist, skills, and stages with "n of m done". A Start or Continue button opens the step reader.
-- The step reader shows one step per URL (`/projects/:slug/instructions/:step`) with the photo, the instruction, collapsible notes, a progress bar, and previous/next snippets. Marking a step complete never moves the reader to another step.
+- The step reader shows one step per URL (`/projects/:slug/instructions/:step`) with the photo, the instruction, the Why, Tip and Watch out notes written out in the step, a progress bar, and previous/next snippets. Marking a step complete never moves the reader to another step.
 - Readers can enlarge step photos.
 - There are no accounts. Visitors can read everything, mark steps complete, bookmark and tick the checklist. It is saved in their browser. Nothing asks them to register.
 

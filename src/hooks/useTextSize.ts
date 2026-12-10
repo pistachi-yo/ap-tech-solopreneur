@@ -10,6 +10,14 @@ export const TEXT_SIZES: Record<TextSize, { size: number; leading: number }> = {
   lg: { size: 24, leading: 36 },
 }
 
+// The notes (Watch out, Why, Tips) sit one step below the description, so the
+// instruction stays the main voice. They follow the same Text size setting.
+export const NOTE_SIZES: Record<TextSize, { size: number; leading: number }> = {
+  sm: { size: 16, leading: 25 },
+  md: { size: 18, leading: 28 },
+  lg: { size: 22, leading: 33 },
+}
+
 const STORAGE_KEY = 'unpicked:text-size'
 
 function readStored(): TextSize {
