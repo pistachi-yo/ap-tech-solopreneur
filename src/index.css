@@ -334,6 +334,22 @@ html[data-step-dir='prev'] {
 }
 
 /*
+ * The line under the Beginner / Experienced control. It fades in when the
+ * reader changes the setting (opacity only, so it stays under reduced motion,
+ * a little quicker).
+ */
+@keyframes seg-note-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.seg-note-in {
+  animation: seg-note-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg-note-in { animation-duration: 100ms; }
+}
+
+/*
  * Mark complete and Undo. The button that appears starts out looking like the
  * one it replaces and settles into its own look, so the change reads as one
  * object turning over. Colour and stroke only, so it stays under reduced

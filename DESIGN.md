@@ -217,7 +217,7 @@ Four styles. A screen has at most one solid chestnut button.
 - **Style:** two text halves, no boxes. First line "‹ Step 21" or "Next ›" in chestnut 600, second line the title in Chestnut Ink on one line with an ellipsis. 56px tall. A hairline divider sits between two real neighbours only. Hover is a Blush tint and pressed `#f6d9d2`, as on the ghost buttons; the tint runs edge to edge with the Mark complete button, with 12px of padding keeping the text off the edges.
 
 ### Segmented control
-- **Style:** a rounded Segmented Track; the chosen option is a Paper segment with a 2px chestnut border (5.97:1 on the track) and weight 600, the others 500. Used for Experience level and Text size (three "AA" options drawn at 16/20/24px).
+- **Style:** a rounded Segmented Track; the chosen option is a Paper segment with a 2px chestnut border (5.97:1 on the track) and weight 600, the others 500. The border and fill are one marker that slides between options. Used for Experience level and Text size (three "AA" options drawn at 16/20/24px).
 
 ### Steps list
 - **Style:** rows of a Plus Jakarta Sans numeral (500, tabular, Chestnut Ink in every state), title and a trailing mark. Done rows have a green check; the current row is tinted Blush with hairline edges and the same size and weight of text as other rows, with `aria-current` on it. The list ends in a Finished row with a party-popper icon, not a number. A thin scrollbar and half-cut rows signal scrolling.
@@ -255,10 +255,11 @@ Quiet and quick. Motion shows what changed and where the reader is; it never dec
 - **Between steps.** The step slides 16px in the direction of travel while it fades (old 120 ms, new 220 ms): forward comes in from the right, back from the left. The reader bar and the footer stay put. Jumping from the steps list only fades.
 - **Mark complete and Undo.** The new button starts out looking like the one it replaces and settles into its own look in about 200 ms, and the check draws itself. Arriving at a step that is already complete shows none of it.
 - **Progress bar.** The width eases over 300 ms.
+- **Segmented controls.** The chosen marker (the Paper segment with its chestnut border) slides to the new option in 200 ms, so a change reads as one selection moving. On the Beginner / Experienced control the line under it fades in over 180 ms. Neither runs on page load.
 - **Accordions.** The native disclosure glides open (240 ms) and shut (180 ms), and its chevron turns in 200 ms. Browsers without support open and close at once.
 - **Home page hero.** The sewing illustration plays once, the first time it is mostly on screen (on a desktop that is as the page loads, on a phone when the reader scrolls to it): stitches appear one by one while a needle travels down the seam, then the thread tail fades in. It takes about 3.2 seconds and never loops. With reduced motion it is the finished seam: stitches and thread tail, no needle.
 - **Home page feature illustrations.** The three feature illustrations share one 140 × 100 canvas and play once, the first time their row scrolls into view: strokes, opacity and a short rise, and on the sewing machine the needle bobs while the fabric feeds under it. With reduced motion they are the finished drawing.
-- **Reduced motion.** Nothing moves sideways or in height. Pages and steps fade in about 100 ms, accordions and the chevron switch at once, and the colour and stroke changes on Mark complete and Undo stay, because they carry the state.
+- **Reduced motion.** Nothing moves sideways or in height. Pages and steps fade in about 100 ms, accordions and the chevron switch at once, the segmented marker jumps to the new option, and the colour and stroke changes on Mark complete and Undo stay, because they carry the state.
 
 ### Named Rules
 **The Quiet Motion Rule.** Move only opacity, colour, a short translate and strokes. No animation runs unprompted: each one answers something the reader did. The one exception is the Home page illustrations (the hero and the feature rows, each started the first time it is mostly on screen): each plays once, stays under five seconds, and is a finished drawing under reduced motion. Nothing in the reader is exempt.
